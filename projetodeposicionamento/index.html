@@ -48,6 +48,18 @@
     .topo__logo img{
       height:40px;width:auto;display:block;margin:0 auto;
     }
+    /* Assinatura conjunta KA + VM Rocks Design (mesma unidade da vinheta de parceria) */
+    .topo__marcas{
+      display:flex;align-items:center;justify-content:center;
+      gap:clamp(.7rem,3.5vw,1.2rem);max-width:440px;margin:0 auto;
+    }
+    .topo__marcas img{display:block;height:auto;}
+    .topo__marcas .m-ka{width:46%;}
+    .topo__marcas .m-vm{width:37%;}
+    .topo__mais{
+      font-weight:200;font-size:clamp(1.6rem,7vw,2.2rem);line-height:1;
+      color:var(--laranja);flex:0 0 auto;margin-top:-.12em;
+    }
 
     /* Hero */
     .hero{text-align:center;margin:1.8rem 0 2rem;}
@@ -229,8 +241,10 @@
 <main class="wrap">
 
   <header class="topo">
-    <div class="topo__logo">
-      <img src="/images/raio-x-marca/ka-logo-horizontal-papel.svg" alt="KA | Inteligência para Marcas" width="340" height="40">
+    <div class="topo__marcas">
+      <img class="m-ka" src="/images/raio-x-marca/ka-logo-horizontal-papel.svg" alt="KA | Inteligência para Marcas" width="999" height="196">
+      <span class="topo__mais" aria-hidden="true">+</span>
+      <img class="m-vm" src="/images/parceiros/vm-rocks-design-branco.png" alt="VM Rocks Design" width="588" height="144">
     </div>
   </header>
 
