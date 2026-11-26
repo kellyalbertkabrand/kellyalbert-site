@@ -41,7 +41,7 @@
     .wrap{max-width:540px;margin:0 auto;padding:2rem 1.3rem 3rem;position:relative;}
 
     /* Topo da pagina */
-    .topo{text-align:center;margin-bottom:1.6rem;padding-bottom:1rem;border-bottom:1px solid var(--laranja);}
+    .topo{text-align:center;margin-bottom:1.6rem;padding-bottom:1.6rem;border-bottom:1px solid var(--laranja);}
     .topo__logo{
       display:inline-block;line-height:0;
     }
@@ -62,7 +62,7 @@
     }
 
     /* Hero */
-    .hero{text-align:center;margin:1.8rem 0 2rem;}
+    .hero{text-align:center;margin:2.6rem 0 2rem;}
     .hero__eyebrow{
       display:inline-block;font-size:.72rem;font-weight:600;
       letter-spacing:.2em;text-transform:uppercase;color:var(--laranja);
@@ -77,7 +77,8 @@
     .hero__linha1{
       font-size:1rem;font-weight:400;
       color:var(--suave);letter-spacing:.01em;
-      white-space:nowrap;line-height:1;margin-bottom:.35rem;
+      white-space:nowrap;line-height:1.18;margin-bottom:.45rem;
+      display:flex;flex-direction:column;align-items:center;
       /* O JS ajusta o font-size pra bater com a largura de 'MARCA COM' */
     }
     .hero__linha2, .hero__linha3{
@@ -89,7 +90,7 @@
     .hero__copy{font-size:.3em;vertical-align:super;margin-left:.08em;font-weight:600;}
     .hero__subt{
       font-size:.98rem;color:var(--suave);line-height:1.55;
-      margin:1.2rem auto 0;max-width:440px;
+      margin:1.2rem auto 0;max-width:440px;text-wrap:balance;
     }
 
     /* Formulario */
@@ -249,8 +250,8 @@
   </header>
 
   <section class="hero">
-    <h1 class="hero__titulo"><span class="hero__linha1">Projeto de Posicionamento de Marca</span><strong class="hero__linha2">MARCA COM</strong><strong class="hero__linha3">ESSÊNCIA<sup class="hero__copy">©</sup></strong></h1>
-    <p class="hero__subt">Preencha abaixo e a nossa equipe entra em contato para explicar como funciona o Projeto de Posicionamento de Marca da KA.</p>
+    <h1 class="hero__titulo"><span class="hero__linha1"><span class="l1a">Projeto de Branding e</span><span class="l1b">Posicionamento de Marca</span></span><strong class="hero__linha2">MARCA COM</strong><strong class="hero__linha3">ESSÊNCIA<sup class="hero__copy">©</sup></strong></h1>
+    <p class="hero__subt">Preencha abaixo e a nossa equipe entra em contato para explicar como funciona o projeto.</p>
   </section>
 
   <section id="form-wrap" class="form-card">
@@ -330,11 +331,19 @@
     if(!l1 || !l2) return;
     var w2 = l2.getBoundingClientRect().width;
     if(!w2) return;
+    // As duas linhas ("Projeto de Branding e" / "Posicionamento de Marca") usam
+    // o MESMO tamanho: a mais larga fica na largura de 'MARCA COM'.
     l1.style.fontSize = '20px';
-    var w1 = l1.getBoundingClientRect().width;
+    var partes = l1.querySelectorAll('.l1a, .l1b');
+    var w1 = 0;
+    for (var i = 0; i < partes.length; i++) {
+      partes[i].style.display = 'inline-block';
+      w1 = Math.max(w1, partes[i].getBoundingClientRect().width);
+      partes[i].style.display = '';
+    }
     if(!w1) return;
     var novo = (20 * w2 / w1);
-    novo = Math.max(12, Math.min(novo, 26));
+    novo = Math.max(14, Math.min(novo, 30));
     l1.style.fontSize = novo + 'px';
   }
   function debounce(fn){
