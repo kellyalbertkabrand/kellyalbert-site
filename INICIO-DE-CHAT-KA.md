@@ -151,6 +151,7 @@ Todos os 7 cases terminam com botão único "Ver todos os cases":
 8. **Rodar lint-project.py antes de empacotar o ZIP** — sem exceção.
 9. **Nunca enquadrar cliente de case negativamente** — sempre mostrar como KA ajudou a comunicar o que a marca é.
 10. **Tipografia fixa:** Playfair Display (títulos/quotes), Montserrat (corpo/UI), Outfit 700 (só preços grandes tipo R$ 1.200).
+11. **Linhas equilibradas (regra da Kelly, vale para tudo):** quando um texto quebra em 2, 3 ou mais linhas (título, subtítulo, chamada, botão, post, slide, vinheta), cada linha leva mais ou menos a mesma quantidade de palavras. Nunca 4 palavras em cima e 1 embaixo, nem palavra sozinha na última linha. No site, títulos e subtítulos com `text-wrap: balance` e conferência em tela de celular (360 px) e computador antes de publicar.
 
 ---
 
