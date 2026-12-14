@@ -476,11 +476,13 @@ function mostrarPasso() {
       <div class="campo" style="margin-top:14px"><label for="c-outro">${esc(et.outro)} (opcional)</label><input id="c-outro" type="text" maxlength="100" value="${esc(outro)}" autocomplete="off"></div>
       <p class="erro" id="p-erro" role="alert"></p><button class="btn" id="bt-ok">Continuar</button>`;
   } else if (et.tipo === 'vitrine') {
-    const ev = resp.evidencias || (resp.evidencias = { site: '', prints: [] });
+    const ev = resp.evidencias || (resp.evidencias = { site: '', google: '', prints: [] });
+    const comGoogle = !!painelDados.google;
     corpo = `<p class="pergunta__ajuda">${esc(et.ajuda)}</p>
       <div class="campo" style="margin-top:18px"><label for="c-site">Site da empresa</label><small>Se tiver. Ex.: www.suaempresa.com.br</small><input id="c-site" type="url" inputmode="url" maxlength="200" value="${esc(ev.site || '')}" autocomplete="off" placeholder="www."></div>
-      <div class="vt-bloco"><h3>Prints da sua marca</h3><small style="display:block;margin-top:6px;font-size:.84rem;color:var(--papel-70);line-height:1.45">Até ${8} imagens. Vale o perfil e alguns posts do Instagram ou do TikTok, e as avaliações do Google. Escolha o tipo e adicione.</small>
-        <div class="vt-tipos">${[['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['google', 'Avaliações do Google'], ['outro', 'Outro']].map(([k, n], i) => `<button type="button" class="vt-tipo${i === 0 ? ' sel' : ''}" data-tipo="${k}">${n}</button>`).join('')}</div>
+      ${comGoogle ? `<div class="campo"><label for="c-google">Link da sua empresa no Google</label><small>Para analisarmos as suas avaliações. No Google Maps, abra a sua empresa, toque em Compartilhar e copie o link.</small><input id="c-google" type="url" inputmode="url" maxlength="300" value="${esc(ev.google || '')}" autocomplete="off" placeholder="https://maps.app.goo.gl/..."></div>` : ''}
+      <div class="vt-bloco"><h3>Prints da sua marca</h3><small style="display:block;margin-top:6px;font-size:.84rem;color:var(--papel-70);line-height:1.45">Até ${8} imagens. Vale o perfil e alguns posts do Instagram ou do TikTok${comGoogle ? '' : ', e as avaliações do Google'}. Escolha o tipo e adicione.</small>
+        <div class="vt-tipos">${[['instagram', 'Instagram'], ['tiktok', 'TikTok'], ...(comGoogle ? [] : [['google', 'Avaliações do Google']]), ['outro', 'Outro']].map(([k, n], i) => `<button type="button" class="vt-tipo${i === 0 ? ' sel' : ''}" data-tipo="${k}">${n}</button>`).join('')}</div>
         <label class="vt-add">+ Adicionar prints<input type="file" id="c-prints" accept="image/*" multiple></label>
         <p class="vt-status" id="vt-status"></p><div class="vt-lista" id="vt-lista"></div></div>
       <p class="erro" id="p-erro" role="alert"></p><button class="btn" type="button" id="bt-ok" style="margin-top:20px">Gerar meu diagnóstico</button>`;
@@ -541,6 +543,7 @@ function ligarVitrine(falha) {
   let tipo = 'instagram';
   const errEl = document.getElementById('p-erro'); const limpaErro = () => errEl.classList.remove('ver');
   document.getElementById('c-site').oninput = limpaErro;
+  const cg = document.getElementById('c-google'); if (cg) cg.oninput = limpaErro;
   const status = document.getElementById('vt-status'), listaEl = document.getElementById('vt-lista');
   const desenhar = () => {
     listaEl.innerHTML = ev.prints.map((p, i) => `<div class="vt-mini">${miniaturas[p.id] ? `<img src="${miniaturas[p.id]}" alt="">` : ''}<span>${NOMES_PRINT[p.tipo] || ''}</span><button type="button" data-i="${i}" aria-label="Remover">×</button></div>`).join('');
@@ -565,6 +568,12 @@ function ligarVitrine(falha) {
     let site = document.getElementById('c-site').value.trim();
     if (site && !/^https?:\/\//i.test(site)) site = 'https://' + site;
     if (site && !/^https?:\/\/[^\s.\/]+\.[^\s]{2,}$/i.test(site)) return falha('Confira o endereço do site. Ex.: www.suaempresa.com.br');
+    if (cg) {
+      let g = cg.value.trim();
+      if (g && !/^https?:\/\//i.test(g)) g = 'https://' + g;
+      if (g && !/^https:\/\/(maps\.app\.goo\.gl|goo\.gl|g\.page|g\.co|share\.google|maps\.google\.[a-z.]+|(www\.)?google\.[a-z.]+)\//i.test(g)) return falha('Cole o link da sua empresa no Google Maps. Ex.: https://maps.app.goo.gl/...');
+      ev.google = g;
+    }
     ev.site = site; avancar();
   };
 }
@@ -575,7 +584,7 @@ async function enviar() {
   const completo = { respostas: {} };
   COMPLETO.forEach(p => { completo.respostas[p.id] = resp[p.id]; });
   const ev = resp.evidencias || {};
-  const corpo = { completo, evidencias: { site: ev.site || '', prints: (ev.prints || []).map(p => ({ id: p.id, tipo: p.tipo })) } };
+  const corpo = { completo, evidencias: { site: ev.site || '', google: ev.google || '', prints: (ev.prints || []).map(p => ({ id: p.id, tipo: p.tipo })) } };
   if (!painelDados.temTeste) {
     const r = {}; PERGUNTAS.forEach(p => { r[p.id] = resp[p.id]; });
     const dif = (resp.dificuldades || []).map(x => x.startsWith('Outra: ') ? x : x);

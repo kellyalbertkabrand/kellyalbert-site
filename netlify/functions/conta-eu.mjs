@@ -1,6 +1,7 @@
 // Diagnóstico Completo de Marca: dados da conta, situação do acesso e lista de diagnósticos.
 import { avaliacoes } from "../autoavaliacao/armazenamento.mjs";
 import { LIMITE_DIAGNOSTICOS, contaDaSessao, json, publica, situacao } from "../conta/base.mjs";
+import { googleAtivo } from "../conta/vitrine.mjs";
 
 export default async (req) => {
   const s = await contaDaSessao(req);
@@ -15,6 +16,7 @@ export default async (req) => {
     ...publica(s.conta), relatorios,
     restantes: sit === "liberado" ? Math.max(0, LIMITE_DIAGNOSTICOS() - (s.conta.relatorios || []).length) : 0,
     checkout: Netlify.env.get("DIAGNOSTICO_CHECKOUT") || "",
+    google: googleAtivo(),
   });
 };
 

@@ -2,7 +2,7 @@
 import { classificarCompleto, completoDeReserva, validarCompleto } from "../../valorpercebido/regras.mjs";
 import { avaliacoes } from "../autoavaliacao/armazenamento.mjs";
 import { LIMITE_DIAGNOSTICOS, contaDaSessao, contas, json, situacao } from "../conta/base.mjs";
-import { MAX_PRINTS, siteValido } from "../conta/vitrine.mjs";
+import { MAX_PRINTS, googleValido, siteValido } from "../conta/vitrine.mjs";
 
 export default async (req) => {
   if (req.method !== "POST") return json({ erro: "Use POST." }, 405);
@@ -20,6 +20,7 @@ export default async (req) => {
   const ev = b.evidencias || {};
   const evidencias = {
     site: siteValido(ev.site) || "",
+    google: googleValido(ev.google) || "",
     prints: (Array.isArray(ev.prints) ? ev.prints : []).filter((p) => p && String(p.id || "").startsWith(s.chave + "-")).slice(0, MAX_PRINTS).map((p) => ({ id: String(p.id), tipo: String(p.tipo || "outro") })),
   };
   v.dados.evidencias = evidencias;
