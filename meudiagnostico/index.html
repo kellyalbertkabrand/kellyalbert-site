@@ -387,7 +387,7 @@ async function telaPainel() {
     bloco = `${comprou && !d.relatorios.length ? '<p style="margin:0 0 10px;font-size:1.15rem;font-weight:700;color:#fff">Tudo certo, o seu diagnóstico está liberado! 🎉</p>' : ''}<p style="margin:0">Seu acesso ao <b>Diagnóstico Completo</b> vai até <b style="color:var(--laranja)">${dataBR(d.acesso.ate)}</b>.</p>
       ${d.restantes > 0
         ? `<p style="margin:10px 0 0;color:var(--papel-70)">${d.temTeste ? 'As 11 respostas do seu teste já estão salvas. Faltam <b style="color:#fff">24 perguntas</b>, cerca de 10 minutos.' : 'São 35 perguntas sobre a sua empresa, cerca de 15 minutos.'}</p>
-           <button class="btn" id="bt-novo">${d.relatorios.length ? 'Fazer um novo diagnóstico' : (ler(chaveRascunho()) ? 'Continuar de onde parei' : 'Começar meu diagnóstico')}</button>
+           <button class="btn" id="bt-novo">${d.relatorios.length ? 'Fazer um novo diagnóstico' : ((d.temRascunho || ler(chaveRascunho(d.email))) ? 'Continuar de onde parei' : 'Começar meu diagnóstico')}</button>
            <p class="nota">Você pode fazer mais ${d.restantes} ${d.restantes === 1 ? 'diagnóstico' : 'diagnósticos'} no período. Refaça depois de aplicar as melhorias para ver a evolução.</p>`
         : '<p class="nota">Você já usou todos os diagnósticos do seu acesso. Seus relatórios continuam abaixo.</p>'}`;
   } else if (sit === 'pendente' || comprou) {
@@ -429,7 +429,7 @@ async function telaPainel() {
 let painelDados = null;
 
 // ─── PERGUNTAS ─────────────────────────────────────────────────
-const chaveRascunho = () => 'ka_diag_rascunho_' + (sessao ? sessao.token.slice(-12) : '');
+const chaveRascunho = (email) => 'ka_diag_rascunho_' + String(email || painelDados?.email || '').toLowerCase();
 function montarEtapas(temTeste) {
   const et = [];
   if (!temTeste) {
@@ -449,15 +449,35 @@ function montarEtapas(temTeste) {
   return et;
 }
 let ETAPAS = [], resp = {}, passo = 0;
-function telaPerguntas() {
+async function telaPerguntas() {
   if (!painelDados) { location.hash = ''; return; }
   ETAPAS = montarEtapas(painelDados.temTeste);
-  const r = ler(chaveRascunho());
+  let r = ler(chaveRascunho()) || (sessao ? ler('ka_diag_rascunho_' + sessao.token.slice(-12)) : null);
+  try {
+    const d = await api('/api/conta/rascunho');
+    const sv = d.rascunho;
+    if (sv && (!r || !r.em || sv.em > r.em || (sv.passo > (r.passo || 0) && sv.em >= (r.em || '')))) r = sv;
+  } catch (e) { if (e.message === 'sessao') return; }
   resp = (r && r.temTeste === painelDados.temTeste) ? r.resp : {};
   passo = Math.min((r && r.temTeste === painelDados.temTeste) ? r.passo : 0, ETAPAS.length - 1);
   mostrarPasso();
 }
-const salvarRascunho = () => guardar(chaveRascunho(), { resp, passo, temTeste: painelDados.temTeste });
+let envioRascunho = null;
+let rascunhoPendente = null;
+function enviarRascunho() {
+  clearTimeout(envioRascunho);
+  if (!rascunhoPendente) return;
+  const corpo = JSON.stringify(rascunhoPendente); rascunhoPendente = null;
+  api('/api/conta/rascunho', { method: 'POST', body: corpo, keepalive: true }).catch(() => {});
+}
+function salvarRascunho(imediato) {
+  rascunhoPendente = { resp, passo, temTeste: painelDados.temTeste, em: new Date().toISOString() };
+  guardar(chaveRascunho(), rascunhoPendente);
+  clearTimeout(envioRascunho);
+  if (imediato) enviarRascunho(); else envioRascunho = setTimeout(enviarRascunho, 500);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') enviarRascunho(); });
+window.addEventListener('pagehide', enviarRascunho);
 
 function mostrarPasso() {
   const et = ETAPAS[passo];
@@ -496,7 +516,7 @@ function mostrarPasso() {
       ${corpo}<div class="nav"><button class="link" id="bt-voltar">‹ ${passo ? 'Voltar' : 'Painel'}</button><button class="link" id="bt-depois">Continuar depois</button></div></section>`;
   topo();
   document.getElementById('bt-voltar').onclick = () => { if (passo) { passo--; salvarRascunho(); mostrarPasso(); } else location.hash = ''; };
-  document.getElementById('bt-depois').onclick = () => { salvarRascunho(); location.hash = ''; };
+  document.getElementById('bt-depois').onclick = () => { salvarRascunho(true); location.hash = ''; };
   const err = document.getElementById('p-erro');
   const falha = m => { err.textContent = m; err.classList.add('ver'); };
   if (et.tipo === 'vitrine') return ligarVitrine(falha);
@@ -580,6 +600,7 @@ function ligarVitrine(falha) {
 function avancar() { if (passo < ETAPAS.length - 1) { passo++; salvarRascunho(); mostrarPasso(); } else { salvarRascunho(); enviar(); } }
 
 async function enviar() {
+  clearTimeout(envioRascunho); rascunhoPendente = null;
   app.innerHTML = '<div class="espera"><div class="giro"></div><h2>Enviando suas respostas…</h2></div>';
   const completo = { respostas: {} };
   COMPLETO.forEach(p => { completo.respostas[p.id] = resp[p.id]; });

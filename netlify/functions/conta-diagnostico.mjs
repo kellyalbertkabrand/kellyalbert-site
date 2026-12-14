@@ -29,6 +29,7 @@ export default async (req) => {
   s.conta.relatorios = [...(s.conta.relatorios || []), uuid];
   if (b.teste) s.conta.teste = { dados: { segmento: v.dados.segmento, clientes: v.dados.clientes, compra: v.dados.compra, respostas: v.dados.respostas, dificuldades: v.dados.dificuldades }, em: new Date().toISOString() };
   await contas().setJSON(s.chave, s.conta);
+  await contas().delete("r-" + s.chave).catch(() => {});
   await fetch(new URL("/.netlify/functions/completo-gerar-background", req.url), {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: "completo-" + uuid, token }),
   }).catch((e) => console.error("Falha ao disparar o diagnóstico", e));
