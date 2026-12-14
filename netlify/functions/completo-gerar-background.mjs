@@ -1,6 +1,7 @@
 // Segundo plano de Marca: a Inteligência Artificial escreve o Diagnóstico Completo.
 import { avaliacoes } from "../autoavaliacao/armazenamento.mjs";
 import { escreverCompleto } from "../completo/ia.mjs";
+import { carregarPrints, lerSite } from "../conta/vitrine.mjs";
 
 export default async (req) => {
   const { id, token } = await req.json().catch(() => ({}));
@@ -9,7 +10,11 @@ export default async (req) => {
   const reg = await store.get(String(id), { type: "json" });
   if (!reg || reg.token !== token || reg.status !== "gerando") return;
   try {
-    const texto = await escreverCompleto(reg.dados, reg.classe);
+    const ev = reg.dados?.evidencias || {};
+    const site = ev.site ? await lerSite(ev.site) : null;
+    const imagens = reg.dono && ev.prints?.length ? await carregarPrints(reg.dono, ev.prints) : [];
+    if (site) console.log("Site lido", ev.site, site.erro || (site.texto.length + " caracteres"));
+    const texto = await escreverCompleto(reg.dados, reg.classe, { site, imagens });
     await store.setJSON(String(id), { ...reg, status: "pronto", token: null, resultado: { ...texto, fonte: "ia" }, geradoEm: new Date().toISOString() });
   } catch (erro) {
     console.error("Falha no diagnóstico completo", id, erro);

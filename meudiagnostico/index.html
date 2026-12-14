@@ -49,6 +49,21 @@ button,input,textarea{font-family:inherit}
 .campo input:focus,.campo textarea:focus{border-color:var(--laranja);outline:none}
 .erro{display:none;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(240,135,58,.14);color:#FFD9BD;font-size:.92rem}
 .erro.ver{display:block}
+.vt-tipos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.vt-tipo{padding:9px 14px;border-radius:100px;border:1.5px solid var(--papel-20);background:transparent;color:var(--papel);font-size:.9rem;font-weight:600;cursor:pointer}
+.vt-tipo.sel{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.vt-add{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:16px;border-radius:16px;border:1.5px dashed var(--laranja);color:var(--papel);font-weight:700;cursor:pointer;text-align:center}
+.vt-add input{display:none}
+.vt-lista{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.vt-mini{position:relative;border-radius:12px;overflow:hidden;background:rgba(21,37,53,.6);aspect-ratio:9/16}
+.vt-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.vt-mini span{position:absolute;left:0;right:0;bottom:0;padding:4px 6px;background:rgba(21,37,53,.85);font-size:.68rem;font-weight:700;text-align:center}
+.vt-mini button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(21,37,53,.85);color:#fff;font-size:1rem;line-height:1;cursor:pointer}
+.vt-status{margin:10px 0 0;font-size:.88rem;color:var(--papel-70)}
+.vt-bloco{margin-top:22px;padding-top:18px;border-top:1px solid var(--papel-20)}
+.vt-bloco h3{margin:0;font-size:1.02rem}
+.dc-itens--vt li::before{content:"•";background:#3D6B7E}
+.dc-vt h3{margin:16px 0 0;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:#B5561A}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin-top:18px;padding:14px 20px;border:0;border-radius:100px;background:var(--laranja);color:#fff;font-size:.95rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .2s,transform .1s}
 .btn:hover{background:#F59B57}.btn:active{transform:scale(.99)}
 .btn[disabled]{opacity:.5;cursor:default}
@@ -430,6 +445,7 @@ function montarEtapas(temTeste) {
     else if (p.tipo === 'multi') et.push({ id: p.id, tipo: 'multi', q: p.q, ajuda: p.ajuda, opcoes: p.opcoes, outro: p.outro, bloco });
     else et.push({ id: p.id, tipo: 'opcao', q: p.q, r: p.r.map(x => x[0]), bloco, tema: p.tema });
   });
+  et.push({ id: 'evidencias', tipo: 'vitrine', q: 'Mostre a sua marca', ajuda: 'Opcional, mas deixa o diagnóstico muito mais preciso: a análise passa a olhar o que a sua marca mostra de verdade.', bloco: 'Para terminar', extra: true });
   return et;
 }
 let ETAPAS = [], resp = {}, passo = 0;
@@ -447,7 +463,7 @@ function mostrarPasso() {
   const et = ETAPAS[passo];
   const feitas = (painelDados.temTeste ? 11 : 0) + ETAPAS.slice(0, passo).filter(e => !e.extra).length;
   const totalExib = TOTAL_COMPLETO;
-  const rotuloNum = et.extra ? 'Antes das perguntas' : `Pergunta ${feitas + 1} de ${totalExib}`;
+  const rotuloNum = et.tipo === 'vitrine' ? 'Etapa final, opcional' : et.extra ? 'Antes das perguntas' : `Pergunta ${feitas + 1} de ${totalExib}`;
   let corpo = '';
   if (et.tipo === 'texto') {
     corpo = `<form id="f-passo" novalidate><div class="campo" style="margin-top:18px">${et.ajuda ? `<small>${esc(et.ajuda)}</small>` : ''}
@@ -459,6 +475,15 @@ function mostrarPasso() {
     corpo = `<div class="opcoes">${et.opcoes.map(o => `<button type="button" class="opcao multi${marcados.includes(o) ? ' sel' : ''}" data-valor="${esc(o)}"><span class="marca"></span><span>${esc(o)}</span></button>`).join('')}</div>
       <div class="campo" style="margin-top:14px"><label for="c-outro">${esc(et.outro)} (opcional)</label><input id="c-outro" type="text" maxlength="100" value="${esc(outro)}" autocomplete="off"></div>
       <p class="erro" id="p-erro" role="alert"></p><button class="btn" id="bt-ok">Continuar</button>`;
+  } else if (et.tipo === 'vitrine') {
+    const ev = resp.evidencias || (resp.evidencias = { site: '', prints: [] });
+    corpo = `<p class="pergunta__ajuda">${esc(et.ajuda)}</p>
+      <div class="campo" style="margin-top:18px"><label for="c-site">Site da empresa</label><small>Se tiver. Ex.: www.suaempresa.com.br</small><input id="c-site" type="url" inputmode="url" maxlength="200" value="${esc(ev.site || '')}" autocomplete="off" placeholder="www."></div>
+      <div class="vt-bloco"><h3>Prints da sua marca</h3><small style="display:block;margin-top:6px;font-size:.84rem;color:var(--papel-70);line-height:1.45">Até ${8} imagens. Vale o perfil e alguns posts do Instagram ou do TikTok, e as avaliações do Google. Escolha o tipo e adicione.</small>
+        <div class="vt-tipos">${[['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['google', 'Avaliações do Google'], ['outro', 'Outro']].map(([k, n], i) => `<button type="button" class="vt-tipo${i === 0 ? ' sel' : ''}" data-tipo="${k}">${n}</button>`).join('')}</div>
+        <label class="vt-add">+ Adicionar prints<input type="file" id="c-prints" accept="image/*" multiple></label>
+        <p class="vt-status" id="vt-status"></p><div class="vt-lista" id="vt-lista"></div></div>
+      <p class="erro" id="p-erro" role="alert"></p><button class="btn" type="button" id="bt-ok" style="margin-top:20px">Gerar meu diagnóstico</button>`;
   } else {
     corpo = `<div class="opcoes">${et.r.map((o, i) => `<button type="button" class="opcao${resp[et.id] === i ? ' sel' : ''}" data-i="${i}"><span class="marca"></span><span>${esc(o)}</span></button>`).join('')}</div>
       ${resp[et.id] !== undefined ? '<button class="btn" type="button" id="bt-seguir">Continuar</button>' : ''}`;
@@ -472,6 +497,7 @@ function mostrarPasso() {
   document.getElementById('bt-depois').onclick = () => { salvarRascunho(); location.hash = ''; };
   const err = document.getElementById('p-erro');
   const falha = m => { err.textContent = m; err.classList.add('ver'); };
+  if (et.tipo === 'vitrine') return ligarVitrine(falha);
   if (et.tipo === 'opcao') {
     let ok = false;
     app.querySelectorAll('.opcao').forEach(b => b.onclick = () => { if (ok) return; ok = true; app.querySelectorAll('.opcao').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); resp[et.id] = Number(b.dataset.i); setTimeout(avancar, 200); });
@@ -495,13 +521,61 @@ function mostrarPasso() {
     });
   }
 }
+const NOMES_PRINT = { instagram: 'Instagram', tiktok: 'TikTok', google: 'Google', outro: 'Outro' };
+const miniaturas = {};
+function reduzirImagem(arq) {
+  return new Promise((ok, erro) => {
+    const url = URL.createObjectURL(arq), img = new Image();
+    img.onload = () => {
+      const lado = 1400, k = Math.min(1, lado / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); erro(new Error('Não foi possível abrir esta imagem.')); };
+    img.src = url;
+  });
+}
+function ligarVitrine(falha) {
+  const ev = resp.evidencias;
+  let tipo = 'instagram';
+  const errEl = document.getElementById('p-erro'); const limpaErro = () => errEl.classList.remove('ver');
+  document.getElementById('c-site').oninput = limpaErro;
+  const status = document.getElementById('vt-status'), listaEl = document.getElementById('vt-lista');
+  const desenhar = () => {
+    listaEl.innerHTML = ev.prints.map((p, i) => `<div class="vt-mini">${miniaturas[p.id] ? `<img src="${miniaturas[p.id]}" alt="">` : ''}<span>${NOMES_PRINT[p.tipo] || ''}</span><button type="button" data-i="${i}" aria-label="Remover">×</button></div>`).join('');
+    listaEl.querySelectorAll('button').forEach(b => b.onclick = () => { ev.prints.splice(Number(b.dataset.i), 1); salvarRascunho(); desenhar(); });
+  };
+  desenhar();
+  app.querySelectorAll('.vt-tipo').forEach(b => b.onclick = () => { app.querySelectorAll('.vt-tipo').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); tipo = b.dataset.tipo; });
+  document.getElementById('c-prints').onchange = async e => {
+    limpaErro(); const arqs = [...e.target.files]; e.target.value = '';
+    for (const arq of arqs) {
+      if (ev.prints.length >= 8) { falha('Você já adicionou 8 prints, o máximo.'); break; }
+      status.textContent = 'Enviando print…';
+      try {
+        const dataUrl = await reduzirImagem(arq);
+        const d = await api('/api/conta/print', { method: 'POST', body: JSON.stringify({ imagem: dataUrl, tipo }) });
+        miniaturas[d.id] = dataUrl; ev.prints.push({ id: d.id, tipo: d.tipo }); salvarRascunho(); desenhar();
+      } catch (er) { if (er.message === 'sessao') return; falha(er.message); }
+    }
+    status.textContent = ev.prints.length ? ev.prints.length + (ev.prints.length > 1 ? ' prints adicionados.' : ' print adicionado.') : '';
+  };
+  document.getElementById('bt-ok').onclick = () => {
+    let site = document.getElementById('c-site').value.trim();
+    if (site && !/^https?:\/\//i.test(site)) site = 'https://' + site;
+    if (site && !/^https?:\/\/[^\s.\/]+\.[^\s]{2,}$/i.test(site)) return falha('Confira o endereço do site. Ex.: www.suaempresa.com.br');
+    ev.site = site; avancar();
+  };
+}
 function avancar() { if (passo < ETAPAS.length - 1) { passo++; salvarRascunho(); mostrarPasso(); } else { salvarRascunho(); enviar(); } }
 
 async function enviar() {
   app.innerHTML = '<div class="espera"><div class="giro"></div><h2>Enviando suas respostas…</h2></div>';
   const completo = { respostas: {} };
   COMPLETO.forEach(p => { completo.respostas[p.id] = resp[p.id]; });
-  const corpo = { completo };
+  const ev = resp.evidencias || {};
+  const corpo = { completo, evidencias: { site: ev.site || '', prints: (ev.prints || []).map(p => ({ id: p.id, tipo: p.tipo })) } };
   if (!painelDados.temTeste) {
     const r = {}; PERGUNTAS.forEach(p => { r[p.id] = resp[p.id]; });
     const dif = (resp.dificuldades || []).map(x => x.startsWith('Outra: ') ? x : x);
@@ -523,7 +597,7 @@ let espera = null;
 async function telaRelatorio(id) {
   clearTimeout(espera);
   const inicio = Date.now();
-  const frases = ['Cruzando as suas 35 respostas…', 'Comparando o que a sua marca entrega com o que ela mostra…', 'Escolhendo as três prioridades…', 'Montando o passo a passo de cada prioridade…'];
+  const frases = ['Cruzando as suas 35 respostas…', 'Olhando o site e os prints da sua marca…', 'Comparando o que a sua marca entrega com o que ela mostra…', 'Escolhendo as três prioridades…', 'Montando o passo a passo de cada prioridade…'];
   app.innerHTML = `<div class="espera"><div class="giro"></div><h2>Preparando o seu diagnóstico</h2><p id="frase">${frases[0]}</p><p style="font-size:.88rem">Leva cerca de 1 minuto. Se preferir, volte depois: ele fica salvo na sua área.</p><button class="link" id="bt-p" style="margin-top:14px">Voltar ao painel</button></div>`;
   document.getElementById('bt-p').onclick = () => { location.hash = ''; };
   let k = 0;
@@ -544,6 +618,14 @@ const ICO = {
   responsavel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
   acompanhar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
 };
+function vitrineHtml(v, num) {
+  if (!v) return '';
+  const grupos = [['site', 'No seu site'], ['redes', 'Nas suas redes sociais'], ['avaliacoes', 'Nas avaliações do Google']].filter(([k]) => v[k] && v[k].length);
+  if (!grupos.length && !v.coerencia) return '';
+  return `<section class="dc-sec dc-vt"><p class="dc-eyebrow">${num()}O que a sua marca mostra no site e nas redes</p>
+    ${grupos.map(([k, n]) => `<h3>${n}</h3><ul class="dc-itens dc-itens--vt">${v[k].map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}
+    ${v.coerencia ? `<div class="dc-ee__dist"><b>Com as suas respostas</b><p>${esc(v.coerencia)}</p></div>` : ''}</section>`;
+}
 function mostrarRelatorio(d) {
   const t = d.resultado || {}, cc = d.classe, c = d.dados.completo || {};
   let n = 0; const num = () => '<span class="num">' + (++n) + '</span>';
@@ -565,6 +647,7 @@ function mostrarRelatorio(d) {
       <section class="dc-sec"><p class="dc-eyebrow">${num()}O que a sua marca entrega × O que a sua marca mostra</p>
         <div class="dc-ee"><div class="dc-ee__col"><b>O que a sua marca entrega</b><p>${esc(ee.entrega)}</p></div><div class="dc-ee__x">×</div><div class="dc-ee__col"><b>O que a sua marca mostra</b><p>${esc(ee.enxerga)}</p></div></div>
         <div class="dc-ee__dist"><b>A distância</b><p>${esc(ee.distancia)}</p></div></section>
+      ${vitrineHtml(t.vitrine, num)}
       <section class="dc-sec"><p class="dc-eyebrow">${num()}Análise dos dois pilares</p>${(t.pilares || []).map(pilar).join('')}</section>
       <section class="dc-sec"><p class="dc-eyebrow">${num()}Suas 3 prioridades</p><p class="dc-intro">Para cada prioridade, uma prática contínua: o que melhorar, como implementar, como virar rotina, quem cuida e como acompanhar.</p>${(t.prioridades || []).map(prio).join('')}</section>
       <section class="dc-aviso">Este diagnóstico é baseado nas informações fornecidas por você, e não em uma pesquisa com os seus clientes. Ele identifica oportunidades e orienta melhorias; não substitui um projeto completo de posicionamento.</section>

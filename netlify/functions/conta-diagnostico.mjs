@@ -2,6 +2,7 @@
 import { classificarCompleto, completoDeReserva, validarCompleto } from "../../valorpercebido/regras.mjs";
 import { avaliacoes } from "../autoavaliacao/armazenamento.mjs";
 import { LIMITE_DIAGNOSTICOS, contaDaSessao, contas, json, situacao } from "../conta/base.mjs";
+import { MAX_PRINTS, siteValido } from "../conta/vitrine.mjs";
 
 export default async (req) => {
   if (req.method !== "POST") return json({ erro: "Use POST." }, 405);
@@ -15,6 +16,13 @@ export default async (req) => {
   const v = validarCompleto({ ...teste, completo: b.completo });
   if (!v.ok) return json({ erro: v.erro }, 400);
   const cc = classificarCompleto(v.dados.respostas, v.dados.completo.respostas);
+  // Vitrine da marca (opcional): site e prints das redes e das avaliações.
+  const ev = b.evidencias || {};
+  const evidencias = {
+    site: siteValido(ev.site) || "",
+    prints: (Array.isArray(ev.prints) ? ev.prints : []).filter((p) => p && String(p.id || "").startsWith(s.chave + "-")).slice(0, MAX_PRINTS).map((p) => ({ id: String(p.id), tipo: String(p.tipo || "outro") })),
+  };
+  v.dados.evidencias = evidencias;
   const uuid = crypto.randomUUID(), token = crypto.randomUUID();
   await avaliacoes().setJSON("completo-" + uuid, { status: "gerando", token, dono: s.chave, dados: v.dados, classe: cc, resultado: { ...completoDeReserva(cc), fonte: "regras" }, criadoEm: new Date().toISOString() });
   s.conta.relatorios = [...(s.conta.relatorios || []), uuid];
