@@ -31,8 +31,16 @@ export const CONTEXTO = [
     ajuda: 'Quanto mais específico, mais precisa fica a análise. Ex.: padaria artesanal, loja de roupas infantis, loja de roupas masculinas, escritório de advocacia tributária, clínica de estética facial, farmácia de manipulação.' },
   { id: 'clientes', q: 'Quem são seus principais clientes?', r: ['Consumidores finais', 'Outras empresas', 'Os dois'] },
   { id: 'compra', q: 'Com que frequência um cliente costuma comprar de você?',
-    r: ['Toda semana ou todo mês', 'Algumas vezes por ano', 'Uma vez a cada poucos anos', 'Normalmente uma vez só'] }
+    r: ['Toda semana ou todo mês', 'Algumas vezes por ano', 'Uma vez a cada poucos anos', 'Normalmente uma vez só'] },
+  // Direciona o texto das perguntas: quem vende produtos vê versões pensadas para produto (padaria, loja, indústria).
+  { id: 'vende', q: 'O que a sua empresa vende?', r: ['Produtos', 'Serviços', 'Produtos e serviços'] }
 ];
+
+// Versão da pergunta para quem vende só produtos (mesma quantidade de opções e mesma classificação).
+export function textoPergunta(p, vende) {
+  const v = vende === 'Produtos' && p.prod ? p.prod : null;
+  return { q: (v && v.q) || p.q, r: p.r.map((x, i) => (v && v.r[i]) || x[0]) };
+}
 
 export const PILARES = {
   1: { nome: 'Sinais de força da marca', sub: 'O que sustenta a escolha pela sua empresa' },
@@ -47,7 +55,7 @@ export const PERGUNTAS = [
         ['Percebemos que voltam, mas não registramos.', 'B'],
         ['Poucos clientes voltam.', 'C'],
         ['No nosso negócio, o cliente costuma comprar uma vez só.', 'NA']] },
-  { id: 'P2', pilar: 1, tema: 'Indicações',
+  { id: 'P2', prod: { q: 'Clientes novos chegam porque alguém recomendou a sua empresa?', r: ["Muitos, e perguntamos como conheceram a empresa.", "Muitos, mas não registramos.", "Alguns, de vez em quando.", "Raramente.", "Não sabemos dizer."] }, pilar: 1, tema: 'Indicações',
     q: 'Seus clientes chegam por indicação?',
     r: [['Muitos, e sabemos quem indicou.', 'A'],
         ['Muitos, mas não registramos.', 'B'],
@@ -68,13 +76,13 @@ export const PERGUNTAS = [
         ['Sim, mas quase não falamos disso para o cliente.', 'B'],
         ['Falamos em qualidade e bom atendimento.', 'C'],
         ['Não vemos uma diferença clara.', 'C']] },
-  { id: 'P5', pilar: 1, tema: 'Promessas',
+  { id: 'P5', prod: { q: 'Como você confere se cada produto sai como deveria antes de chegar ao cliente?', r: ["Temos um padrão e conferimos sempre.", "Temos orientações, mas não conferimos.", "Só quando aparece um problema.", "Não conferimos."] }, pilar: 1, tema: 'Promessas',
     q: 'Como você confere se a empresa entrega o que promete?',
     r: [['Temos um processo e conferimos sempre.', 'A'],
         ['Temos orientações, mas não conferimos.', 'B'],
         ['Só quando aparece um problema.', 'C'],
         ['Não conferimos.', 'C']] },
-  { id: 'P6', pilar: 1, tema: 'Provas de qualidade',
+  { id: 'P6', prod: { q: 'Você tem provas da qualidade dos seus produtos, como avaliações, fotos de clientes ou elogios?', r: ["Sim, organizadas e atualizadas.", "Temos algumas, mas espalhadas.", "Temos bons exemplos, mas nunca registramos.", "Não temos."] }, pilar: 1, tema: 'Provas de qualidade',
     q: 'Você tem provas da qualidade do seu trabalho, como avaliações, resultados ou casos?',
     r: [['Sim, organizadas e atualizadas.', 'A'],
         ['Temos algumas, mas espalhadas.', 'B'],
@@ -223,11 +231,11 @@ export const AVISO = 'Este resultado é baseado nas suas respostas, e não em um
 
 // ─── Classificação ───
 // respostas: { P1: índice da alternativa, ..., P11 }
-export function classificar(respostas) {
+export function classificar(respostas, vende) {
   const itens = PERGUNTAS.map(p => {
     const i = Number(respostas[p.id]);
-    const alt = p.r[i];
-    return { id: p.id, pilar: p.pilar, tema: p.tema, pergunta: p.q, resposta: alt ? alt[0] : '', situacao: alt ? alt[1] : 'D' };
+    const alt = p.r[i], tx = textoPergunta(p, vende);
+    return { id: p.id, pilar: p.pilar, tema: p.tema, pergunta: tx.q, resposta: alt ? tx.r[i] : '', situacao: alt ? alt[1] : 'D' };
   });
   const pilares = {};
   [1, 2].forEach(n => {
@@ -394,6 +402,7 @@ export function validarEntrada(e) {
   if (!clientes) return erro('Informe quem são seus principais clientes.');
   const compra = CONTEXTO[2].r.includes(e.compra) ? e.compra : '';
   if (!compra) return erro('Informe a frequência de compra.');
+  const vende = CONTEXTO[3].r.includes(e.vende) ? e.vende : ''; // opcional: testes antigos não tinham
   const r = e.respostas || {};
   const respostas = {};
   for (const p of PERGUNTAS) {
@@ -406,7 +415,7 @@ export function validarEntrada(e) {
     .map(d => String(d).slice(0, 140))
     .filter(d => todas.includes(d) || d.startsWith('Outra: ') || d === DIFICULDADES.nenhuma)
     .slice(0, 20);
-  return { ok: true, dados: { segmento, clientes, compra, respostas, dificuldades } };
+  return { ok: true, dados: { segmento, clientes, compra, vende, respostas, dificuldades } };
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -442,22 +451,22 @@ export const COMPLETO = [
   { id: 'E2', pilar: 1, tema: 'Retrabalho e trocas', q: 'Com que frequência você precisa refazer um trabalho, trocar ou devolver algo para o cliente?', r: [
     ['Quase nunca, e quando acontece registramos o motivo.', 'A'], ['Quase nunca, mas não registramos.', 'B'], ['De vez em quando.', 'B'], ['Com frequência.', 'C'],
     ['Não se aplica ao meu negócio.', 'NA'], ['Não sei dizer.', 'D']] },
-  { id: 'E3', pilar: 1, tema: 'Experiência do cliente', q: 'Como é a experiência do cliente, do primeiro contato até depois da compra?', r: [
+  { id: 'E3', prod: { q: 'Como é a experiência do cliente, da chegada até depois da compra?', r: ["Cada etapa tem um jeito combinado de atender, da recepção à embalagem e ao pós-venda.", "O atendimento é bom, mas cada pessoa atende do seu jeito.", "Atendemos bem na compra, mas depois quase não há contato.", "Recebemos reclamações de demora, fila ou falta de retorno.", "Nunca olhamos o atendimento como etapas."] }, pilar: 1, tema: 'Experiência do cliente', q: 'Como é a experiência do cliente, do primeiro contato até depois da compra?', r: [
     ['Cada etapa tem um jeito combinado de atender, inclusive o pós-venda.', 'A'], ['O atendimento é bom, mas cada pessoa atende do seu jeito.', 'B'],
     ['Atendemos bem na venda, mas depois da compra quase não há contato.', 'C'], ['Recebemos reclamações de demora ou falta de retorno.', 'C'], ['Nunca olhamos o atendimento como etapas.', 'D']] },
-  { id: 'E4', pilar: 1, tema: 'Tempo de resposta', q: 'Quanto tempo o cliente costuma esperar por uma resposta?', r: [
+  { id: 'E4', prod: { q: 'Quanto tempo o cliente espera para ser atendido ou ter resposta (no balcão, no WhatsApp ou nas redes)?', r: [] }, pilar: 1, tema: 'Tempo de resposta', q: 'Quanto tempo o cliente costuma esperar por uma resposta?', r: [
     ['Pouco tempo, com um prazo combinado com a equipe.', 'A'], ['Respondemos no mesmo dia, mas sem prazo definido.', 'B'],
     ['Depende de quem atende e do dia.', 'B'], ['Às vezes o cliente fica sem resposta.', 'C'], ['Não sei dizer.', 'D']] },
-  { id: 'E5', pilar: 1, tema: 'Pós-venda', q: 'O que acontece depois que o cliente compra ou termina o atendimento?', r: [
+  { id: 'E5', prod: { q: 'O que acontece depois que o cliente compra?', r: ["Temos um jeito combinado de manter contato (cadastro, lista de WhatsApp ou programa de fidelidade).", "Mandamos mensagem de vez em quando, sem rotina.", "Avisamos de novidades ou promoções quando surge oportunidade.", "Só falamos com o cliente quando ele volta."] }, pilar: 1, tema: 'Pós-venda', q: 'O que acontece depois que o cliente compra ou termina o atendimento?', r: [
     ['Temos um contato combinado depois da entrega ou do atendimento para saber como foi.', 'A'], ['Mandamos mensagem de vez em quando, sem rotina.', 'B'],
     ['Oferecemos algo novo ou um retorno quando surge oportunidade.', 'B'], ['Só falamos com o cliente se ele procurar.', 'C']] },
-  { id: 'E6', pilar: 1, tema: 'Venda e entrega alinhadas', q: 'O que a venda promete é o mesmo que a entrega cumpre?', r: [
+  { id: 'E6', prod: { q: 'O que a vitrine, o cardápio, as fotos e quem vende prometem é o que o cliente recebe?', r: ["Sim: o que mostramos é o que entregamos, e conferimos.", "Quem vende é quem produz, então fica igual.", "Quase sempre, mas às vezes a foto ou a promessa é melhor que o produto.", "Já tivemos reclamações porque o produto não era o anunciado.", "Não sei dizer."] }, pilar: 1, tema: 'Venda e entrega alinhadas', q: 'O que a venda promete é o mesmo que a entrega cumpre?', r: [
     ['Sim: venda e entrega combinam as promessas e conferimos.', 'A'], ['Quem vende é quem entrega, então fica igual.', 'B'],
     ['Quase sempre, mas às vezes a venda promete mais.', 'B'], ['Já tivemos problemas por prometer o que não foi entregue.', 'C'], ['Não sei dizer.', 'D']] },
   { id: 'E7', pilar: 1, tema: 'Consistência do atendimento', q: 'Se o cliente for atendido por pessoas diferentes, a experiência é a mesma?', r: [
     ['Sim, temos processos definidos e a equipe é treinada neles.', 'A'], ['Na maior parte das vezes, mas depende de quem atende.', 'B'],
     ['É igual quando eu estou presente; sem mim, muda.', 'B'], ['Varia bastante de um atendimento para outro.', 'C'], ['Não sei dizer.', 'D']] },
-  { id: 'E8', pilar: 1, tema: 'Dependência do dono', q: 'Se você ficar uma semana fora, o que acontece com o atendimento e a entrega?', r: [
+  { id: 'E8', prod: { q: 'Se você ficar uma semana fora, o que acontece com o atendimento e a produção?', r: ["Segue igual: a equipe sabe o que fazer.", "Segue, mas com algumas falhas.", "Trabalho sozinho: a empresa fecha ou reduz o atendimento.", "Muita coisa para ou atrasa.", "Nunca aconteceu, não sei dizer."] }, pilar: 1, tema: 'Dependência do dono', q: 'Se você ficar uma semana fora, o que acontece com o atendimento e a entrega?', r: [
     ['Segue igual: a equipe sabe o que fazer.', 'A'], ['Segue, mas com algumas falhas.', 'B'],
     ['Trabalho sozinho: aviso os clientes e reorganizo os prazos.', 'B'], ['Muita coisa para ou atrasa.', 'C'], ['Nunca aconteceu, não sei dizer.', 'D']] },
   { id: 'E9', pilar: 1, tema: 'Motivos de saída', q: 'Você sabe por que alguns clientes deixam de comprar?', r: [
@@ -474,21 +483,21 @@ export const COMPLETO = [
   { id: 'M2', pilar: 2, tema: 'Diferencial próprio', q: 'Um concorrente poderia dizer o mesmo diferencial que você diz?', r: [
     ['Não: é algo que só a gente pode dizer, e conseguimos provar.', 'A'], ['Em parte: temos algo próprio, mas falamos de forma parecida.', 'B'],
     ['Sim: falamos de qualidade, atendimento e preço, como todos.', 'C'], ['Nunca comparei.', 'D']] },
-  { id: 'M3', pilar: 2, tema: 'Clareza do que o cliente paga', q: 'O cliente entende o que está pagando e o resultado que vai ter?', r: [
+  { id: 'M3', prod: { q: 'O cliente entende o que torna o seu produto especial e por que ele vale o preço?', r: ["Sim: mostramos ingredientes, origem, processo ou benefícios antes do preço.", "Em parte: explicamos quando o cliente pergunta.", "Mostramos o produto e o preço.", "Não sei dizer."] }, pilar: 2, tema: 'Clareza do que o cliente paga', q: 'O cliente entende o que está pagando e o resultado que vai ter?', r: [
     ['Sim: mostramos o que está incluído e o resultado esperado antes do preço.', 'A'], ['Em parte: explicamos quando o cliente pergunta.', 'B'],
     ['Mostramos o produto ou serviço e o preço.', 'C'], ['Não sei dizer.', 'D']] },
-  { id: 'M4', pilar: 2, tema: 'Material de venda', q: 'Existe material de apoio para vender (apresentação, proposta, catálogo, roteiro)?', r: [
+  { id: 'M4', prod: { q: 'Existe material de apoio para vender (catálogo, cardápio, fotos e descrição dos produtos, roteiro de atendimento)?', r: [] }, pilar: 2, tema: 'Material de venda', q: 'Existe material de apoio para vender (apresentação, proposta, catálogo, roteiro)?', r: [
     ['Sim, atualizado e usado por todos.', 'A'], ['Sim, mas desatualizado ou pouco usado.', 'B'], ['Cada um usa o que tem.', 'B'], ['Não temos.', 'C']] },
-  { id: 'M5', pilar: 2, tema: 'Momento do preço', q: 'Quando o preço aparece na conversa com o cliente?', r: [
+  { id: 'M5', prod: { q: 'Como o preço aparece para o cliente?', r: ["Junto com o que torna o produto especial (ingredientes, origem, benefício).", "Varia conforme o produto ou quem atende.", "Só na etiqueta ou na tabela, sem explicação.", "O preço é o principal destaque (promoções e ofertas)."] }, pilar: 2, tema: 'Momento do preço', q: 'Quando o preço aparece na conversa com o cliente?', r: [
     ['Depois de o cliente entender o valor e os benefícios.', 'A'], ['Varia conforme quem atende.', 'B'],
     ['Logo no começo, porque o cliente pergunta.', 'C'], ['O preço é a primeira coisa que mostramos.', 'C']] },
-  { id: 'M6', pilar: 2, tema: 'Demonstração de resultados', q: 'A empresa mostra resultados concretos do que entrega (números, antes e depois, casos)?', r: [
+  { id: 'M6', prod: { q: 'A empresa mostra provas concretas do que entrega (fotos reais, depoimentos, prêmios, números de vendas)?', r: ["Sim, temos provas organizadas e usamos na venda e na comunicação.", "Temos, mas mostramos pouco.", "Temos bons retornos, mas nunca registramos.", "Não acompanhamos isso."] }, pilar: 2, tema: 'Demonstração de resultados', q: 'A empresa mostra resultados concretos do que entrega (números, antes e depois, casos)?', r: [
     ['Sim, temos resultados organizados e usamos na venda e na comunicação.', 'A'], ['Temos resultados, mas mostramos pouco ou só quando pedem.', 'B'],
     ['Temos bons resultados, mas nunca registramos.', 'C'], ['Não sabemos medir os resultados que entregamos.', 'C']] },
   { id: 'M7', pilar: 2, tema: 'Perfil no Google', q: 'Como está o perfil da sua empresa no Google (nota, avaliações e respostas)?', r: [
     ['Nota alta, muitas avaliações e respondemos todas.', 'A'], ['Temos avaliações, mas respondemos pouco.', 'B'],
     ['Poucas avaliações ou perfil desatualizado.', 'C'], ['Não temos perfil no Google.', 'C'], ['Não sei como está.', 'D']] },
-  { id: 'M8', pilar: 2, tema: 'Pedido de avaliações', q: 'A empresa pede avaliações e depoimentos com regularidade?', r: [
+  { id: 'M8', prod: { q: null, r: ["Sim, faz parte da rotina depois de cada compra.", "Às vezes, quando lembramos.", "Só quando o cliente elogia por conta própria.", "Não pedimos."] }, pilar: 2, tema: 'Pedido de avaliações', q: 'A empresa pede avaliações e depoimentos com regularidade?', r: [
     ['Sim, faz parte da rotina após cada venda ou entrega.', 'A'], ['Às vezes, quando lembramos.', 'B'],
     ['Só quando o cliente elogia por conta própria.', 'B'], ['Não pedimos.', 'C']] },
   { id: 'M9', pilar: 2, tema: 'Mensagem nos canais', q: 'Site, redes sociais, WhatsApp, propostas e atendimento passam a mesma mensagem?', r: [
@@ -503,11 +512,11 @@ export const TOTAL_COMPLETO = 11 + COMPLETO.length; // 38
 export const ESTADOS_COMPLETO = { forte: 'Estruturado', desenvolvimento: 'Em desenvolvimento', fragil: 'Frágil', inconclusivo: 'Precisa ser verificado' };
 
 // Junta as 11 respostas do teste com as 24 novas e calcula o índice de 0 a 100 de cada pilar.
-export function classificarCompleto(resp11, resp24) {
-  const base = classificar(resp11).itens.map(x => ({ ...x, pilar: PILAR_DO_TESTE[x.id] }));
+export function classificarCompleto(resp11, resp24, vende) {
+  const base = classificar(resp11, vende).itens.map(x => ({ ...x, pilar: PILAR_DO_TESTE[x.id] }));
   const novas = COMPLETO.filter(p => p.r).map(p => {
-    const [resposta, situacao] = p.r[Number(resp24[p.id])];
-    return { id: p.id, pilar: p.pilar, tema: p.tema, pergunta: p.q, resposta, situacao };
+    const i = Number(resp24[p.id]), situacao = p.r[i][1], tx = textoPergunta(p, vende);
+    return { id: p.id, pilar: p.pilar, tema: p.tema, pergunta: tx.q, resposta: tx.r[i], situacao };
   });
   const itens = [...base, ...novas];
   const pilares = {};

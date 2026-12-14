@@ -91,6 +91,7 @@ button,input{font-family:inherit}
 .bolha{max-width:86%;padding:12px 15px;border-radius:18px;font-size:1rem;line-height:1.45;animation:entra .25s ease}
 .bolha--bot{background:var(--azul2);border-bottom-left-radius:6px;align-self:flex-start}
 .bolha--user{background:var(--laranja);color:var(--marinho);font-weight:600;border-bottom-right-radius:6px;align-self:flex-end}
+.num-pergunta{align-self:flex-start;margin:10px 0 -4px;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja,#D86F2A)}
 .bloco-marca{align-self:stretch;text-align:center;margin:14px 0 14px;padding:18px 0 18px;border-top:1px solid var(--papel-20);border-bottom:1px solid var(--papel-20);animation:entra .25s ease}
 .bloco-marca small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--laranja-claro)}
 .bloco-marca strong{display:block;text-wrap:balance;margin-top:4px;font-size:1.5rem;font-weight:800;line-height:1.15;color:#fff}
@@ -540,7 +541,7 @@ a.pv-bt{text-decoration:none}
 <script type="module">
 // Teste de Autoavaliação de Marca (Campanha Crise).
 // Perguntas, classificação e textos de reserva ficam em /valorpercebido/regras.mjs (o mesmo arquivo que a função usa).
-import { CONTEXTO, PERGUNTAS, PILARES, DIFICULDADES, PERFIS, NATUREZA, ROTULOS, REFLETE, AVISO, FERRAMENTA, classificar, textosDeReserva, COMPLETO, TOTAL_COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, classificarCompleto, completoDeReserva } from '/valorpercebido/regras.mjs?v=17';
+import { CONTEXTO, PERGUNTAS, PILARES, DIFICULDADES, PERFIS, NATUREZA, ROTULOS, REFLETE, AVISO, FERRAMENTA, classificar, textosDeReserva, COMPLETO, TOTAL_COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, classificarCompleto, textoPergunta, completoDeReserva } from '/valorpercebido/regras.mjs?v=18';
 
 // ─── CONFIGURAÇÃO ───────────────────────────────────────────────
 var CONFIG = {
@@ -592,6 +593,11 @@ PERGUNTAS.forEach(function(p){
 });
 ETAPAS.push({ id:'dificuldades', tipo:'dificuldades' });
 var TOTAL_PERGUNTAS = PERGUNTAS.length;
+// Texto da pergunta conforme o que a empresa vende (produtos ganham versões próprias).
+var DEFS = {}; PERGUNTAS.concat(COMPLETO).forEach(function(p){ DEFS[p.id]=p; });
+function vendeAtual(){ var i = estado.respostas.vende; return i==null ? '' : CONTEXTO[3].r[i]; }
+function tx(et){ var d = DEFS[et.id]; if(!d || !d.r) return { q:et.q, r:et.r }; return textoPergunta(d, vendeAtual()); }
+function numPergunta(et){ if(!et.pergunta) return ''; var n = 0; for(var i=0;i<ETAPAS.length;i++){ if(ETAPAS[i].pergunta) n++; if(ETAPAS[i]===et) break; } return n; }
 // Fase 2 (diagnóstico completo): 27 perguntas novas.
 var ETAPAS2 = COMPLETO.map(function(p){
   if(p.tipo==='texto') return { id:p.id, tipo:'texto', q:p.q, ajuda:p.ajuda, max:p.max, curto:!p.longo, obrigatorio:!!p.obrigatorio, opcional:!!p.opcional, bloco:p.bloco||null, fase2:true };
@@ -690,7 +696,7 @@ function botoes(lista){
 function textoResposta(et){
   if(et.tipo==='dificuldades') return textoDificuldades();
   var v = estado.respostas[et.id];
-  if(et.tipo==='opcoes') return et.r[v] || '';
+  if(et.tipo==='opcoes') return tx(et).r[v] || '';
   if(et.tipo==='multi') return (v||[]).map(function(x){ return x.replace(/^Outro canal: /,''); }).join(', ');
   if(et.tipo==='lista') return String(v||'').replace(/^Outro: /,'');
   return v ? v : 'Pulei';
@@ -706,7 +712,8 @@ function redesenhar(){
   for(var i=de;i<estado.passo;i++){
     var et = ETAPAS[i];
     if(et.bloco) marcaBloco(et.bloco);
-    bolhaFixa(et.tipo==='dificuldades' ? DIFICULDADES.titulo : et.q);
+    if(et.pergunta) numeroFixo(et);
+    bolhaFixa(et.tipo==='dificuldades' ? DIFICULDADES.titulo : tx(et).q);
     usuario(textoResposta(et));
   }
 }
@@ -756,10 +763,13 @@ function perguntar(){
   return perguntarDificuldades(et);
 }
 
+function numeroFixo(et){ var n = numPergunta(et); if(!n) return; var d=document.createElement('p'); d.className='num-pergunta'; d.textContent='Pergunta '+n+' de '+TOTAL_PERGUNTAS; body.appendChild(d); }
 function perguntarOpcoes(et){
-  bot(et.q, function(){
+  if(et.pergunta) numeroFixo(et);
+  var t = tx(et);
+  bot(t.q, function(){
     var escolhido = false; // evita toque duplo pulando a próxima pergunta
-    botoes(et.r.map(function(texto, i){
+    botoes(t.r.map(function(texto, i){
       return {t:texto, f:function(bt){
         if(escolhido) return; escolhido = true;
         bt.classList.add('escolhida');
@@ -889,7 +899,7 @@ function enviarCompleto(){
   var dados = entradaCompleta();
   var lead = {}; try{ lead = JSON.parse(localStorage.getItem(CONFIG.leadKey)||'{}'); }catch(e){}
   var r24 = {}; COMPLETO.forEach(function(p){ if(p.r) r24[p.id] = estado.respostas[p.id]; });
-  var cc = classificarCompleto(dados.respostas, r24);
+  var cc = classificarCompleto(dados.respostas, r24, dados.vende);
   var reserva = completoDeReserva(cc);
   estado.concluido = true; salvar();
   footer.innerHTML='';
@@ -1030,6 +1040,12 @@ function perguntarDificuldades(et){
 }
 
 function capturar(){
+  // Espera a configuração (link do checkout) para saber se pede a senha; no máximo 4 segundos.
+  if(!capturar.pronto){
+    var feito = false, seguir = function(){ if(feito) return; feito = true; capturar.pronto = true; capturar(); };
+    Promise.resolve(CONFIG_PRONTO || carregarConfig()).then(seguir, seguir); setTimeout(seguir, 4000);
+    return;
+  }
   var salvo = {}; try{ salvo = JSON.parse(localStorage.getItem(CONFIG.leadKey)||'{}'); }catch(e){}
   function v(k){ return esc(salvo[k]||''); }
   bot(TEXTOS.captura, function(){
@@ -1071,7 +1087,7 @@ function validaEmail(e){
 function entrada(){
   var r = {};
   PERGUNTAS.forEach(function(p){ r[p.id] = estado.respostas[p.id]; });
-  return { segmento: estado.respostas.segmento, clientes: CONTEXTO[1].r[estado.respostas.clientes], compra: CONTEXTO[2].r[estado.respostas.compra], respostas: r, dificuldades: estado.dificuldades||[] };
+  return { segmento: estado.respostas.segmento, clientes: CONTEXTO[1].r[estado.respostas.clientes], compra: CONTEXTO[2].r[estado.respostas.compra], vende: vendeAtual(), respostas: r, dificuldades: estado.dificuldades||[] };
 }
 
 function enviar(ev){
@@ -1095,7 +1111,7 @@ function enviar(ev){
 
   var dados = entrada();
   // Resultado das regras, calculado aqui mesmo: garante resposta mesmo se a internet ou a função falharem.
-  var classe = classificar(dados.respostas);
+  var classe = classificar(dados.respostas, dados.vende);
   var reserva = textosDeReserva(classe, dados.dificuldades);
   enviarLead(lead, dados, classe);
   leadAtual = lead;
@@ -1154,7 +1170,8 @@ function linhasDeRespostas(dados, classe){
   var linhas = [
     {id:'CTX1', pergunta:CONTEXTO[0].q, resposta:dados.segmento, pontos:0},
     {id:'CTX2', pergunta:CONTEXTO[1].q, resposta:dados.clientes, pontos:0},
-    {id:'CTX3', pergunta:CONTEXTO[2].q, resposta:dados.compra, pontos:0}
+    {id:'CTX3', pergunta:CONTEXTO[2].q, resposta:dados.compra, pontos:0},
+    {id:'CTX4', pergunta:CONTEXTO[3].q, resposta:dados.vende||'', pontos:0}
   ];
   classe.itens.forEach(function(x){
     linhas.push({id:x.id, pergunta:x.pergunta, resposta:(x.resposta||'(sem resposta)')+' · '+({A:'estruturada',B:'informal',C:'atenção',D:'sem informação',NA:'não se aplica'}[x.situacao]), pontos:0});
@@ -1227,9 +1244,11 @@ function linkCheckout(){
   return CONFIG.checkout + (CONFIG.checkout.indexOf('?')>=0 ? '&' : '?') + 'email=' + encodeURIComponent(l.email||'') + '&name=' + encodeURIComponent(l.nome||'');
 }
 // Venda ativa quando o link do checkout estiver configurado no Netlify (DIAGNOSTICO_CHECKOUT).
+var CONFIG_PRONTO = null;
 function carregarConfig(){
-  if(CONFIG.modoTeste) return;
-  fetch('/api/conta/config').then(function(r){ return r.ok ? r.json() : {}; }).then(function(c){
+  if(CONFIG.modoTeste) return (CONFIG_PRONTO = Promise.resolve());
+  if(CONFIG_PRONTO) return CONFIG_PRONTO;
+  return CONFIG_PRONTO = fetch('/api/conta/config', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : {}; }).then(function(c){
     if(c && c.checkout){ CONFIG.checkout = c.checkout; CONFIG.mostrarPrevia = true; }
   }).catch(function(){});
 }

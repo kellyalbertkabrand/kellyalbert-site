@@ -111,7 +111,7 @@ function pedido(d, cc) {
   const c = d.completo;
   const l = [
     `Empresa: ${c.empresa}`, `Tipo de negócio: ${d.segmento}`, `Produtos e serviços: ${c.oferta}`,
-    `Principais clientes: ${d.clientes}`, `Frequência de compra: ${d.compra}`, `Canais de venda e atendimento: ${c.canais.join("; ")}`,
+    `Principais clientes: ${d.clientes}`, `O que vende: ${d.vende || "não informado"}`, `Frequência de compra: ${d.compra}`, `Canais de venda e atendimento: ${c.canais.join("; ")}`,
     `Dificuldades marcadas no teste: ${d.dificuldades.length ? d.dificuldades.join("; ") : "nenhuma informada"}`,
     `Na visão do empresário, por que os clientes escolhem a empresa: ${c.motivo || "não respondeu"}`,
     `Na visão do empresário, o que mais faz um cliente reclamar ou desistir: ${c.desistir || "não respondeu"}`, "",

@@ -80,6 +80,6 @@ export function publica(conta) {
   return {
     nome: conta.nome, email: conta.email, whatsapp: conta.whatsapp || "", criadoEm: conta.criadoEm,
     acesso: { situacao: situacao(conta), ate: conta.acesso?.ate || null, desde: conta.acesso?.desde || null },
-    temTeste: !!conta.teste, relatorios: (conta.relatorios || []).length,
+    temTeste: !!conta.teste, vende: conta.teste?.dados?.vende || '', relatorios: (conta.relatorios || []).length,
   };
 }

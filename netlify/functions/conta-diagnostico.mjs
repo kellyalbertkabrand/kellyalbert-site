@@ -11,11 +11,12 @@ export default async (req) => {
   if (situacao(s.conta) !== "liberado") return json({ erro: "Seu acesso ao Diagnóstico Completo não está liberado." }, 403);
   if ((s.conta.relatorios || []).length >= LIMITE_DIAGNOSTICOS()) return json({ erro: "Você já usou todos os diagnósticos do seu acesso. Seus relatórios continuam disponíveis." }, 403);
   const b = await req.json().catch(() => ({}));
-  const teste = b.teste || s.conta.teste?.dados;
+  const vendeCC = ['Produtos', 'Serviços', 'Produtos e serviços'].includes(b.vende) ? b.vende : '';
+  const teste = b.teste || (s.conta.teste?.dados && { ...s.conta.teste.dados, vende: s.conta.teste.dados.vende || vendeCC });
   if (!teste) return json({ erro: "Faltam as respostas do teste." }, 400);
   const v = validarCompleto({ ...teste, completo: b.completo });
   if (!v.ok) return json({ erro: v.erro }, 400);
-  const cc = classificarCompleto(v.dados.respostas, v.dados.completo.respostas);
+  const cc = classificarCompleto(v.dados.respostas, v.dados.completo.respostas, v.dados.vende);
   // Vitrine da marca (opcional): site e prints das redes e das avaliações.
   const ev = b.evidencias || {};
   const evidencias = {
@@ -27,7 +28,8 @@ export default async (req) => {
   const uuid = crypto.randomUUID(), token = crypto.randomUUID();
   await avaliacoes().setJSON("completo-" + uuid, { status: "gerando", token, dono: s.chave, dados: v.dados, classe: cc, resultado: { ...completoDeReserva(cc), fonte: "regras" }, criadoEm: new Date().toISOString() });
   s.conta.relatorios = [...(s.conta.relatorios || []), uuid];
-  if (b.teste) s.conta.teste = { dados: { segmento: v.dados.segmento, clientes: v.dados.clientes, compra: v.dados.compra, respostas: v.dados.respostas, dificuldades: v.dados.dificuldades }, em: new Date().toISOString() };
+  if (b.teste) s.conta.teste = { dados: { segmento: v.dados.segmento, clientes: v.dados.clientes, compra: v.dados.compra, vende: v.dados.vende, respostas: v.dados.respostas, dificuldades: v.dados.dificuldades }, em: new Date().toISOString() };
+  else if (vendeCC && s.conta.teste?.dados && !s.conta.teste.dados.vende) s.conta.teste.dados.vende = vendeCC;
   await contas().setJSON(s.chave, s.conta);
   await contas().delete("r-" + s.chave).catch(() => {});
   await fetch(new URL("/.netlify/functions/completo-gerar-background", req.url), {

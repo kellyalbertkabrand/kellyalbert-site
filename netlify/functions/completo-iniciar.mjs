@@ -11,7 +11,7 @@ export default async (req) => {
   if (cod.usadoEm) return json({ erro: "Este código já foi usado." }, 409);
   const v = validarCompleto(corpo);
   if (!v.ok) return json({ erro: v.erro }, 400);
-  const cc = classificarCompleto(v.dados.respostas, v.dados.completo.respostas);
+  const cc = classificarCompleto(v.dados.respostas, v.dados.completo.respostas, v.dados.vende);
   const reserva = { ...completoDeReserva(cc), fonte: "regras" };
   const uuid = crypto.randomUUID(), id = "completo-" + uuid, token = crypto.randomUUID();
   await salvarCodigo({ ...cod, usadoEm: new Date().toISOString(), relatorio: uuid, empresa: v.dados.completo.empresa });

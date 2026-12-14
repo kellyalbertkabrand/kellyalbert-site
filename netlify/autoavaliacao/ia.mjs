@@ -77,6 +77,7 @@ function montarPedido(dados, classe) {
   const linhas = [
     `Tipo de negócio (escrito pelo empresário): ${dados.segmento}`,
     `Principais clientes: ${dados.clientes}`,
+    `O que vende: ${dados.vende || "não informado"}`,
     `Frequência de compra: ${dados.compra}`,
     "",
   ];

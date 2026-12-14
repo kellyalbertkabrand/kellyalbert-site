@@ -10,7 +10,7 @@ export default async (req) => {
   if (!v.ok) return json({ erro: v.erro }, 400);
 
   const dados = v.dados;
-  const classe = classificar(dados.respostas);
+  const classe = classificar(dados.respostas, dados.vende);
   const reserva = textosDeReserva(classe, dados.dificuldades);
   const id = crypto.randomUUID();
   const comIA = await reservarUsoDoDia().catch(() => false);

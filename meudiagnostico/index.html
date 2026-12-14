@@ -296,7 +296,7 @@ details.respostas li{font-size:.88rem;line-height:1.45}
 <p class="rodape"><span class="rodape__ka">KA | Inteligência para Marcas</span><span class="rodape__sep">/</span><a href="https://kellyalbert.com.br">www.kellyalbert.com.br</a><span class="rodape__sep">/</span><a href="https://instagram.com/kellyalbert.brand" target="_blank" rel="noopener">@kellyalbert.brand</a><span class="rodape__sep">/</span><a href="/termos">Termos</a><span class="rodape__sep">/</span><a href="/privacidade">Privacidade</a></p>
 
 <script type="module">
-import { CONTEXTO, PERGUNTAS, DIFICULDADES, COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, TOTAL_COMPLETO } from '/valorpercebido/regras.mjs?v=17';
+import { CONTEXTO, PERGUNTAS, DIFICULDADES, COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, TOTAL_COMPLETO, textoPergunta } from '/valorpercebido/regras.mjs?v=18';
 
 const WHATS = '5551993163333';
 const app = document.getElementById('app');
@@ -456,19 +456,25 @@ function montarEtapas(temTeste) {
     et.push({ id: 'segmento', tipo: 'texto', q: CONTEXTO[0].q, ajuda: CONTEXTO[0].ajuda, max: 80, min: 3, bloco: 'Sobre o seu negócio', extra: true });
     et.push({ id: 'clientes', tipo: 'opcao', q: CONTEXTO[1].q, r: CONTEXTO[1].r, bloco: 'Sobre o seu negócio', extra: true });
     et.push({ id: 'compra', tipo: 'opcao', q: CONTEXTO[2].q, r: CONTEXTO[2].r, bloco: 'Sobre o seu negócio', extra: true });
-    PERGUNTAS.forEach(p => et.push({ id: p.id, tipo: 'opcao', q: p.q, r: p.r.map(x => x[0]), bloco: 'Sinais da sua marca' }));
+    et.push({ id: 'vende', tipo: 'opcao', q: CONTEXTO[3].q, r: CONTEXTO[3].r, bloco: 'Sobre o seu negócio', extra: true });
+    PERGUNTAS.forEach(p => et.push({ id: p.id, tipo: 'opcao', q: p.q, r: p.r.map(x => x[0]), bloco: 'Sinais da sua marca', def: p }));
     et.push({ id: 'dificuldades', tipo: 'multi', q: DIFICULDADES.titulo, ajuda: 'Marque todas que fazem sentido.', opcoes: DIFICULDADES.grupos.flatMap(g => g.itens.map(i => i[0])), outro: 'Outra', bloco: 'Sinais da sua marca', livre: true, extra: true });
   }
+  // Quem fez o teste antes desta pergunta existir responde aqui o que a empresa vende.
+  if (temTeste && !painelDados.vende) et.push({ id: 'vende', tipo: 'opcao', q: CONTEXTO[3].q, r: CONTEXTO[3].r, bloco: 'Sobre o seu negócio', extra: true });
   COMPLETO.forEach(p => {
     const bloco = p.pilar === 1 ? PILARES_COMPLETO[1].nome : p.pilar === 2 ? PILARES_COMPLETO[2].nome : /^S\d/.test(p.id) ? 'Essência da marca' : 'Sobre a sua empresa';
     if (p.tipo === 'texto') et.push({ id: p.id, tipo: 'texto', q: p.q, ajuda: p.ajuda, max: p.max, min: p.min || 0, longo: p.longo, opcional: p.opcional, bloco, tema: p.tema && !p.opcional ? p.tema : '' });
     else if (p.tipo === 'multi') et.push({ id: p.id, tipo: 'multi', q: p.q, ajuda: p.ajuda, opcoes: p.opcoes, outro: p.outro, bloco });
-    else et.push({ id: p.id, tipo: 'opcao', q: p.q, r: p.r.map(x => x[0]), bloco, tema: p.tema });
+    else et.push({ id: p.id, tipo: 'opcao', q: p.q, r: p.r.map(x => x[0]), bloco, tema: p.tema, def: p });
   });
   et.push({ id: 'evidencias', tipo: 'vitrine', q: 'Mostre a sua marca', ajuda: 'Opcional, mas deixa o diagnóstico muito mais preciso: a análise passa a olhar o que a sua marca mostra de verdade.', bloco: 'Para terminar', extra: true });
   return et;
 }
 let ETAPAS = [], resp = {}, passo = 0;
+// Texto da pergunta conforme o que a empresa vende (produtos ganham versões próprias).
+const vendeAtual = () => painelDados?.vende || (resp.vende != null ? CONTEXTO[3].r[resp.vende] : '');
+const txEt = (et) => et.def ? textoPergunta(et.def, vendeAtual()) : { q: et.q, r: et.r };
 async function telaPerguntas() {
   if (!painelDados) { location.hash = ''; return; }
   ETAPAS = montarEtapas(painelDados.temTeste);
@@ -527,12 +533,12 @@ function mostrarPasso() {
         <p class="vt-status" id="vt-status"></p><div class="vt-lista" id="vt-lista"></div></div>
       <p class="erro" id="p-erro" role="alert"></p><button class="btn" type="button" id="bt-ok" style="margin-top:20px">Gerar meu diagnóstico</button>`;
   } else {
-    corpo = `<div class="opcoes">${et.r.map((o, i) => `<button type="button" class="opcao${resp[et.id] === i ? ' sel' : ''}" data-i="${i}"><span class="marca"></span><span>${esc(o)}</span></button>`).join('')}</div>
+    corpo = `<div class="opcoes">${txEt(et).r.map((o, i) => `<button type="button" class="opcao${resp[et.id] === i ? ' sel' : ''}" data-i="${i}"><span class="marca"></span><span>${esc(o)}</span></button>`).join('')}</div>
       ${resp[et.id] !== undefined ? '<button class="btn" type="button" id="bt-seguir">Continuar</button>' : ''}`;
   }
   app.innerHTML = `
     <div class="progresso"><div class="progresso__txt"><b>${esc(et.bloco)}</b><span>${rotuloNum}</span></div><div class="barra"><i style="width:${Math.round(feitas / totalExib * 100)}%"></i></div></div>
-    <section class="pergunta">${et.tema ? `<p class="pergunta__tema">${esc(et.tema)}</p>` : ''}<h2>${esc(et.q)}</h2>${et.ajuda && et.tipo === 'multi' ? `<p class="pergunta__ajuda">${esc(et.ajuda)}</p>` : ''}
+    <section class="pergunta">${et.tema ? `<p class="pergunta__tema">${esc(et.tema)}</p>` : ''}<h2>${esc(txEt(et).q)}</h2>${et.ajuda && et.tipo === 'multi' ? `<p class="pergunta__ajuda">${esc(et.ajuda)}</p>` : ''}
       ${corpo}<div class="nav"><button class="link" id="bt-voltar">‹ ${passo ? 'Voltar' : 'Painel'}</button><button class="link" id="bt-depois">Continuar depois</button></div></section>`;
   topo();
   document.getElementById('bt-voltar').onclick = () => { if (passo) { passo--; salvarRascunho(); mostrarPasso(); } else location.hash = ''; };
@@ -625,11 +631,11 @@ async function enviar() {
   const completo = { respostas: {} };
   COMPLETO.forEach(p => { completo.respostas[p.id] = resp[p.id]; });
   const ev = resp.evidencias || {};
-  const corpo = { completo, evidencias: { site: ev.site || '', google: ev.google || '', prints: (ev.prints || []).map(p => ({ id: p.id, tipo: p.tipo })) } };
+  const corpo = { completo, vende: vendeAtual(), evidencias: { site: ev.site || '', google: ev.google || '', prints: (ev.prints || []).map(p => ({ id: p.id, tipo: p.tipo })) } };
   if (!painelDados.temTeste) {
     const r = {}; PERGUNTAS.forEach(p => { r[p.id] = resp[p.id]; });
     const dif = (resp.dificuldades || []).map(x => x.startsWith('Outra: ') ? x : x);
-    corpo.teste = { segmento: resp.segmento, clientes: CONTEXTO[1].r[resp.clientes], compra: CONTEXTO[2].r[resp.compra], respostas: r, dificuldades: dif.length ? dif : [DIFICULDADES.nenhuma] };
+    corpo.teste = { segmento: resp.segmento, clientes: CONTEXTO[1].r[resp.clientes], compra: CONTEXTO[2].r[resp.compra], vende: CONTEXTO[3].r[resp.vende] || '', respostas: r, dificuldades: dif.length ? dif : [DIFICULDADES.nenhuma] };
   }
   try {
     const d = await api('/api/conta/diagnostico', { method: 'POST', body: JSON.stringify(corpo) });

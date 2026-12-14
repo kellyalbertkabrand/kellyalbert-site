@@ -6,7 +6,7 @@ export default async (req) => {
   if (req.method !== "POST") return json({ erro: "Use POST." }, 405);
   const v = validarCompleto(await req.json().catch(() => null));
   if (!v.ok) return json({ erro: v.erro }, 400);
-  const cc = classificarCompleto(v.dados.respostas, v.dados.completo.respostas);
+  const cc = classificarCompleto(v.dados.respostas, v.dados.completo.respostas, v.dados.vende);
   const reserva = { ...completoDeReserva(cc), fonte: "regras" };
   const uuid = crypto.randomUUID(), id = "completo-teste-" + uuid, token = crypto.randomUUID();
   const comIA = await reservarUsoDoDia().catch(() => false);

@@ -12,7 +12,7 @@ export default async (req) => {
   const v = validarEntrada(await req.json().catch(() => null));
   if (!v.ok) return json({ erro: v.erro }, 400);
 
-  const classe = classificar(v.dados.respostas);
+  const classe = classificar(v.dados.respostas, v.dados.vende);
   const id = "r-" + crypto.randomUUID();
   const token = crypto.randomUUID();
   const store = loja();
