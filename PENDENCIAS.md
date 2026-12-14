@@ -6,20 +6,16 @@
 
 ## Abertas
 
-### Diagnóstico Completo (venda contínua) · respostas que a Kelly precisa dar
+### Diagnóstico Completo (venda contínua) · para colocar à venda
 
-Nova estratégia (16/11/2026): sem a aula de 21/11. Teste grátis (11 perguntas) → resultado com prévia embaçada → compra do Diagnóstico Completo (35 perguntas + masterclass gravada) → lives semanais para vender.
+Sistema pronto (14/12/2026): cadastro com senha no fim do teste, prévia embaçada, checkout Hotmart, liberação automática por 1 ano, área do cliente em /meudiagnostico, clientes no painel (/autoavaliacao/admin). Sem masterclass.
 
-- [ ] **Aula de 21/11:** alguém já comprou na Hotmart? Reembolsar ou dar o Diagnóstico Completo de presente?
-- [ ] **Preço final:** R$ 280 em até 10x? (decide se o valor aparece no resultado do teste)
-- [ ] **Validade do acesso:** 60 dias ou 12 meses? (recomendação: 12 meses)
-- [ ] **Hotmart:** criar o produto "Diagnóstico Completo + Masterclass" e enviar o link do checkout (vai em `CONFIG.checkout` no /valorpercebido; enquanto vazio, o botão abre o WhatsApp)
-- [ ] **Hotmart → site:** liberar o webhook da Hotmart (token) para o acesso ser criado sozinho após a compra
-- [ ] **Masterclass:** gravar e definir onde fica o vídeo (link não listado do YouTube/Vimeo ou área de membros da Hotmart)
-- [ ] **35 perguntas:** aprovar a lista proposta e decidir se as 2 perguntas abertas são opcionais (recomendação: opcionais)
-- [ ] **Seção "Entrega × Enxerga"** no relatório completo: aprovar
-- [ ] **Nome do produto:** "Diagnóstico Completo de Marca"? Outro?
-- [ ] **Lives semanais:** dia e horário fixos
+- [ ] **Hotmart:** criar o produto "Diagnóstico Completo de Marca" (preço sugerido entre R$ 147 e R$ 197), só Pix e cartão (sem boleto)
+- [ ] **Hotmart:** página de obrigado → https://kellyalbert.com.br/meudiagnostico?comprou=1
+- [ ] **Hotmart:** Webhook (versão 2.0.0) → https://kellyalbert.com.br/api/hotmart/webhook e copiar o hottok para a variável HOTMART_HOTTOK no Netlify (hoje há um valor de teste)
+- [ ] **Netlify:** DIAGNOSTICO_CHECKOUT = link do checkout (ao preencher, a prévia e o cadastro com senha aparecem no teste)
+- [ ] Opcional: HOTMART_PRODUTO_ID (para ignorar outros produtos)
+- [ ] Masterclass: entra depois como adicional no checkout ou bônus
 
 ### Produção / Deploy
 
