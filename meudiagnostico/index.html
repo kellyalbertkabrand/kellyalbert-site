@@ -259,7 +259,7 @@ details.respostas li{font-size:.88rem;line-height:1.45}
 <p class="rodape"><span class="rodape__ka">KA | Inteligência para Marcas</span><span class="rodape__sep">/</span><a href="https://kellyalbert.com.br">www.kellyalbert.com.br</a><span class="rodape__sep">/</span><a href="https://instagram.com/kellyalbert.brand" target="_blank" rel="noopener">@kellyalbert.brand</a><span class="rodape__sep">/</span><a href="/termos">Termos</a><span class="rodape__sep">/</span><a href="/privacidade">Privacidade</a></p>
 
 <script type="module">
-import { CONTEXTO, PERGUNTAS, DIFICULDADES, COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, TOTAL_COMPLETO } from '/valorpercebido/regras.mjs?v=14';
+import { CONTEXTO, PERGUNTAS, DIFICULDADES, COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, TOTAL_COMPLETO } from '/valorpercebido/regras.mjs?v=15';
 
 const WHATS = '5551993163333';
 const app = document.getElementById('app');
@@ -416,11 +416,11 @@ const chaveRascunho = () => 'ka_diag_rascunho_' + (sessao ? sessao.token.slice(-
 function montarEtapas(temTeste) {
   const et = [];
   if (!temTeste) {
-    et.push({ id: 'segmento', tipo: 'texto', q: CONTEXTO[0].q, ajuda: CONTEXTO[0].ajuda, max: 80, min: 3, bloco: 'Sobre o seu negócio' });
-    et.push({ id: 'clientes', tipo: 'opcao', q: CONTEXTO[1].q, r: CONTEXTO[1].r, bloco: 'Sobre o seu negócio' });
-    et.push({ id: 'compra', tipo: 'opcao', q: CONTEXTO[2].q, r: CONTEXTO[2].r, bloco: 'Sobre o seu negócio' });
+    et.push({ id: 'segmento', tipo: 'texto', q: CONTEXTO[0].q, ajuda: CONTEXTO[0].ajuda, max: 80, min: 3, bloco: 'Sobre o seu negócio', extra: true });
+    et.push({ id: 'clientes', tipo: 'opcao', q: CONTEXTO[1].q, r: CONTEXTO[1].r, bloco: 'Sobre o seu negócio', extra: true });
+    et.push({ id: 'compra', tipo: 'opcao', q: CONTEXTO[2].q, r: CONTEXTO[2].r, bloco: 'Sobre o seu negócio', extra: true });
     PERGUNTAS.forEach(p => et.push({ id: p.id, tipo: 'opcao', q: p.q, r: p.r.map(x => x[0]), bloco: 'Sinais da sua marca' }));
-    et.push({ id: 'dificuldades', tipo: 'multi', q: DIFICULDADES.titulo, ajuda: 'Marque todas que fazem sentido.', opcoes: DIFICULDADES.grupos.flatMap(g => g.itens.map(i => i[0])), outro: 'Outra', bloco: 'Sinais da sua marca', livre: true });
+    et.push({ id: 'dificuldades', tipo: 'multi', q: DIFICULDADES.titulo, ajuda: 'Marque todas que fazem sentido.', opcoes: DIFICULDADES.grupos.flatMap(g => g.itens.map(i => i[0])), outro: 'Outra', bloco: 'Sinais da sua marca', livre: true, extra: true });
   }
   COMPLETO.forEach(p => {
     const bloco = p.pilar === 1 ? PILARES_COMPLETO[1].nome : p.pilar === 2 ? PILARES_COMPLETO[2].nome : 'Sobre a sua empresa';
@@ -443,8 +443,9 @@ const salvarRascunho = () => guardar(chaveRascunho(), { resp, passo, temTeste: p
 
 function mostrarPasso() {
   const et = ETAPAS[passo];
-  const total = ETAPAS.length, feitas = painelDados.temTeste ? 11 + passo : passo;
-  const totalExib = painelDados.temTeste ? TOTAL_COMPLETO : total;
+  const feitas = (painelDados.temTeste ? 11 : 0) + ETAPAS.slice(0, passo).filter(e => !e.extra).length;
+  const totalExib = TOTAL_COMPLETO;
+  const rotuloNum = et.extra ? 'Antes das perguntas' : `Pergunta ${feitas + 1} de ${totalExib}`;
   let corpo = '';
   if (et.tipo === 'texto') {
     corpo = `<form id="f-passo" novalidate><div class="campo" style="margin-top:18px">${et.ajuda ? `<small>${esc(et.ajuda)}</small>` : ''}
@@ -457,10 +458,11 @@ function mostrarPasso() {
       <div class="campo" style="margin-top:14px"><label for="c-outro">${esc(et.outro)} (opcional)</label><input id="c-outro" type="text" maxlength="100" value="${esc(outro)}" autocomplete="off"></div>
       <p class="erro" id="p-erro" role="alert"></p><button class="btn" id="bt-ok">Continuar</button>`;
   } else {
-    corpo = `<div class="opcoes">${et.r.map((o, i) => `<button type="button" class="opcao${resp[et.id] === i ? ' sel' : ''}" data-i="${i}"><span class="marca"></span><span>${esc(o)}</span></button>`).join('')}</div>`;
+    corpo = `<div class="opcoes">${et.r.map((o, i) => `<button type="button" class="opcao${resp[et.id] === i ? ' sel' : ''}" data-i="${i}"><span class="marca"></span><span>${esc(o)}</span></button>`).join('')}</div>
+      ${resp[et.id] !== undefined ? '<button class="btn" type="button" id="bt-seguir">Continuar</button>' : ''}`;
   }
   app.innerHTML = `
-    <div class="progresso"><div class="progresso__txt"><b>${esc(et.bloco)}</b><span>Pergunta ${feitas + 1} de ${totalExib}</span></div><div class="barra"><i style="width:${Math.round(feitas / totalExib * 100)}%"></i></div></div>
+    <div class="progresso"><div class="progresso__txt"><b>${esc(et.bloco)}</b><span>${rotuloNum}</span></div><div class="barra"><i style="width:${Math.round(feitas / totalExib * 100)}%"></i></div></div>
     <section class="pergunta">${et.tema ? `<p class="pergunta__tema">${esc(et.tema)}</p>` : ''}<h2>${esc(et.q)}</h2>${et.ajuda && et.tipo === 'multi' ? `<p class="pergunta__ajuda">${esc(et.ajuda)}</p>` : ''}
       ${corpo}<div class="nav"><button class="link" id="bt-voltar">‹ ${passo ? 'Voltar' : 'Painel'}</button><button class="link" id="bt-depois">Continuar depois</button></div></section>`;
   topo();
@@ -471,6 +473,7 @@ function mostrarPasso() {
   if (et.tipo === 'opcao') {
     let ok = false;
     app.querySelectorAll('.opcao').forEach(b => b.onclick = () => { if (ok) return; ok = true; app.querySelectorAll('.opcao').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); resp[et.id] = Number(b.dataset.i); setTimeout(avancar, 200); });
+    const seguir = document.getElementById('bt-seguir'); if (seguir) seguir.onclick = () => { if (ok) return; ok = true; avancar(); };
   } else if (et.tipo === 'multi') {
     app.querySelectorAll('.opcao').forEach(b => b.onclick = () => { b.classList.toggle('sel'); err.classList.remove('ver'); });
     document.getElementById('bt-ok').onclick = () => {

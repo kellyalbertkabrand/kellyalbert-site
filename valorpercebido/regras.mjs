@@ -425,20 +425,21 @@ export const COMPLETO = [
     ajuda: 'Ex.: pães de fermentação natural, bolos e cafés; ou consultoria tributária e planejamento para empresas.' },
   { id: 'CC', tipo: 'multi', q: 'Por quais canais sua empresa vende e atende?', ajuda: 'Marque todos os que você usa.', opcoes: CANAIS, outro: 'Outro canal' },
   // Pilar 1 · Entrega de valor (11)
-  { id: 'E1', pilar: 1, bloco: 'entrega', tema: 'Qualidade', q: 'Como a empresa garante a qualidade do que entrega?', r: [
-    ['Temos padrões definidos e conferimos antes de cada entrega.', 'A'], ['Temos padrões, mas a conferência depende de quem faz.', 'B'],
-    ['Confiamos na experiência da equipe, sem padrão definido.', 'B'], ['A qualidade varia e às vezes recebemos reclamações.', 'C'], ['Não sei dizer.', 'D']] },
-  { id: 'E2', pilar: 1, tema: 'Retrabalho e trocas', q: 'Com que frequência acontece retrabalho, troca ou devolução?', r: [
-    ['Quase nunca, e quando acontece registramos o motivo.', 'A'], ['Quase nunca, mas não registramos.', 'B'], ['De vez em quando.', 'B'], ['Com frequência.', 'C'], ['Não sei dizer.', 'D']] },
+  { id: 'E1', pilar: 1, bloco: 'entrega', tema: 'Padrão de entrega', q: 'A empresa tem um padrão definido para o que entrega (receita, checklist, roteiro de atendimento ou modelo de trabalho)?', r: [
+    ['Sim, está escrito e todos seguem.', 'A'], ['Existe, mas cada um faz um pouco do seu jeito.', 'B'],
+    ['Está na cabeça de quem faz, não está escrito.', 'B'], ['Não temos padrão, e o resultado varia.', 'C'], ['Não sei dizer.', 'D']] },
+  { id: 'E2', pilar: 1, tema: 'Retrabalho e trocas', q: 'Com que frequência você precisa refazer um trabalho, trocar ou devolver algo para o cliente?', r: [
+    ['Quase nunca, e quando acontece registramos o motivo.', 'A'], ['Quase nunca, mas não registramos.', 'B'], ['De vez em quando.', 'B'], ['Com frequência.', 'C'],
+    ['Não se aplica ao meu negócio.', 'NA'], ['Não sei dizer.', 'D']] },
   { id: 'E3', pilar: 1, tema: 'Experiência do cliente', q: 'Como é a experiência do cliente, do primeiro contato até depois da compra?', r: [
     ['Cada etapa tem um jeito combinado de atender, inclusive o pós-venda.', 'A'], ['O atendimento é bom, mas cada pessoa atende do seu jeito.', 'B'],
     ['Atendemos bem na venda, mas depois da compra quase não há contato.', 'C'], ['Recebemos reclamações de demora ou falta de retorno.', 'C'], ['Nunca olhamos o atendimento como etapas.', 'D']] },
   { id: 'E4', pilar: 1, tema: 'Tempo de resposta', q: 'Quanto tempo o cliente costuma esperar por uma resposta?', r: [
     ['Pouco tempo, com um prazo combinado com a equipe.', 'A'], ['Respondemos no mesmo dia, mas sem prazo definido.', 'B'],
     ['Depende de quem atende e do dia.', 'B'], ['Às vezes o cliente fica sem resposta.', 'C'], ['Não sei dizer.', 'D']] },
-  { id: 'E5', pilar: 1, tema: 'Pós-venda', q: 'O que acontece depois que o cliente compra?', r: [
-    ['Temos um contato combinado de pós-venda para saber como foi.', 'A'], ['Mandamos mensagem de vez em quando, sem rotina.', 'B'],
-    ['Oferecemos algo novo quando surge oportunidade.', 'B'], ['Só falamos com o cliente se ele procurar.', 'C']] },
+  { id: 'E5', pilar: 1, tema: 'Pós-venda', q: 'O que acontece depois que o cliente compra ou termina o atendimento?', r: [
+    ['Temos um contato combinado depois da entrega ou do atendimento para saber como foi.', 'A'], ['Mandamos mensagem de vez em quando, sem rotina.', 'B'],
+    ['Oferecemos algo novo ou um retorno quando surge oportunidade.', 'B'], ['Só falamos com o cliente se ele procurar.', 'C']] },
   { id: 'E6', pilar: 1, tema: 'Venda e entrega alinhadas', q: 'O que a venda promete é o mesmo que a entrega cumpre?', r: [
     ['Sim: venda e entrega combinam as promessas e conferimos.', 'A'], ['Quem vende é quem entrega, então fica igual.', 'B'],
     ['Quase sempre, mas às vezes a venda promete mais.', 'B'], ['Já tivemos problemas por prometer o que não foi entregue.', 'C'], ['Não sei dizer.', 'D']] },
