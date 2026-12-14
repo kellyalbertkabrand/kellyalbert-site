@@ -98,7 +98,8 @@ export const PERGUNTAS = [
     r: [['Nossas diferenças, com exemplos e provas.', 'A'],
         ['Nossas diferenças, mas sem provas.', 'B'],
         ['Produtos, serviços e preços.', 'C'],
-        ['Comunicamos pouco ou sem frequência.', 'C']] },
+        ['Comunicamos pouco ou sem frequência.', 'C'],
+        ['Falamos do tema da nossa área, mas não dos nossos diferenciais, produtos ou serviços.', 'C']] },
   { id: 'P10', pilar: 2, tema: 'Canais',
     q: 'Nos canais que você usa (site, redes, WhatsApp, propostas, loja), o cliente encontra os benefícios do que você oferece?',
     r: [['Sim, nos principais canais.', 'A'],
@@ -111,7 +112,8 @@ export const PERGUNTAS = [
         ['Explicamos, mas nem sempre convence.', 'B'],
         ['Falamos de qualidade e atendimento.', 'C'],
         ['Oferecemos desconto.', 'C'],
-        ['Não temos uma resposta definida para isso.', 'C']] }
+        ['Não temos uma resposta definida para isso.', 'C'],
+        ['Isso não costuma acontecer.', 'D']] }
 ];
 
 export const DIFICULDADES = {
@@ -139,6 +141,7 @@ export const DIFICULDADES = {
       ['Preço', 'o cliente acha caro e eu acabo dando desconto'],
       ['Concorrência', 'sou comparado só por preço'],
       ['Produtos e serviços', 'o meu portfólio está confuso ou espalhado'],
+      ['Comercial e vendas', 'a equipe não consegue apresentar o valor e as vendas não andam'],
       ['Crescimento', 'a marca não acompanha o tamanho que a empresa quer ter']] }
   ],
   nenhuma: 'Nenhuma dificuldade identificada',
@@ -206,7 +209,8 @@ export const REFLETE = {
          D: 'Sem olhar os próprios canais com os olhos do cliente, fica difícil saber o que ele encontra antes de decidir.' },
   P11: { A: 'Defender o valor com provas diante de uma opção mais barata protege a margem e reforça a confiança.',
          B: 'Os argumentos existem, mas nem sempre convencem. Pode faltar prova, clareza ou ligação com o que o cliente valoriza.',
-         C: 'Sem um argumento próprio, a comparação com o mais barato tende a terminar em desconto ou em venda perdida.' }
+         C: 'Sem um argumento próprio, a comparação com o mais barato tende a terminar em desconto ou em venda perdida.',
+         D: 'Como a comparação com opções mais baratas é rara, não dá para avaliar como a empresa defende o seu valor nesse momento.' }
 };
 
 export const NATUREZA = {

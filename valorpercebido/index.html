@@ -91,10 +91,10 @@ button,input{font-family:inherit}
 .bolha{max-width:86%;padding:12px 15px;border-radius:18px;font-size:1rem;line-height:1.45;animation:entra .25s ease}
 .bolha--bot{background:var(--azul2);border-bottom-left-radius:6px;align-self:flex-start}
 .bolha--user{background:var(--laranja);color:var(--marinho);font-weight:600;border-bottom-right-radius:6px;align-self:flex-end}
-.bloco-marca{align-self:stretch;text-align:center;margin:12px 0 6px;padding:16px 0 4px;border-top:1px solid var(--papel-20);animation:entra .25s ease}
+.bloco-marca{align-self:stretch;text-align:center;margin:14px 0 14px;padding:18px 0 18px;border-top:1px solid var(--papel-20);border-bottom:1px solid var(--papel-20);animation:entra .25s ease}
 .bloco-marca small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--laranja-claro)}
-.bloco-marca strong{display:block;margin-top:4px;font-size:1.5rem;font-weight:800;line-height:1.15;color:#fff}
-.bloco-marca span{display:block;margin-top:3px;font-size:.92rem;color:var(--papel-70)}
+.bloco-marca strong{display:block;text-wrap:balance;margin-top:4px;font-size:1.5rem;font-weight:800;line-height:1.15;color:#fff}
+.bloco-marca span{display:block;text-wrap:balance;margin-top:3px;font-size:.92rem;color:var(--papel-70)}
 .digitando{align-self:flex-start;background:var(--azul2);border-radius:18px;border-bottom-left-radius:6px;padding:14px 16px;display:flex;gap:5px}
 .digitando span{width:7px;height:7px;border-radius:50%;background:var(--papel-50);animation:pulsa 1s infinite}
 .digitando span:nth-child(2){animation-delay:.15s}.digitando span:nth-child(3){animation-delay:.3s}
@@ -540,7 +540,7 @@ a.pv-bt{text-decoration:none}
 <script type="module">
 // Teste de Autoavaliação de Marca (Campanha Crise).
 // Perguntas, classificação e textos de reserva ficam em /valorpercebido/regras.mjs (o mesmo arquivo que a função usa).
-import { CONTEXTO, PERGUNTAS, PILARES, DIFICULDADES, PERFIS, NATUREZA, ROTULOS, REFLETE, AVISO, FERRAMENTA, classificar, textosDeReserva, COMPLETO, TOTAL_COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, classificarCompleto, completoDeReserva } from '/valorpercebido/regras.mjs?v=15';
+import { CONTEXTO, PERGUNTAS, PILARES, DIFICULDADES, PERFIS, NATUREZA, ROTULOS, REFLETE, AVISO, FERRAMENTA, classificar, textosDeReserva, COMPLETO, TOTAL_COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, classificarCompleto, completoDeReserva } from '/valorpercebido/regras.mjs?v=16';
 
 // ─── CONFIGURAÇÃO ───────────────────────────────────────────────
 var CONFIG = {
@@ -575,7 +575,7 @@ var TEXTOS = {
   ],
   captura: 'Pronto! Para te mostrar o seu resultado, me diz:',
   retomar: 'Que bom te ver de novo! Quer continuar de onde parou?',
-  montando: 'Estou cruzando as suas respostas para entender o que elas revelam juntas. Leva cerca de 30 segundos.'
+  montando: 'Estou cruzando as suas respostas para entender o que elas revelam juntas. Pode levar de 30 a 60 segundos.'
 };
 
 // ─── ETAPAS ─────────────────────────────────────────────────────
@@ -657,8 +657,8 @@ function usuario(texto){ var b=document.createElement('div'); b.className='bolha
 function marcaBloco(chave){
   var M = {
     contexto: ['Antes de começar', 'Sobre o seu negócio', 'Para a leitura considerar o seu tipo de empresa'],
-    p1: ['Pilar 1 de 2', PILARES[1].nome, PILARES[1].sub],
-    p2: ['Pilar 2 de 2', PILARES[2].nome, PILARES[2].sub],
+    p1: ['Pilar 1 de 2', PILARES[1].nome, 'Nas próximas perguntas: ' + PILARES[1].sub.charAt(0).toLowerCase() + PILARES[1].sub.slice(1) + '.'],
+    p2: ['Pilar 2 de 2', PILARES[2].nome, 'Nas próximas perguntas: ' + PILARES[2].sub.charAt(0).toLowerCase() + PILARES[2].sub.slice(1) + '.'],
     empresa: ['Diagnóstico completo', 'Sobre a sua empresa', 'Para o diagnóstico considerar o que você vende e onde'],
     entrega: ['Parte 1 de 2', PILARES_COMPLETO[1].nome, PILARES_COMPLETO[1].sub],
     comunicacao: ['Parte 2 de 2', PILARES_COMPLETO[2].nome, PILARES_COMPLETO[2].sub]
