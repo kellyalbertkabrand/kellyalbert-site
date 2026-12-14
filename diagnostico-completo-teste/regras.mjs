@@ -373,7 +373,7 @@ export function textosDeReserva(classe, dificuldades) {
     .filter((x, i, a) => a.findIndex(y => y.titulo === x.titulo) === i).slice(0, 3);
   const previa = {
     entrega_enxerga: principal
-      ? 'Suas respostas sugerem uma distância entre o que a empresa entrega e o que o cliente consegue enxergar: ' + principal.titulo.toLowerCase() + '. O diagnóstico completo mostra onde essa distância aparece e como reduzi-la.'
+      ? 'Suas respostas sugerem uma distância entre o que a empresa entrega e o que ela mostra: ' + principal.titulo.toLowerCase() + '. O diagnóstico completo mostra onde essa distância aparece e como reduzi-la.'
       : 'Suas respostas indicam boas práticas. O diagnóstico completo verifica se o valor que a empresa entrega aparece da mesma forma em todos os pontos de contato com o cliente.',
     prioridades: prevPrio,
   };
@@ -568,7 +568,7 @@ export function completoDeReserva(cc) {
   }));
   return {
     resumo: 'Suas respostas mostram onde a empresa pode fortalecer a entrega e a comunicação de valor. As três prioridades abaixo indicam por onde começar.',
-    entrega_enxerga: { entrega: 'O que você relata entregar aparece nas respostas sobre qualidade, atendimento e promessas.', enxerga: 'O cliente que ainda não conhece a empresa vê principalmente o que os canais, as provas e os argumentos de venda mostram.', distancia: 'Quanto mais essas duas partes se distanciam, mais a decisão tende a ir para o preço.' },
+    entrega_enxerga: { entrega: 'O que você relata entregar aparece nas respostas sobre qualidade, atendimento e promessas.', enxerga: 'O que a marca mostra aparece nas respostas sobre comunicação, canais, provas e argumentos de venda.', distancia: 'Quanto mais o que a marca entrega se distancia do que ela mostra, mais a decisão tende a ir para o preço.' },
     pilares, prioridades,
   };
 }

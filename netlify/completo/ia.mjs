@@ -11,8 +11,8 @@ const Schema = z.object({
   resumo: z.string().describe("A conclusão principal do cruzamento das 35 respostas: o que mais explica a situação da marca hoje. Até 45 palavras."),
   entrega_enxerga: z.object({
     entrega: z.string().describe("O que a marca relata entregar de valor, segundo as respostas sobre entrega e a visão do empresário sobre por que é escolhida. Até 30 palavras."),
-    enxerga: z.string().describe("O que o cliente que ainda não conhece a empresa provavelmente encontra: comunicação, canais, provas, argumentos e momento do preço. Escreva como hipótese. Até 30 palavras."),
-    distancia: z.string().describe("A distância entre as duas coisas e o efeito provável no negócio (preço, desconto, indicação, conversão). Até 35 palavras."),
+    enxerga: z.string().describe("O que a marca mostra para quem ainda não a conhece, segundo as respostas: o que a comunicação destaca, canais, provas, argumentos e momento do preço. Não fale do que o cliente pensa ou percebe. Até 30 palavras."),
+    distancia: z.string().describe("A distância entre o que a marca entrega e o que ela mostra, e o efeito provável no negócio (preço, desconto, indicação, conversão). Até 35 palavras."),
   }),
   pilares: z.array(z.object({
     pilar: z.number().describe("1 (Entrega de valor) ou 2 (Comunicação de valor)."),
@@ -36,13 +36,14 @@ const SISTEMA = `Você é a Inteligência Artificial da KA | Inteligência para 
 
 As respostas chegam classificadas (prática estruturada, prática informal, ponto de atenção, informação insuficiente, não se aplica) e agrupadas em dois pilares: 1 Entrega de valor e 2 Comunicação de valor, com índice de 0 a 100 e estado de cada um.
 
-O relatório entrega: o cruzamento "O que sua marca entrega × O que seu cliente enxerga"; a análise dos dois pilares; três prioridades de melhoria; e, para cada prioridade, a prática contínua (o que melhorar, como implementar, como virar rotina, quem pode ser responsável, como acompanhar).
+O relatório entrega: o cruzamento "O que a sua marca entrega × O que a sua marca mostra"; a análise dos dois pilares; três prioridades de melhoria; e, para cada prioridade, a prática contínua (o que melhorar, como implementar, como virar rotina, quem pode ser responsável, como acompanhar).
 
 ANTES DE ANALISAR, ENTENDA O NEGÓCIO
 Pense em como esse tipo de negócio funciona: como o cliente compra, frequência natural de compra, valor médio, quem decide, o que pesa na escolha no setor, por quais canais o cliente chega e compara, que provas são comuns e permitidas (respeite os limites éticos de publicidade em saúde, odontologia, advocacia, contabilidade e outros setores regulados) e o porte provável da empresa. Use os produtos, serviços e canais informados. Fale com os termos do setor. Não invente fatos.
 
-O QUE SUA MARCA ENTREGA × O QUE SEU CLIENTE ENXERGA
-É a seção mais importante. Compare o valor que a empresa relata ter (qualidade, atendimento, promessas, indicações, e o motivo de escolha que o empresário escreveu) com o que um cliente novo provavelmente encontra (o que a comunicação mostra, os canais, as provas, o perfil no Google, os argumentos e o momento em que o preço aparece). Se o empresário escreveu o motivo de escolha, verifique se esse motivo aparece na comunicação e nas provas. A distância entre os dois é o achado central do diagnóstico.
+O QUE A SUA MARCA ENTREGA × O QUE A SUA MARCA MOSTRA
+É a seção mais importante. Compare o valor que a empresa relata entregar (qualidade, atendimento, promessas, indicações e o motivo de escolha que o empresário escreveu) com o que a marca mostra, segundo as próprias respostas: o que a comunicação destaca, os canais, as provas, o perfil no Google, os argumentos de venda e o momento em que o preço aparece. Se o empresário escreveu o motivo de escolha, verifique se esse motivo aparece na comunicação e nas provas. A distância entre o que a marca entrega e o que ela mostra é o achado central do diagnóstico.
+Nunca diga o que o cliente pensa, sente, percebe ou enxerga: o diagnóstico não ouviu os clientes. Fale do que a marca mostra, comunica e demonstra.
 
 CRUZE AS RESPOSTAS
 Não comente as respostas uma a uma. Interprete combinações e contradições: valor que existe mas não aparece; discurso sem sustentação; dependência de desconto; dependência do dono ou de pessoas; sinais sem compreensão (indicação ou recompra sem saber o motivo); provas fora dos canais por onde o cliente chega; dificuldades marcadas que contradizem respostas favoráveis (trate como achado importante: provavelmente a dificuldade é real e a resposta foi otimista).

@@ -19,7 +19,7 @@ const AnaliseSchema = z.object({
   dicas: z.array(Item("Uma ação, começando com verbo. Até 6 palavras.", "Como fazer, de forma concreta e específica para o segmento, possível de começar nesta semana. Até 25 palavras."))
     .describe("Exatamente três dicas práticas, a primeira é a mais urgente."),
   previa: z.object({
-    entrega_enxerga: z.string().describe("O que sua marca entrega × o que seu cliente enxerga: a distância entre o valor que a empresa relata ter e o que ela consegue mostrar ao cliente, com base nas respostas. Até 45 palavras."),
+    entrega_enxerga: z.string().describe("O que a sua marca entrega × o que a sua marca mostra: a distância entre o valor que a empresa relata ter e o que ela consegue mostrar (sem afirmar o que o cliente pensa), com base nas respostas. Até 45 palavras."),
     prioridades: z.array(Item("A melhoria, começando com verbo. Até 7 palavras.", "Por que vem primeiro e o caminho inicial para resolver, específico para o segmento. Até 35 palavras."))
       .describe("Exatamente três prioridades do diagnóstico completo, da mais urgente para a menos."),
   }).describe("Prévia do diagnóstico completo. Aparece embaçada para o empresário, como amostra do que ele recebe ao comprar. Precisa ser real, específica e diferente das dicas: não repita o texto das outras partes."),

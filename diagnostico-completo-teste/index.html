@@ -912,8 +912,8 @@ function mostrarCompleto(lead, dados, cc, t){
       '<section class="dc-sec"><p class="dc-eyebrow">Diagnóstico Completo de Marca</p>'+
         '<h2 class="dc-empresa">'+esc(c.CE||'')+'</h2><p class="dc-data">'+esc(String(dados.segmento||'').replace(/^Outro: /,''))+' · '+hoje+(primeiro?' · '+primeiro:'')+'</p>'+
         '<p class="dc-resumo">'+esc(t.resumo)+'</p><div class="dc-inds">'+indice(1)+indice(2)+'<small>Índice de 0 a 100 calculado a partir das suas 35 respostas.</small></div></section>'+
-      '<section class="dc-sec"><p class="dc-eyebrow">'+num()+'O que sua marca entrega × O que seu cliente enxerga</p>'+
-        '<div class="dc-ee"><div class="dc-ee__col"><b>O que sua marca entrega</b><p>'+esc(ee.entrega)+'</p></div><div class="dc-ee__x">×</div><div class="dc-ee__col"><b>O que o cliente provavelmente enxerga</b><p>'+esc(ee.enxerga)+'</p></div></div>'+
+      '<section class="dc-sec"><p class="dc-eyebrow">'+num()+'O que a sua marca entrega × O que a sua marca mostra</p>'+
+        '<div class="dc-ee"><div class="dc-ee__col"><b>O que a sua marca entrega</b><p>'+esc(ee.entrega)+'</p></div><div class="dc-ee__x">×</div><div class="dc-ee__col"><b>O que a sua marca mostra</b><p>'+esc(ee.enxerga)+'</p></div></div>'+
         '<div class="dc-ee__dist"><b>A distância</b><p>'+esc(ee.distancia)+'</p></div></section>'+
       '<section class="dc-sec"><p class="dc-eyebrow">'+num()+'Análise dos dois pilares</p>'+(t.pilares||[]).map(pilar).join('')+'</section>'+
       '<section class="dc-sec"><p class="dc-eyebrow">'+num()+'Suas 3 prioridades</p><p class="dc-intro">Para cada prioridade, uma prática contínua: o que melhorar, como implementar, como virar rotina, quem cuida e como acompanhar.</p>'+(t.prioridades||[]).map(prio).join('')+'</section>'+
@@ -1161,7 +1161,7 @@ function previaHtml(classe, t){
     '<h3 class="previa__tit">Suas respostas revelam <b>mais do que isso</b></h3>'+
     '<p class="previa__sub">Esta prévia foi feita com base nas suas 11 respostas.</p>'+
     '<div class="pv-bloco"><p class="pv-rot">'+cad+'Seu índice nos dois pilares</p>'+barra(1)+barra(2)+'</div>'+
-    '<div class="pv-bloco"><p class="pv-rot">'+cad+'O que sua marca entrega × O que seu cliente enxerga</p><p class="pv-txt embacado" aria-hidden="true">'+esc(pv.entrega_enxerga)+'</p></div>'+
+    '<div class="pv-bloco"><p class="pv-rot">'+cad+'O que a sua marca entrega × O que a sua marca mostra</p><p class="pv-txt embacado" aria-hidden="true">'+esc(pv.entrega_enxerga)+'</p></div>'+
     '<div class="pv-bloco"><p class="pv-rot">'+cad+'Suas 3 prioridades, com o passo a passo</p>'+
       prios.map(function(p,k){ return '<div class="pv-prio"><span class="pv-prio__n">'+(k+1)+'</span><div><b>'+esc(p.titulo)+'</b><p class="embacado" aria-hidden="true">'+esc(p.texto)+'</p><p class="embacado pv-prio__extra" aria-hidden="true">Como implementar · Como virar rotina · Quem é responsável · Como acompanhar</p></div></div>'; }).join('')+
     '</div>'+

@@ -259,7 +259,7 @@ details.respostas li{font-size:.88rem;line-height:1.45}
 <p class="rodape"><span class="rodape__ka">KA | Inteligência para Marcas</span><span class="rodape__sep">/</span><a href="https://kellyalbert.com.br">www.kellyalbert.com.br</a><span class="rodape__sep">/</span><a href="https://instagram.com/kellyalbert.brand" target="_blank" rel="noopener">@kellyalbert.brand</a><span class="rodape__sep">/</span><a href="/termos">Termos</a><span class="rodape__sep">/</span><a href="/privacidade">Privacidade</a></p>
 
 <script type="module">
-import { CONTEXTO, PERGUNTAS, DIFICULDADES, COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, TOTAL_COMPLETO } from '/valorpercebido/regras.mjs?v=13';
+import { CONTEXTO, PERGUNTAS, DIFICULDADES, COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, TOTAL_COMPLETO } from '/valorpercebido/regras.mjs?v=14';
 
 const WHATS = '5551993163333';
 const app = document.getElementById('app');
@@ -382,7 +382,7 @@ async function telaPainel() {
   } else {
     const t = { sem_compra: 'Seu teste gratuito está salvo. Para receber a análise completa da sua marca, desbloqueie o Diagnóstico Completo.', vencido: 'Seu acesso de 1 ano ao Diagnóstico Completo terminou. Seus relatórios continuam abaixo.', bloqueado: 'O acesso ao Diagnóstico Completo não está ativo nesta conta.' }[sit];
     bloco = `<p style="margin:0">${t}</p>
-      <ul class="pv-lista" style="margin-top:14px"><li>Mais 24 perguntas, cerca de 10 minutos. As 11 do teste já ficam salvas.</li><li>O que sua marca entrega × o que seu cliente enxerga.</li><li>As 3 prioridades com o passo a passo, a rotina, o responsável e como acompanhar.</li><li>Acesso por 1 ano para refazer e acompanhar a evolução.</li></ul>
+      <ul class="pv-lista" style="margin-top:14px"><li>Mais 24 perguntas, cerca de 10 minutos. As 11 do teste já ficam salvas.</li><li>O que a sua marca entrega × o que a sua marca mostra.</li><li>As 3 prioridades com o passo a passo, a rotina, o responsável e como acompanhar.</li><li>Acesso por 1 ano para refazer e acompanhar a evolução.</li></ul>
       <a class="btn" href="${comprar}" target="_blank" rel="noopener">🔒 Desbloquear meu diagnóstico completo</a>`;
   }
   const rels = d.relatorios;
@@ -518,7 +518,7 @@ let espera = null;
 async function telaRelatorio(id) {
   clearTimeout(espera);
   const inicio = Date.now();
-  const frases = ['Cruzando as suas 35 respostas…', 'Comparando o que sua marca entrega com o que o cliente enxerga…', 'Escolhendo as três prioridades…', 'Montando o passo a passo de cada prioridade…'];
+  const frases = ['Cruzando as suas 35 respostas…', 'Comparando o que a sua marca entrega com o que ela mostra…', 'Escolhendo as três prioridades…', 'Montando o passo a passo de cada prioridade…'];
   app.innerHTML = `<div class="espera"><div class="giro"></div><h2>Preparando o seu diagnóstico</h2><p id="frase">${frases[0]}</p><p style="font-size:.88rem">Leva cerca de 1 minuto. Se preferir, volte depois: ele fica salvo na sua área.</p><button class="link" id="bt-p" style="margin-top:14px">Voltar ao painel</button></div>`;
   document.getElementById('bt-p').onclick = () => { location.hash = ''; };
   let k = 0;
@@ -557,8 +557,8 @@ function mostrarRelatorio(d) {
       <section class="dc-sec"><p class="dc-eyebrow">Diagnóstico Completo de Marca</p><h1 class="dc-empresa">${esc(c.empresa || '')}</h1>
         <p class="dc-data">${esc(String(d.dados.segmento || ''))} · ${dataBR(d.criadoEm)}</p><p class="dc-resumo">${esc(t.resumo)}</p>
         <div class="dc-inds">${indice(1)}${indice(2)}<small>Índice de 0 a 100 calculado a partir das suas 35 respostas.</small></div></section>
-      <section class="dc-sec"><p class="dc-eyebrow">${num()}O que sua marca entrega × O que seu cliente enxerga</p>
-        <div class="dc-ee"><div class="dc-ee__col"><b>O que sua marca entrega</b><p>${esc(ee.entrega)}</p></div><div class="dc-ee__x">×</div><div class="dc-ee__col"><b>O que o cliente provavelmente enxerga</b><p>${esc(ee.enxerga)}</p></div></div>
+      <section class="dc-sec"><p class="dc-eyebrow">${num()}O que a sua marca entrega × O que a sua marca mostra</p>
+        <div class="dc-ee"><div class="dc-ee__col"><b>O que a sua marca entrega</b><p>${esc(ee.entrega)}</p></div><div class="dc-ee__x">×</div><div class="dc-ee__col"><b>O que a sua marca mostra</b><p>${esc(ee.enxerga)}</p></div></div>
         <div class="dc-ee__dist"><b>A distância</b><p>${esc(ee.distancia)}</p></div></section>
       <section class="dc-sec"><p class="dc-eyebrow">${num()}Análise dos dois pilares</p>${(t.pilares || []).map(pilar).join('')}</section>
       <section class="dc-sec"><p class="dc-eyebrow">${num()}Suas 3 prioridades</p><p class="dc-intro">Para cada prioridade, uma prática contínua: o que melhorar, como implementar, como virar rotina, quem cuida e como acompanhar.</p>${(t.prioridades || []).map(prio).join('')}</section>
