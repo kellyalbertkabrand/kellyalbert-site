@@ -26,7 +26,9 @@ export const SEGMENTOS = ['Advocacia e serviços jurídicos', 'Agronegócio', 'A
 
 // Contexto do negócio: só alternativas, para orientar a leitura (nunca entra na pontuação).
 export const CONTEXTO = [
-  { id: 'segmento', q: 'Qual é o seu tipo de negócio?', texto: true, curto: true, obrigatorio: true, max: 80,
+  // Lista de segmentos (a análise fica direto por segmento); "Outro" abre um campo para escrever.
+  { id: 'segmento', q: 'Qual é o segmento do seu negócio?', lista: ['Padaria, confeitaria ou doceria', 'Restaurante, bar, café ou lanchonete', 'Mercado, empório ou hortifrúti', 'Fábrica de alimentos ou bebidas', 'Loja de roupas, calçados ou acessórios', 'Ótica, joalheria ou relojoaria', 'Salão de beleza, barbearia ou estética', 'Cosméticos e perfumaria', 'Clínica médica ou consultório', 'Odontologia', 'Farmácia ou farmácia de manipulação', 'Psicologia, nutrição ou terapias', 'Academia, pilates ou estúdio de esportes', 'Pet shop ou clínica veterinária', 'Advocacia', 'Contabilidade', 'Arquitetura, engenharia ou construtora', 'Imobiliária', 'Marketing, design ou comunicação', 'Consultoria ou treinamentos', 'Tecnologia ou software', 'Escola, cursos ou idiomas', 'Móveis, decoração ou materiais de construção', 'Oficina, loja ou concessionária de veículos', 'Hotel, pousada ou turismo', 'Eventos, festas ou buffet', 'Indústria', 'Distribuidora ou atacado', 'Outro'],
+    texto: false, curto: true, obrigatorio: true, max: 80,
     erro: 'Escreva o seu tipo de negócio para continuar. Ex.: padaria artesanal.',
     ajuda: 'Quanto mais específico, mais precisa fica a análise. Ex.: padaria artesanal, loja de roupas infantis, loja de roupas masculinas, escritório de advocacia tributária, clínica de estética facial, farmácia de manipulação.' },
   { id: 'clientes', q: 'Quem são seus principais clientes?', r: ['Consumidores finais', 'Outras empresas', 'Os dois'] },

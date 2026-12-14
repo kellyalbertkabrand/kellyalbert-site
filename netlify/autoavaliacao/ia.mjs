@@ -75,7 +75,7 @@ Português do Brasil, fale com "você", frases curtas e diretas, linguagem de do
 
 function montarPedido(dados, classe) {
   const linhas = [
-    `Tipo de negócio (escrito pelo empresário): ${dados.segmento}`,
+    `Segmento do negócio (escolhido na lista ou escrito pelo empresário): ${dados.segmento}`,
     `Principais clientes: ${dados.clientes}`,
     `O que vende: ${dados.vende || "não informado"}`,
     `Frequência de compra: ${dados.compra}`,
