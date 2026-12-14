@@ -971,7 +971,7 @@ function mostrarCompleto(lead, dados, cc, t){
         .concat([{id:'E11', pergunta:'O que faz o cliente desistir', resposta:c.E11||'', pontos:0},{id:'M1', pergunta:'Por que os clientes escolhem a empresa', resposta:c.M1||'', pontos:0}]);
       fetch('/.netlify/functions/salvar-lead',{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
         ferramenta:'Diagnóstico Completo de Marca', nome:lead.nome||'', email:lead.email||'', whatsapp:lead.whatsapp||'', segmento:String(dados.segmento||'').replace(/^Outro: /,''), consentimento:true,
-        perfil:'Entrega '+(cc.pilares[1].indice==null?'–':cc.pilares[1].indice)+' · Comunicação '+(cc.pilares[2].indice==null?'–':cc.pilares[2].indice), respostas:linhas, origem:'diagnostico-completo'
+        perfil:'Entrega '+(cc.pilares[1].indice==null?'–':cc.pilares[1].indice)+' · Comunicação '+(cc.pilares[2].indice==null?'–':cc.pilares[2].indice), valor_real:cc.pilares[1].indice, valor_percebido:cc.pilares[2].indice, respostas:linhas, origem:'diagnostico-completo'
       })}).catch(function(){});
     }catch(e){}
   }
@@ -1186,6 +1186,7 @@ function enviarLead(lead, dados, classe){
         ferramenta:FERRAMENTA,
         nome:lead.nome, email:lead.email, whatsapp:lead.whatsapp, segmento:lead.segmento||'', consentimento:true,
         perfil:PERFIS[classe.perfil].nome,
+        valor_real:indicePilar(classe.pilares[1]), valor_percebido:indicePilar(classe.pilares[2]),
         respostas:linhas,
         origem:CONFIG.origem, utm_source:utm.utm_source||'', utm_medium:utm.utm_medium||'', utm_campaign:utm.utm_campaign||''
       })
