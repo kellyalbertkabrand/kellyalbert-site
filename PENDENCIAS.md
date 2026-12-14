@@ -13,7 +13,7 @@ Sistema pronto (14/12/2026): cadastro com senha no fim do teste, prévia embaça
 - [ ] **Hotmart:** criar o produto "Diagnóstico Completo de Marca" (preço sugerido entre R$ 147 e R$ 197), só Pix e cartão (sem boleto)
 - [ ] **Hotmart:** página de obrigado → https://kellyalbert.com.br/meudiagnostico?comprou=1
 - [ ] **Hotmart:** Webhook (versão 2.0.0) → https://kellyalbert.com.br/api/hotmart/webhook e copiar o hottok para a variável HOTMART_HOTTOK no Netlify (hoje há um valor de teste)
-- [ ] **Netlify:** DIAGNOSTICO_CHECKOUT = link do checkout (ao preencher, a prévia e o cadastro com senha aparecem no teste)
+- [x] **Netlify:** DIAGNOSTICO_CHECKOUT = https://pay.hotmart.com/Y108532427X (ativado em 14/12/2026) (ao preencher, a prévia e o cadastro com senha aparecem no teste)
 - [ ] Opcional: HOTMART_PRODUTO_ID (para ignorar outros produtos)
 - [ ] Masterclass: entra depois como adicional no checkout ou bônus
 
