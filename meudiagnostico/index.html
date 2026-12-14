@@ -282,14 +282,26 @@ async function api(caminho, opcoes = {}) {
 function sair(msg) { sessao = null; guardar('ka_diag_sessao', null); if (location.hash) location.hash = ''; telaEntrar(msg); }
 
 // ─── ENTRAR / PRIMEIRO ACESSO ──────────────────────────────────
+const veioDaCompra = new URLSearchParams(location.search).has('comprou');
 function telaEntrar(msg, aba) {
   aba = aba || 'entrar';
   app.innerHTML = `
-    <header class="topo">
+    ${veioDaCompra ? `<header class="topo">
+      <span class="selo">Compra recebida 🎉</span>
+      <h1>Obrigada pela<br>sua confiança!</h1>
+      <p>Seu Diagnóstico Completo de Marca está sendo liberado. Pix e cartão costumam ser confirmados em poucos minutos.</p>
+    </header>
+    <div class="cartao" style="margin-bottom:16px">
+      <p style="margin:0;font-weight:600;color:#fff">Como acessar agora</p>
+      <ul class="pv-lista">
+        <li><b>Fez o teste gratuito e criou uma senha?</b> Entre com o seu e-mail e a sua senha.</li>
+        <li><b>Não tem senha ou esqueceu?</b> Use a aba <b>Primeiro acesso</b> com o e-mail da compra e o código da compra (começa com HP e está no e-mail da Hotmart).</li>
+      </ul>
+    </div>` : `<header class="topo">
       <span class="selo">Área do cliente</span>
       <h1>Meu Diagnóstico<br>de Marca</h1>
       <p>Entre para responder as perguntas e ver os seus diagnósticos.</p>
-    </header>
+    </header>`}
     <div class="cartao">
       <div class="abas"><button class="aba${aba === 'entrar' ? ' sel' : ''}" data-aba="entrar">Entrar</button><button class="aba${aba === 'criar' ? ' sel' : ''}" data-aba="criar">Criar cadastro</button><button class="aba${aba === 'primeiro' ? ' sel' : ''}" data-aba="primeiro">Primeiro acesso</button></div>
       ${aba === 'entrar' ? `
@@ -355,14 +367,16 @@ async function telaPainel() {
   const comprar = d.checkout ? d.checkout + (d.checkout.includes('?') ? '&' : '?') + 'email=' + encodeURIComponent(d.email) + '&name=' + encodeURIComponent(d.nome || '') : linkWhats('Oi! Quero o Diagnóstico Completo de Marca.');
   let bloco = '';
   if (sit === 'liberado') {
-    bloco = `<p style="margin:0">Seu acesso ao <b>Diagnóstico Completo</b> vai até <b style="color:var(--laranja)">${dataBR(d.acesso.ate)}</b>.</p>
+    bloco = `${comprou && !d.relatorios.length ? '<p style="margin:0 0 10px;font-size:1.15rem;font-weight:700;color:#fff">Tudo certo, o seu diagnóstico está liberado! 🎉</p>' : ''}<p style="margin:0">Seu acesso ao <b>Diagnóstico Completo</b> vai até <b style="color:var(--laranja)">${dataBR(d.acesso.ate)}</b>.</p>
       ${d.restantes > 0
         ? `<p style="margin:10px 0 0;color:var(--papel-70)">${d.temTeste ? 'As 11 respostas do seu teste já estão salvas. Faltam <b style="color:#fff">24 perguntas</b>, cerca de 10 minutos.' : 'São 35 perguntas sobre a sua empresa, cerca de 15 minutos.'}</p>
            <button class="btn" id="bt-novo">${d.relatorios.length ? 'Fazer um novo diagnóstico' : (ler(chaveRascunho()) ? 'Continuar de onde parei' : 'Começar meu diagnóstico')}</button>
            <p class="nota">Você pode fazer mais ${d.restantes} ${d.restantes === 1 ? 'diagnóstico' : 'diagnósticos'} no período. Refaça depois de aplicar as melhorias para ver a evolução.</p>`
         : '<p class="nota">Você já usou todos os diagnósticos do seu acesso. Seus relatórios continuam abaixo.</p>'}`;
   } else if (sit === 'pendente' || comprou) {
-    bloco = `<div class="aviso-box"><b>Pagamento em confirmação.</b> Pix e cartão costumam ser confirmados em poucos minutos. Esta página atualiza sozinha.</div>
+    bloco = `<p style="margin:0;font-size:1.15rem;font-weight:700;color:#fff">Obrigada pela sua confiança! 🎉</p>
+      <div class="aviso-box"><b>Estamos confirmando o seu pagamento.</b> Pix e cartão costumam ser confirmados em poucos minutos. <b>Esta página atualiza sozinha</b> e libera as perguntas assim que a Hotmart confirmar.</div>
+      <div class="espera" style="padding:18px 0 4px"><div class="giro" style="margin-bottom:0"></div></div>
       <p class="nota">Pagou com outro e-mail? Use a aba <b>Primeiro acesso</b> com o e-mail e o código da compra.</p><button class="btn btn--contorno" id="bt-sair2">Sair e entrar com outro e-mail</button>`;
     conferindo = setTimeout(telaPainel, 8000);
   } else {
