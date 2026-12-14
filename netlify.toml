@@ -52,6 +52,23 @@
   to = "/projetodeposicionamento/index.html"
   status = 200
 
+# Links limpos para a Hotmart e o e-mail da compra
+[[redirects]]
+  from = "/obrigado"
+  to = "/meudiagnostico/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/primeiroacesso"
+  to = "/meudiagnostico/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/suporte"
+  to = "https://wa.me/5551993163333?text=Oi!%20Preciso%20de%20ajuda%20com%20o%20meu%20Diagn%C3%B3stico%20de%20Marca."
+  status = 302
+  force = true
+
 [[redirects]]
   from = "/diagnosticodemarca"
   to = "/diagnosticodemarca/index.html"
