@@ -243,7 +243,7 @@ details.respostas li{font-size:.88rem;line-height:1.45}
 .pv-lista li{position:relative;padding-left:26px;font-size:.95rem;line-height:1.45;color:rgba(248,247,242,.9)}
 .pv-lista li::before{content:"✓";position:absolute;left:0;top:0;color:var(--laranja);font-weight:800}
 .abas{display:flex;gap:8px;margin-bottom:16px}
-.aba{flex:1;padding:10px;border-radius:100px;border:1.5px solid var(--papel-20);background:none;color:var(--papel);font-family:inherit;font-size:.88rem;cursor:pointer}
+.aba{flex:1;padding:10px 6px;font-size:.82rem!important;border-radius:100px;border:1.5px solid var(--papel-20);background:none;color:var(--papel);font-family:inherit;font-size:.88rem;cursor:pointer}
 .aba.sel{background:var(--laranja);border-color:var(--laranja);color:#fff;font-weight:700}
 .aviso-box{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(240,135,58,.12);border:1px solid rgba(240,135,58,.4);font-size:.95rem;line-height:1.5}
 .aviso-box b{color:#fff}
@@ -291,7 +291,7 @@ function telaEntrar(msg, aba) {
       <p>Entre para responder as perguntas e ver os seus diagnósticos.</p>
     </header>
     <div class="cartao">
-      <div class="abas"><button class="aba${aba === 'entrar' ? ' sel' : ''}" data-aba="entrar">Entrar</button><button class="aba${aba === 'primeiro' ? ' sel' : ''}" data-aba="primeiro">Primeiro acesso</button></div>
+      <div class="abas"><button class="aba${aba === 'entrar' ? ' sel' : ''}" data-aba="entrar">Entrar</button><button class="aba${aba === 'criar' ? ' sel' : ''}" data-aba="criar">Criar cadastro</button><button class="aba${aba === 'primeiro' ? ' sel' : ''}" data-aba="primeiro">Primeiro acesso</button></div>
       ${aba === 'entrar' ? `
       <form id="f-entrar" novalidate>
         <div class="campo"><label for="e-email">E-mail</label><input id="e-email" type="email" autocomplete="email" inputmode="email"></div>
@@ -299,6 +299,15 @@ function telaEntrar(msg, aba) {
         <p class="erro" id="e-erro" role="alert"></p>
         <button class="btn" type="submit">Entrar</button>
         <p class="nota">Esqueceu a senha? Use a aba <b>Primeiro acesso</b> com o código da compra.</p>
+      </form>` : aba === 'criar' ? `
+      <form id="f-criar" novalidate>
+        <p style="margin:0 0 4px;font-size:.95rem;color:var(--papel-70)">Já fez o teste gratuito? Use o mesmo e-mail. Se ainda não fez, <a href="/valorpercebido" style="color:var(--laranja);font-weight:600;text-decoration:none">comece pelo teste</a>: suas respostas ficam salvas na conta.</p>
+        <div class="campo"><label for="c-nome">Nome e sobrenome</label><input id="c-nome" type="text" autocomplete="name"></div>
+        <div class="campo"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="email" inputmode="email"></div>
+        <div class="campo"><label for="c-wa">WhatsApp com DDD</label><input id="c-wa" type="tel" autocomplete="tel" inputmode="numeric"></div>
+        <div class="campo"><label for="c-senha">Crie uma senha</label><input id="c-senha" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></div>
+        <p class="erro" id="e-erro" role="alert"></p>
+        <button class="btn" type="submit">Criar cadastro e entrar</button>
       </form>` : `
       <form id="f-primeiro" novalidate>
         <p style="margin:0 0 4px;font-size:.95rem;color:var(--papel-70)">Use o e-mail da compra e o <b style="color:#fff">código da compra</b>, que está no e-mail da Hotmart (começa com HP). Serve também para criar uma senha nova.</p>
@@ -313,17 +322,21 @@ function telaEntrar(msg, aba) {
   app.querySelectorAll('.aba').forEach(b => b.onclick = () => telaEntrar(null, b.dataset.aba));
   const err = document.getElementById('e-erro');
   if (msg) { err.textContent = msg; err.classList.add('ver'); }
-  const form = document.getElementById(aba === 'entrar' ? 'f-entrar' : 'f-primeiro');
+  const form = document.getElementById({ entrar: 'f-entrar', criar: 'f-criar', primeiro: 'f-primeiro' }[aba]);
   form.addEventListener('submit', async ev => {
     ev.preventDefault();
     const bt = form.querySelector('button[type=submit]'); bt.disabled = true; err.classList.remove('ver');
     try {
+      const v = id => document.getElementById(id).value;
       const d = aba === 'entrar'
-        ? await api('/api/conta/entrar', { method: 'POST', body: JSON.stringify({ email: document.getElementById('e-email').value, senha: document.getElementById('e-senha').value }) })
+        ? await api('/api/conta/entrar', { method: 'POST', body: JSON.stringify({ email: v('e-email'), senha: v('e-senha') }) })
+        : aba === 'criar'
+        ? await api('/api/conta/criar', { method: 'POST', body: JSON.stringify({ nome: v('c-nome'), email: v('c-email'), whatsapp: v('c-wa'), senha: v('c-senha') }) })
         : await api('/api/conta/primeiro-acesso', { method: 'POST', body: JSON.stringify({ email: document.getElementById('p-email').value, transacao: document.getElementById('p-cod').value, senha: document.getElementById('p-senha').value }) });
       sessao = { token: d.token }; guardar('ka_diag_sessao', sessao); rota();
     } catch (e) {
-      if (e.dados && e.dados.primeiroAcesso && aba === 'entrar') return telaEntrar(e.message, 'primeiro');
+      if (e.dados && e.dados.primeiroAcesso && aba !== 'primeiro') return telaEntrar(e.message, 'primeiro');
+      if (e.dados && e.dados.existe && aba === 'criar') return telaEntrar(e.message, 'entrar');
       err.textContent = e.message; err.classList.add('ver'); bt.disabled = false;
     }
   });
