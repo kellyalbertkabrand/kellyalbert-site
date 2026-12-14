@@ -11,7 +11,10 @@ export default async (req) => {
   // O token impede que alguém de fora dispare gerações (e custos) por conta própria.
   if (!registro || registro.token !== token || registro.status !== "gerando") return;
   try {
-    const texto = await escreverResultado(registro.dados, registro.classe);
+    // Até três tentativas: a Inteligência Artificial às vezes devolve a análise incompleta.
+    let texto, ultimo;
+    for (let t = 0; t < 3 && !texto; t++) { try { texto = await escreverResultado(registro.dados, registro.classe); } catch (e) { ultimo = e; console.warn("Tentativa", t + 1, String(e)); } }
+    if (!texto) throw ultimo;
     await store.setJSON(String(id), { ...registro, status: "pronto", token: null, resultado: { ...texto, fonte: "ia" }, geradoEm: new Date().toISOString() });
   } catch (erro) {
     console.error("Falha ao escrever a autoavaliação", id, erro);

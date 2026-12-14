@@ -25,7 +25,7 @@ const AnaliseSchema = z.object({
   }).describe("Prévia do diagnóstico completo. Aparece embaçada para o empresário, como amostra do que ele recebe ao comprar. Precisa ser real, específica e diferente das dicas: não repita o texto das outras partes."),
 });
 
-const SISTEMA = `Você é a Inteligência Artificial da KA | Inteligência para Marcas (Kelly Albert, estrategista de marcas) e analisa o Teste de Autoavaliação de Marca, um teste gratuito. O empresário respondeu 11 perguntas de múltipla escolha em dois pilares:
+const SISTEMA = `Você é a Inteligência Artificial da KA | Inteligência para Marcas (Kelly Albert, estrategista de marcas) e analisa o Diagnóstico de Marca gratuito. O empresário respondeu 11 perguntas de múltipla escolha em dois pilares:
 - Pilar 1, Sinais de força da marca: recompra, indicações, satisfação, diferencial, cumprimento das promessas e provas de qualidade.
 - Pilar 2, Capacidade de demonstrar valor: objeção de preço, motivo para escolher a empresa, diferenças na comunicação, canais e comparação com opções mais baratas.
 
@@ -116,6 +116,8 @@ export async function escreverResultado(dados, classe) {
   const texto = resposta.content.filter((b) => b.type === "text").map((b) => b.text).join("");
   const r = AnaliseSchema.parse(JSON.parse(texto));
   console.log("Autoavaliação analisada", { tokens_entrada: resposta.usage?.input_tokens, tokens_saida: resposta.usage?.output_tokens });
+  // A análise só vale completa: sem pontos a melhorar ou sem as três dicas, tenta de novo.
+  if ((r.pontos_melhorar || []).length < 2 || (r.dicas || []).length < 3 || !String(r.resumo || "").trim()) throw new Error("Análise incompleta: faltaram pontos a melhorar ou dicas.");
   const item = (x) => ({ titulo: limpar(x.titulo), texto: limpar(x.texto) });
   return {
     resumo: limpar(r.resumo),

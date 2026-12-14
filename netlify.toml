@@ -53,9 +53,28 @@
   status = 200
 
 [[redirects]]
-  from = "/valorpercebido"
-  to = "/valorpercebido/index.html"
+  from = "/diagnosticodemarca"
+  to = "/diagnosticodemarca/index.html"
   status = 200
+
+# endereço antigo do Diagnóstico de Marca (bio, posts e stories antigos): leva para o novo, mantendo os parâmetros
+[[redirects]]
+  from = "/valorpercebido"
+  to = "/diagnosticodemarca"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/valorpercebido/"
+  to = "/diagnosticodemarca"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/valorpercebido/index.html"
+  to = "/diagnosticodemarca"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/aulaaovivo"
@@ -103,13 +122,13 @@
 # endereço antigo do teste: leva para o novo
 [[redirects]]
   from = "/raio-x-marca"
-  to = "/valorpercebido"
+  to = "/diagnosticodemarca"
   status = 301
   force = true
 
 [[redirects]]
   from = "/raio-x-marca/*"
-  to = "/valorpercebido"
+  to = "/diagnosticodemarca"
   status = 301
   force = true
 

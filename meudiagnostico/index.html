@@ -331,7 +331,7 @@ function telaEntrar(msg, aba) {
     <div class="cartao" style="margin-bottom:16px">
       <p style="margin:0;font-weight:600;color:#fff">Como acessar agora</p>
       <ul class="pv-lista">
-        <li><b>Fez o teste gratuito e criou uma senha?</b> Entre com o seu e-mail e a sua senha.</li>
+        <li><b>Fez o Diagnóstico de Marca gratuito e criou uma senha?</b> Entre com o seu e-mail e a sua senha.</li>
         <li><b>Não tem senha ou esqueceu?</b> Use a aba <b>Primeiro acesso</b> com o e-mail da compra e o código da compra (começa com HP e está no e-mail da Hotmart).</li>
       </ul>
     </div>` : `<header class="topo">
@@ -350,7 +350,7 @@ function telaEntrar(msg, aba) {
         <p class="nota">Esqueceu a senha? Use a aba <b>Primeiro acesso</b> com o código da compra.</p>
       </form>` : aba === 'criar' ? `
       <form id="f-criar" novalidate>
-        <p style="margin:0 0 4px;font-size:.95rem;color:var(--papel-70)">Já fez o teste gratuito? Use o mesmo e-mail. Se ainda não fez, <a href="/valorpercebido" style="color:var(--laranja);font-weight:600;text-decoration:none">comece pelo teste</a>: suas respostas ficam salvas na conta.</p>
+        <p style="margin:0 0 4px;font-size:.95rem;color:var(--papel-70)">Já fez o Diagnóstico de Marca gratuito? Use o mesmo e-mail. Se ainda não fez, <a href="/diagnosticodemarca" style="color:var(--laranja);font-weight:600;text-decoration:none">comece pelo teste</a>: suas respostas ficam salvas na conta.</p>
         <div class="campo"><label for="c-nome">Nome e sobrenome</label><input id="c-nome" type="text" autocomplete="name"></div>
         <div class="campo"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="email" inputmode="email"></div>
         <div class="campo"><label for="c-wa">WhatsApp com DDD</label><input id="c-wa" type="tel" autocomplete="tel" inputmode="numeric"></div>
@@ -417,9 +417,9 @@ async function telaPainel() {
       <p class="nota">Pagou com outro e-mail? Use a aba <b>Primeiro acesso</b> com o e-mail e o código da compra.</p><button class="btn btn--contorno" id="bt-sair2">Sair e entrar com outro e-mail</button>`;
     conferindo = setTimeout(telaPainel, 8000);
   } else {
-    const t = { sem_compra: 'Seu teste gratuito está salvo. Para receber a análise completa da sua marca, desbloqueie o Diagnóstico Completo.', vencido: 'Seu acesso de 1 ano ao Diagnóstico Completo terminou. Seus relatórios continuam abaixo.', bloqueado: 'O acesso ao Diagnóstico Completo não está ativo nesta conta.' }[sit];
+    const t = { sem_compra: 'Seu Diagnóstico de Marca gratuito está salvo. Para receber a análise completa da sua marca, desbloqueie o Diagnóstico Completo.', vencido: 'Seu acesso de 1 ano ao Diagnóstico Completo terminou. Seus relatórios continuam abaixo.', bloqueado: 'O acesso ao Diagnóstico Completo não está ativo nesta conta.' }[sit];
     bloco = `<p style="margin:0">${t}</p>
-      <ul class="pv-lista" style="margin-top:14px"><li>Mais 27 perguntas, cerca de 12 minutos. As 11 do teste já ficam salvas.</li><li>O que a sua marca entrega × o que a sua marca mostra.</li><li>As 3 prioridades com o passo a passo, a rotina, o responsável e como acompanhar.</li><li>Acesso por 1 ano para refazer e acompanhar a evolução.</li></ul>
+      <ul class="pv-lista" style="margin-top:14px"><li>Mais 27 perguntas, cerca de 12 minutos. As 11 do diagnóstico gratuito já ficam salvas.</li><li>O que a sua marca entrega × o que a sua marca mostra.</li><li>As 3 prioridades com o passo a passo, a rotina, o responsável e como acompanhar.</li><li>Acesso por 1 ano para refazer e acompanhar a evolução.</li></ul>
       <a class="btn" href="${comprar}" target="_blank" rel="noopener">🔒 Desbloquear meu diagnóstico completo</a>`;
   }
   const rels = d.relatorios;
