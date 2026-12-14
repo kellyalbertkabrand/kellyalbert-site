@@ -10,11 +10,13 @@
 
 Sistema pronto (14/12/2026): cadastro com senha no fim do teste, prévia embaçada, checkout Hotmart, liberação automática por 1 ano, área do cliente em /meudiagnostico, clientes no painel (/autoavaliacao/admin). Sem masterclass.
 
-- [ ] **Hotmart:** criar o produto "Diagnóstico Completo de Marca" (preço sugerido entre R$ 147 e R$ 197), só Pix e cartão (sem boleto)
-- [ ] **Hotmart:** página de obrigado → https://kellyalbert.com.br/meudiagnostico?comprou=1
-- [ ] **Hotmart:** Webhook (versão 2.0.0) → https://kellyalbert.com.br/api/hotmart/webhook e copiar o hottok para a variável HOTMART_HOTTOK no Netlify (hoje há um valor de teste)
+- [x] **Hotmart:** produto 8994897, R$ 149 em até 12x, Pix e cartão (sem boleto)
+- [x] **Hotmart:** página de obrigado → https://kellyalbert.com.br/meudiagnostico?comprou=1
+- [x] **Hotmart:** webhook 2.0.0 com 9 eventos, Hottok real no Netlify (teste 200 em 14/12/2026)
 - [x] **Netlify:** DIAGNOSTICO_CHECKOUT = https://pay.hotmart.com/Y108532427X (ativado em 14/12/2026) (ao preencher, a prévia e o cadastro com senha aparecem no teste)
-- [ ] Opcional: HOTMART_PRODUTO_ID (para ignorar outros produtos)
+- [x] HOTMART_PRODUTO_ID = 8994897
+- [ ] Compra teste da Kelly por Pix + reembolso
+- [ ] Religar o recuperador de vendas da Hotmart (até 12x)
 - [ ] Masterclass: entra depois como adicional no checkout ou bônus
 
 ### Produção / Deploy

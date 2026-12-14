@@ -6,7 +6,8 @@ import { getStore } from "@netlify/blobs";
 import { timingSafeEqual, createHash } from "node:crypto";
 
 const APROVADO = ["PURCHASE_APPROVED", "PURCHASE_COMPLETE"];
-const CANCELADO = ["PURCHASE_REFUNDED", "PURCHASE_CHARGEBACK", "PURCHASE_CANCELED", "PURCHASE_PROTEST", "PURCHASE_EXPIRED"];
+// PURCHASE_PROTEST (pedido de reembolso) só fica registrado: o acesso é bloqueado quando o reembolso for confirmado.
+const CANCELADO = ["PURCHASE_REFUNDED", "PURCHASE_CHARGEBACK", "PURCHASE_CANCELED", "PURCHASE_EXPIRED"];
 const PENDENTE = ["PURCHASE_BILLET_PRINTED", "PURCHASE_DELAYED", "WAITING_PAYMENT"];
 const igual = (a, b) => { const h = (t) => createHash("sha256").update(String(t)).digest(); return timingSafeEqual(h(a), h(b)); };
 
