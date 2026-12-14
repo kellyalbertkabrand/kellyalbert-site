@@ -565,7 +565,7 @@ async function rota() {
   clearTimeout(espera); clearTimeout(conferindo);
   const h = location.hash.slice(1);
   if (h.startsWith('adm=')) return telaRelatorio(h.slice(4));
-  if (!sessao) return telaEntrar();
+  if (!sessao) { const aba = new URLSearchParams(location.search).get('aba'); return telaEntrar(null, ['entrar', 'criar', 'primeiro'].includes(aba) ? aba : 'entrar'); }
   if (h === 'nova') { if (!painelDados) { try { painelDados = await api('/api/conta/eu'); } catch (e) { return; } } return telaPerguntas(); }
   if (h.startsWith('r=')) return telaRelatorio(h.slice(2));
   telaPainel();
