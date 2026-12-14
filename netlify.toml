@@ -72,6 +72,12 @@
   to = "/autoavaliacao/admin/index.html"
   status = 200
 
+# Área do cliente do Diagnóstico Completo de Marca
+[[redirects]]
+  from = "/meudiagnostico"
+  to = "/meudiagnostico/index.html"
+  status = 200
+
 # Ambiente de teste do Diagnóstico Completo (não divulgar)
 [[redirects]]
   from = "/diagnostico-completo-teste"
@@ -225,3 +231,8 @@
   [headers.values]
     Content-Type = "text/javascript; charset=utf-8"
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/meudiagnostico/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

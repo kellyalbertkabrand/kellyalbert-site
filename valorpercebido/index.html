@@ -371,6 +371,13 @@ button,input{font-family:inherit}
 .contato__bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:16px 18px;border-radius:100px;background:var(--laranja);color:#fff;font-size:.84rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;text-wrap:balance;text-align:center;box-shadow:0 10px 26px rgba(240,135,58,.45)}
 .contato__bt:hover{background:#F59B57}
 
+/* Venda do diagnóstico completo */
+.pv-ja{margin:10px 0 0;font-size:.86rem;line-height:1.5;color:rgba(248,247,242,.75);text-align:center}
+.pv-ja a{color:var(--laranja);font-weight:700;text-decoration:none}
+.pv-aviso-conta{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(216,111,42,.12);font-size:.88rem;line-height:1.45}
+.pv-aviso-conta a{color:#B5561A;font-weight:700}
+a.pv-bt{text-decoration:none}
+
 /* Código de liberação */
 .pv-bt[hidden],.pv-cod[hidden]{display:none!important}
 .pv-cod{display:grid;gap:8px;margin-top:14px;text-align:left}
@@ -533,7 +540,7 @@ button,input{font-family:inherit}
 <script type="module">
 // Teste de Autoavaliação de Marca (Campanha Crise).
 // Perguntas, classificação e textos de reserva ficam em /valorpercebido/regras.mjs (o mesmo arquivo que a função usa).
-import { CONTEXTO, PERGUNTAS, PILARES, DIFICULDADES, PERFIS, NATUREZA, ROTULOS, REFLETE, AVISO, FERRAMENTA, classificar, textosDeReserva, COMPLETO, TOTAL_COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, classificarCompleto, completoDeReserva } from '/valorpercebido/regras.mjs?v=12';
+import { CONTEXTO, PERGUNTAS, PILARES, DIFICULDADES, PERFIS, NATUREZA, ROTULOS, REFLETE, AVISO, FERRAMENTA, classificar, textosDeReserva, COMPLETO, TOTAL_COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, classificarCompleto, completoDeReserva } from '/valorpercebido/regras.mjs?v=13';
 
 // ─── CONFIGURAÇÃO ───────────────────────────────────────────────
 var CONFIG = {
@@ -719,6 +726,7 @@ function avancar(et, valor, mostrar){
 
 // ─── FLUXO ─────────────────────────────────────────────────────
 function iniciar(){
+  carregarConfig();
   var salvo = carregar();
   if(salvo && !salvo.concluido && salvo.passo>0){
     estado = salvo; if(estado.fase===2) ativarFase2(); progresso();
@@ -1028,6 +1036,7 @@ function capturar(){
         '<div class="campo"><label for="rx-nome">Nome <small>*</small></label><input id="rx-nome" name="nome" type="text" autocomplete="name" placeholder="Nome e sobrenome" value="'+v('nome')+'" required></div>'+
         '<div class="campo"><label for="rx-email">E-mail <small>*</small></label><input id="rx-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" value="'+v('email')+'" required></div>'+
         '<div class="campo"><label for="rx-wa">WhatsApp com DDD <small>*</small></label><input id="rx-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="numeric" placeholder="(00) 00000-0000" value="'+v('whatsapp')+'" required></div>'+
+        (CONFIG.mostrarPrevia && !CONFIG.modoTeste ? '<div class="campo"><label for="rx-senha">Crie uma senha <small>*</small></label><input id="rx-senha" name="senha" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" required><p class="dica" style="margin:4px 0 0;text-align:left">Para guardar o seu resultado e acessar a sua área depois.</p></div>' : '')+
         '<label class="consent"><input id="rx-consent" type="checkbox" name="consentimento" required> <span>Aceito receber comunicações da KA por e-mail ou WhatsApp.</span></label>'+
         '<p class="erro" id="rx-erro" role="alert"></p>'+
         '<button type="submit" class="btn btn--laranja">Ver o meu resultado</button>'+
@@ -1075,6 +1084,8 @@ function enviar(ev){
   if(nome.split(' ').filter(function(p){return p.length>=2;}).length<2) return falha('Digite o seu nome e sobrenome.');
   var eE = validaEmail(email); if(eE) return falha(eE);
   var d = whatsapp.replace(/\D/g,''); if(d.length<10||d.length>11) return falha('Digite o WhatsApp com DDD, por exemplo (51) 99999-9999.');
+  var senha = f.senha ? f.senha.value : '';
+  if(f.senha && senha.length < 6) return falha('Crie uma senha com pelo menos 6 caracteres.');
   if(!f.consentimento.checked) return falha('Para ver o resultado, marque que aceita receber comunicações da KA por e-mail ou WhatsApp.');
   var lead = {nome:nome, segmento:segmento, email:email, whatsapp:whatsapp};
   try{ localStorage.setItem(CONFIG.leadKey, JSON.stringify(lead)); }catch(e){}
@@ -1085,6 +1096,15 @@ function enviar(ev){
   var classe = classificar(dados.respostas);
   var reserva = textosDeReserva(classe, dados.dificuldades);
   enviarLead(lead, dados, classe);
+  leadAtual = lead;
+  if(senha){
+    fetch('/api/conta/criar', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({nome:nome, email:email, whatsapp:whatsapp, senha:senha, teste:dados})})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+      .then(function(x){
+        if(x.ok && x.d.token){ try{ localStorage.setItem('ka_diag_sessao', JSON.stringify({token:x.d.token})); }catch(e){} }
+        else if(x.d && (x.d.existe || x.d.primeiroAcesso)){ avisoConta = x.d.erro || ''; var a = document.getElementById('rx-aviso-conta'); if(a){ a.textContent = avisoConta; a.hidden = false; } }
+      }).catch(function(){});
+  }
   estado.concluido = true; salvar();
   evento('lead_enviado',{perfil:classe.perfil});
 
@@ -1193,6 +1213,20 @@ function contatoHtml(){
   '</section>';
 }
 
+var leadAtual = null, avisoConta = '';
+function linkCheckout(){
+  if(!CONFIG.checkout) return 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Oi! Fiz o Teste de Autoavaliação de Marca e quero o diagnóstico completo.');
+  var l = leadAtual || {};
+  return CONFIG.checkout + (CONFIG.checkout.indexOf('?')>=0 ? '&' : '?') + 'email=' + encodeURIComponent(l.email||'') + '&name=' + encodeURIComponent(l.nome||'');
+}
+// Venda ativa quando o link do checkout estiver configurado no Netlify (DIAGNOSTICO_CHECKOUT).
+function carregarConfig(){
+  if(CONFIG.modoTeste) return;
+  fetch('/api/conta/config').then(function(r){ return r.ok ? r.json() : {}; }).then(function(c){
+    if(c && c.checkout){ CONFIG.checkout = c.checkout; CONFIG.mostrarPrevia = true; }
+  }).catch(function(){});
+}
+
 function previaHtml(classe, t){
   var pv = t.previa || {}, prios = (pv.prioridades||[]).slice(0,3);
   var link = CONFIG.checkout || ('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Oi, Kelly! Fiz o Teste de Autoavaliação de Marca e quero o diagnóstico completo.'));
@@ -1203,6 +1237,7 @@ function previaHtml(classe, t){
     '<p class="previa__selo">'+cad+'Prévia do diagnóstico completo</p>'+
     '<h3 class="previa__tit">Suas respostas revelam <b>mais do que isso</b></h3>'+
     '<p class="previa__sub">Esta prévia foi feita com base nas suas 11 respostas.</p>'+
+    '<p class="pv-aviso-conta" id="rx-aviso-conta"'+(avisoConta?'':' hidden')+'>'+esc(avisoConta)+' <a href="/meudiagnostico">Acessar minha área</a></p>'+
     '<div class="pv-bloco"><p class="pv-rot">'+cad+'Seu índice nos dois pilares</p>'+barra(1)+barra(2)+'</div>'+
     '<div class="pv-bloco"><p class="pv-rot">'+cad+'O que sua marca entrega × O que seu cliente enxerga</p><p class="pv-txt embacado" aria-hidden="true">'+esc(pv.entrega_enxerga)+'</p></div>'+
     '<div class="pv-bloco"><p class="pv-rot">'+cad+'Suas 3 prioridades, com o passo a passo</p>'+
@@ -1211,17 +1246,15 @@ function previaHtml(classe, t){
     '<div class="pv-cta">'+
       '<h4>Desbloqueie o seu <b>diagnóstico completo</b></h4>'+
       '<ul class="pv-lista">'+
-        '<li>Você responde mais 24 perguntas, cerca de 10 minutos. As 11 de hoje já ficam salvas.</li>'+
+        '<li>Você responde mais 24 perguntas, cerca de 10 minutos. As 11 de hoje já ficam salvas na sua conta.</li>'+
         '<li>Análise aprofundada da entrega e da comunicação de valor da sua marca.</li>'+
         '<li>As 3 prioridades com o passo a passo, a rotina, o responsável e como acompanhar.</li>'+
-        '<li>Masterclass gravada da Kelly Albert.</li>'+
+        '<li>Acesso por 1 ano, para refazer e acompanhar a evolução.</li>'+
       '</ul>'+
-      '<button type="button" class="pv-bt" id="rx-completo">'+cad+'Desbloquear meu diagnóstico completo</button>'+
-      (CONFIG.modoTeste ? '<p class="pv-teste">Ambiente de teste: libera sem pagamento.</p>' :
-        '<form class="pv-cod" id="rx-cod" hidden novalidate><label for="rx-cod-campo">Digite o seu código de liberação</label>'+
-          '<input id="rx-cod-campo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KA-XXXXXX" maxlength="12">'+
-          '<p class="pv-cod__erro" id="rx-cod-erro" role="alert"></p><button type="submit" class="pv-bt pv-bt--cod">Liberar</button>'+
-          '<a class="pv-comprar" id="rx-comprar" href="'+link+'" target="_blank" rel="noopener">Ainda não tem o código? <b>Quero o diagnóstico completo</b></a></form>')+
+      (CONFIG.modoTeste
+        ? '<button type="button" class="pv-bt" id="rx-completo">'+cad+'Desbloquear meu diagnóstico completo</button><p class="pv-teste">Ambiente de teste: libera sem pagamento.</p>'
+        : '<a class="pv-bt" id="rx-completo" href="'+linkCheckout()+'" target="_blank" rel="noopener">'+cad+'Desbloquear meu diagnóstico completo</a>'+
+          '<p class="pv-ja">Pix ou cartão: liberado em minutos na sua área.<br><a href="/meudiagnostico">Já comprei: acessar minha área</a></p>')+
     '</div>'+
   '</section>';
 }
@@ -1272,9 +1305,7 @@ function mostrarResultado(lead, dados, classe, t){
   if(btContato) btContato.addEventListener('click', function(){ evento('clique_whatsapp_time',{perfil:classe.perfil}); });
   if(CONFIG.mostrarPrevia) document.getElementById('rx-completo').addEventListener('click', function(){
     evento('clique_diagnostico_completo',{perfil:classe.perfil});
-    if(CONFIG.modoTeste){ desbloquear(); return; }
-    var f = document.getElementById('rx-cod'); f.hidden = false; this.hidden = true;
-    var campo = document.getElementById('rx-cod-campo'); if(!reduz) campo.focus();
+    if(CONFIG.modoTeste) desbloquear();
   });
   var formCod = document.getElementById('rx-cod');
   if(formCod){

@@ -55,7 +55,7 @@ small{display:block;margin-top:4px;color:var(--papel-70);font-size:.82rem}
 <div class="faixa"><img src="/images/raio-x-marca/ka-logo-horizontal-papel.svg" alt="KA | Inteligência para Marcas"></div>
 <main class="app">
   <h1>Painel da Kelly</h1>
-  <p class="sub">Códigos do Diagnóstico Completo e acessos da ferramenta</p>
+  <p class="sub">Clientes do Diagnóstico Completo e acessos da ferramenta</p>
 
   <form class="cartao" id="f-login">
     <label for="adm">Senha de administração</label>
@@ -65,22 +65,25 @@ small{display:block;margin-top:4px;color:var(--papel-70);font-size:.82rem}
   </form>
 
   <div id="painel" hidden>
-    <h2>Diagnóstico Completo · códigos de liberação</h2>
+    <h2>Diagnóstico Completo · clientes</h2>
+    <div class="resumo-num" id="ct-numeros"></div>
+    <p class="sub" id="ct-webhook"></p>
     <div class="cartao">
-      <p class="sub" style="margin:0 0 6px">Cada código libera um Diagnóstico Completo (as 24 perguntas e o relatório). Gere depois do pagamento e envie para a pessoa.</p>
-      <form id="f-cod">
+      <p class="sub" style="margin:0 0 6px">Liberar à mão (venda fora da Hotmart, cortesia ou problema na compra). O acesso vale 1 ano.</p>
+      <form id="f-lib">
         <div class="linha">
-          <div><label for="cod-nome">Nome de quem comprou (opcional)</label><input id="cod-nome"></div>
-          <div><label for="cod-wa">WhatsApp (opcional)</label><input id="cod-wa" inputmode="tel" placeholder="51999999999"></div>
-          <div><label for="cod-qtd">Quantidade</label><input id="cod-qtd" type="number" min="1" max="50" value="1"></div>
+          <div><label for="lib-nome">Nome</label><input id="lib-nome"></div>
+          <div><label for="lib-email">E-mail</label><input id="lib-email" type="email" required></div>
+          <div><label for="lib-wa">WhatsApp (opcional)</label><input id="lib-wa" inputmode="tel" placeholder="51999999999"></div>
         </div>
-        <button class="btn" type="submit">Gerar código</button>
+        <button class="btn" type="submit">Liberar diagnóstico</button>
       </form>
-      <p class="erro" id="cod-erro" hidden></p>
-      <div id="cod-criados"></div>
+      <p class="erro" id="lib-erro" hidden></p>
+      <div id="lib-res"></div>
     </div>
-    <div class="resumo-num" id="cod-numeros"></div>
-    <div class="pessoas" id="cod-lista"></div>
+    <input class="busca" id="ct-busca" placeholder="Buscar cliente por nome ou e-mail">
+    <div class="pessoas" id="ct-lista"></div>
+    <details class="cartao" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Últimos avisos da Hotmart</summary><div id="ct-avisos" class="sub" style="margin-top:10px"></div></details>
 
     <h2 style="margin-top:44px">Ferramenta da aula (17 perguntas)</h2>
     <div class="resumo-num" id="numeros"></div>
@@ -197,7 +200,7 @@ $('f-login').addEventListener('submit', function(ev){
 function entrar(){
   carregar().then(function(){
     try { localStorage.setItem('ka_ferr_adm', senhaAdm); } catch (e) {}
-    $('f-login').hidden = true; $('painel').hidden = false; carregarCodigos();
+    $('f-login').hidden = true; $('painel').hidden = false; carregarContas();
   }).catch(function(e){ $('l-erro').hidden = false; $('l-erro').textContent = e.message; });
 }
 document.querySelectorAll('.tab').forEach(function(t){ t.onclick = function(){
@@ -218,44 +221,58 @@ $('f-varios').addEventListener('submit', function(ev){
 });
 $('busca').addEventListener('input', listar);
 
-// ─── Códigos do Diagnóstico Completo ───
-function msgCodigo(c){
-  return 'Oi'+(c.nome ? ', '+c.nome.split(' ')[0] : '')+'! Aqui está o seu código para liberar o Diagnóstico Completo de Marca:\n\n'+c.codigo+'\n\n'+
-    'Como usar:\n1. Acesse kellyalbert.com.br/valorpercebido e faça o teste (se já fez, ele continua salvo no seu celular).\n'+
-    '2. No resultado, toque em "Desbloquear meu diagnóstico completo".\n3. Digite o código e responda as 24 perguntas.\n\nQualquer dúvida, é só me chamar.\nKelly Albert';
+// ─── Clientes do Diagnóstico Completo ───
+var contasLista = [];
+var SIT = { liberado:'Liberado', pendente:'Pagamento em confirmação', bloqueado:'Bloqueado (reembolso ou cancelamento)', vencido:'Acesso vencido', sem_compra:'Fez o teste, não comprou' };
+function msgLiberado(c, codigo, temSenha){
+  return 'Oi'+(c.nome ? ', '+c.nome.split(' ')[0] : '')+'! Seu Diagnóstico Completo de Marca está liberado por 1 ano.\n\n'+
+    'Acesse: kellyalbert.com.br/meudiagnostico\n'+
+    (temSenha ? 'Entre com o seu e-mail e a senha que você criou no teste.\n' : 'No primeiro acesso, toque em "Primeiro acesso", use o e-mail '+c.email+' e este código: '+codigo+'\n')+
+    '\nQualquer dúvida, é só me chamar.\nKelly Albert';
 }
-function cartaoCodigo(c){
-  var msg = msgCodigo(c);
-  var d = c.whatsapp ? c.whatsapp.replace(/\D/g,'') : '';
-  var wa = d ? 'https://wa.me/'+(d.length<=11?'55':'')+d+'?text='+encodeURIComponent(msg) : '';
-  var div = document.createElement('div'); div.className='criado';
-  div.innerHTML = '<b style="font-size:1.2rem;letter-spacing:.08em">'+esc(c.codigo)+'</b>'+(c.nome?' · '+esc(c.nome):'')+'<pre>'+esc(msg)+'</pre><div class="acoes"><button class="btn btn--p" type="button">Copiar mensagem</button>'+(wa?'<a class="btn btn--p btn--w" style="border:0;color:#fff" target="_blank" rel="noopener" href="'+wa+'">Enviar no WhatsApp</a>':'')+'</div>';
-  div.querySelector('button').onclick = function(){ var b=this; navigator.clipboard.writeText(msg).then(function(){ b.textContent='Copiado'; }); };
-  return div;
-}
-function carregarCodigos(){
-  return api({ acao:'codigos-listar' }).then(function(d){
-    var usados = d.codigos.filter(function(c){ return c.usadoEm; }).length;
-    $('cod-numeros').innerHTML = '<span><b>'+d.codigos.length+'</b> códigos</span><span><b>'+usados+'</b> usados</span><span><b>'+(d.codigos.length-usados)+'</b> disponíveis</span>';
-    $('cod-lista').innerHTML = d.codigos.length ? '' : '<p class="sub">Nenhum código ainda.</p>';
-    d.codigos.forEach(function(c){
-      var div = document.createElement('div'); div.className='pessoa';
-      div.innerHTML = '<div class="pessoa__topo"><div><b style="letter-spacing:.06em">'+esc(c.codigo)+'</b><div class="pessoa__info">'+(c.nome?esc(c.nome):'Sem nome')+(c.whatsapp?' · '+esc(c.whatsapp):'')+' · criado em '+dataBR(c.criadoEm)+'</div></div>'+
-        '<div class="pessoa__info" style="text-align:right">'+(c.usadoEm ? '<span class="exp">Usado em '+dataBR(c.usadoEm)+'</span><br>'+esc(c.empresa||'') : 'Disponível')+'</div></div>';
-      if(!c.usadoEm){ var ac=document.createElement('div'); ac.className='pessoa__acoes'; var b=document.createElement('button'); b.className='btn btn--p'; b.textContent='Mensagem com o código'; b.onclick=function(){ div.appendChild(cartaoCodigo(c)); b.remove(); }; ac.appendChild(b); div.appendChild(ac); }
-      $('cod-lista').appendChild(div);
-    });
+function carregarContas(){
+  return api({ acao:'contas-listar' }).then(function(d){
+    contasLista = d.contas;
+    var lib = d.contas.filter(function(c){ return c.acesso.situacao==='liberado'; }).length;
+    $('ct-numeros').innerHTML = '<span><b>'+d.contas.length+'</b> cadastros</span><span><b>'+lib+'</b> com diagnóstico liberado</span><span><b>'+d.contas.reduce(function(s,c){ return s+c.relatorios; },0)+'</b> diagnósticos feitos</span>';
+    $('ct-webhook').innerHTML = d.webhookConfigurado ? '✅ Ligação com a Hotmart ativa.' : '⚠️ Ligação com a Hotmart ainda não configurada (falta a variável HOTMART_HOTTOK no Netlify).';
+    $('ct-avisos').innerHTML = d.avisos.length ? d.avisos.map(function(a){ return dataBR(a.recebidoEm)+' · '+esc(a.evento)+' · '+esc(a.email)+' · '+esc(a.transacao); }).join('<br>') : 'Nenhum aviso recebido ainda.';
+    listarContas();
   });
 }
-$('f-cod').addEventListener('submit', function(ev){
-  ev.preventDefault(); $('cod-erro').hidden = true;
-  api({ acao:'codigos-criar', nome:$('cod-nome').value, whatsapp:$('cod-wa').value, quantidade:$('cod-qtd').value }).then(function(d){
-    var box = $('cod-criados'); box.innerHTML = '';
-    d.criados.forEach(function(c){ box.appendChild(cartaoCodigo(c)); });
-    $('f-cod').reset(); $('cod-qtd').value = 1;
-    carregarCodigos();
-  }).catch(function(e){ $('cod-erro').hidden = false; $('cod-erro').textContent = e.message; });
+function listarContas(){
+  var q = $('ct-busca').value.trim().toLowerCase();
+  var lista = contasLista.filter(function(c){ return !q || (c.nome+' '+c.email).toLowerCase().indexOf(q)>=0; });
+  $('ct-lista').innerHTML = lista.length ? '' : '<p class="sub">Nenhum cliente ainda.</p>';
+  lista.forEach(function(c){
+    var div = document.createElement('div'); div.className='pessoa';
+    div.innerHTML = '<div class="pessoa__topo"><div><b>'+esc(c.nome||'Sem nome')+'</b><div class="pessoa__info">'+esc(c.email)+(c.whatsapp?' · '+esc(c.whatsapp):'')+'</div></div>'+
+      '<div class="pessoa__info" style="text-align:right"><span'+(c.acesso.situacao==='liberado'?'':' class="exp"')+'>'+SIT[c.acesso.situacao]+'</span>'+(c.acesso.ate?'<br>até '+dataBR(c.acesso.ate):'')+'<br>'+c.relatorios+' diagnóstico(s)'+(c.temSenha?'':' · sem senha ainda')+'</div></div>'+
+      (c.ids.length ? '<div class="rels">'+c.ids.map(function(id,i){ return '<a href="/meudiagnostico/#adm='+id+'" target="_blank">Diagnóstico '+(c.ids.length-i)+'</a>'; }).join('')+'</div>' : '')+
+      '<div class="pessoa__acoes">'+(c.acesso.situacao!=='liberado'?'<button class="btn btn--p" data-a="lib">Liberar 1 ano</button>':'<button class="btn btn--p" data-a="lib">Renovar 1 ano</button><button class="btn btn--p" data-a="blo">Bloquear</button>')+'</div><div class="extra"></div>';
+    div.querySelector('[data-a=lib]').onclick = function(){ liberarConta(c.email, c.nome, c.whatsapp, div.querySelector('.extra')); };
+    var bl = div.querySelector('[data-a=blo]'); if(bl) bl.onclick = function(){ if(confirm('Bloquear o acesso de '+(c.nome||c.email)+'?')) api({acao:'conta-bloquear', email:c.email}).then(carregarContas).catch(function(e){ alert(e.message); }); };
+    $('ct-lista').appendChild(div);
+  });
+}
+function liberarConta(email, nome, whatsapp, alvo){
+  return api({ acao:'conta-liberar', email:email, nome:nome, whatsapp:whatsapp }).then(function(d){
+    var msg = msgLiberado(d.conta, d.codigo, d.temSenha);
+    var dg = (d.conta.whatsapp||'').replace(/\D/g,'');
+    var wa = dg ? 'https://wa.me/'+(dg.length<=11?'55':'')+dg+'?text='+encodeURIComponent(msg) : '';
+    var box = document.createElement('div'); box.className='criado';
+    box.innerHTML = '<b>Liberado até '+dataBR(d.conta.acesso.ate)+'</b><pre>'+esc(msg)+'</pre><div class="acoes"><button class="btn btn--p" type="button">Copiar mensagem</button>'+(wa?'<a class="btn btn--p btn--w" style="border:0;color:#fff" target="_blank" rel="noopener" href="'+wa+'">Enviar no WhatsApp</a>':'')+'</div>';
+    box.querySelector('button').onclick = function(){ var b=this; navigator.clipboard.writeText(msg).then(function(){ b.textContent='Copiado'; }); };
+    alvo.innerHTML=''; alvo.appendChild(box);
+    carregarContas();
+  });
+}
+$('f-lib').addEventListener('submit', function(ev){
+  ev.preventDefault(); $('lib-erro').hidden = true;
+  liberarConta($('lib-email').value, $('lib-nome').value, $('lib-wa').value, $('lib-res')).then(function(){ $('f-lib').reset(); })
+    .catch(function(e){ $('lib-erro').hidden=false; $('lib-erro').textContent=e.message; });
 });
+$('ct-busca').addEventListener('input', listarContas);
 if(senhaAdm) entrar();
 </script>
 </body></html>

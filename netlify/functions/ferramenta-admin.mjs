@@ -1,6 +1,8 @@
 // Autoavaliação de Marca (ferramenta da aula): painel da Kelly para liberar e gerenciar acessos.
 // Protegido pela variável FERRAMENTA_ADMIN_SENHA (enviada no cabeçalho x-admin-senha).
 import { criarCodigos, formatar, listarCodigos } from "../completo/codigos.mjs";
+import { chaveConta, contas, liberar, publica, situacao } from "../conta/base.mjs";
+import { randomBytes } from "node:crypto";
 import { adminAutorizado, chaveUsuario, emailValido, gerarSenha, json, loja, normalizarEmail, protegerSenha, publico, validadePadrao } from "../ferramenta/base.mjs";
 
 const limpa = (v, max) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -11,7 +13,41 @@ export default async (req) => {
   const corpo = await req.json().catch(() => ({}));
   const store = loja();
 
-  // Diagnóstico Completo de Marca: códigos de liberação.
+  // Diagnóstico Completo de Marca: clientes (contas liberadas pela Hotmart ou à mão).
+  if (corpo.acao === "contas-listar") {
+    const st = contas();
+    const { blobs } = await st.list({ prefix: "c-" });
+    const lista = [];
+    for (const b of blobs) { const c = await st.get(b.key, { type: "json" }); if (c) lista.push({ ...publica(c), temSenha: !!c.senhaHash, ids: (c.relatorios || []).slice().reverse(), transacao: c.acesso?.transacao || "" }); }
+    lista.sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
+    const av = (await st.list({ prefix: "h-" })).blobs.map((b) => b.key).sort().reverse().slice(0, 15);
+    const avisos = [];
+    for (const k of av) { const a = await st.get(k, { type: "json" }); if (a) avisos.push(a); }
+    return json({ contas: lista, avisos, webhookConfigurado: !!Netlify.env.get("HOTMART_HOTTOK") });
+  }
+  if (corpo.acao === "conta-liberar") {
+    const email = normalizarEmail(corpo.email);
+    if (!emailValido(email)) return json({ erro: "E-mail inválido." }, 400);
+    const st = contas(), ch = chaveConta(email);
+    const c = (await st.get(ch, { type: "json" })) || { email, nome: limpa(corpo.nome, 80), whatsapp: limpa(corpo.whatsapp, 30), criadoEm: new Date().toISOString(), teste: null, acesso: { status: "sem_compra" }, relatorios: [] };
+    const codigo = "KA" + randomBytes(4).toString("hex").toUpperCase();
+    c.transacoes = [...(c.transacoes || []), codigo];
+    liberar(c, "manual", codigo);
+    if (corpo.nome && !c.nome) c.nome = limpa(corpo.nome, 80);
+    if (corpo.whatsapp && !c.whatsapp) c.whatsapp = limpa(corpo.whatsapp, 30);
+    await st.setJSON(ch, c);
+    return json({ conta: publica(c), codigo, temSenha: !!c.senhaHash });
+  }
+  if (corpo.acao === "conta-bloquear") {
+    const st = contas(), ch = chaveConta(corpo.email);
+    const c = await st.get(ch, { type: "json" });
+    if (!c) return json({ erro: "Cliente não encontrado." }, 404);
+    c.acesso = { ...(c.acesso || {}), status: "bloqueado", motivo: "manual" };
+    await st.setJSON(ch, c);
+    return json({ conta: publica(c) });
+  }
+
+  // Diagnóstico Completo de Marca: códigos de liberação (modelo antigo, mantido como reserva).
   if (corpo.acao === "codigos-listar") {
     const lista = await listarCodigos();
     return json({ codigos: lista.map((c) => ({ ...c, codigo: formatar(c.codigo) })) });
