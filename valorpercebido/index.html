@@ -1036,11 +1036,11 @@ function capturar(){
         '<div class="campo"><label for="rx-nome">Nome <small>*</small></label><input id="rx-nome" name="nome" type="text" autocomplete="name" placeholder="Nome e sobrenome" value="'+v('nome')+'" required></div>'+
         '<div class="campo"><label for="rx-email">E-mail <small>*</small></label><input id="rx-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" value="'+v('email')+'" required></div>'+
         '<div class="campo"><label for="rx-wa">WhatsApp com DDD <small>*</small></label><input id="rx-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="numeric" placeholder="(00) 00000-0000" value="'+v('whatsapp')+'" required></div>'+
-        (CONFIG.mostrarPrevia && !CONFIG.modoTeste ? '<div class="campo"><label for="rx-senha">Crie uma senha <small>*</small></label><input id="rx-senha" name="senha" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" required><p class="dica" style="margin:4px 0 0;text-align:left">Para guardar o seu resultado e acessar a sua área depois.</p></div>' : '')+
+        (CONFIG.mostrarPrevia && !CONFIG.modoTeste ? '<div class="campo"><label for="rx-senha">Crie uma senha <small>*</small></label><input id="rx-senha" name="senha" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" required><p class="dica" style="margin:4px 0 0;text-align:left">Para guardar o seu resultado e acessar a sua área depois. Ao criar a conta, você concorda com os <a href="/termos" target="_blank" rel="noopener">Termos</a> e a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</p></div>' : '')+
         '<label class="consent"><input id="rx-consent" type="checkbox" name="consentimento" required> <span>Aceito receber comunicações da KA por e-mail ou WhatsApp.</span></label>'+
         '<p class="erro" id="rx-erro" role="alert"></p>'+
         '<button type="submit" class="btn btn--laranja">Ver o meu resultado</button>'+
-        '<p class="dica">Seus dados ficam só com a KA. Sem spam.</p>'+
+        '<p class="dica">Seus dados ficam só com a KA. Sem spam. <a href="/privacidade" target="_blank" rel="noopener">Privacidade</a></p>'+
       '</form>';
     var wa = document.getElementById('rx-wa');
     wa.addEventListener('input', function(){ wa.value = mascara(wa.value); });

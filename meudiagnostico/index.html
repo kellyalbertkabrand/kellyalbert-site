@@ -256,7 +256,7 @@ details.respostas li{font-size:.88rem;line-height:1.45}
 <div class="faixa"><a href="/" aria-label="KA | Inteligência para Marcas"><img src="/images/raio-x-marca/ka-logo-horizontal-papel.svg" alt="KA | Inteligência para Marcas" width="150" height="29"></a></div>
 <img class="reticula" src="/images/diagnostico/reticula-marinho.svg" alt="" aria-hidden="true">
 <main class="app" id="app" aria-live="polite"></main>
-<p class="rodape"><span class="rodape__ka">KA | Inteligência para Marcas</span><span class="rodape__sep">/</span><a href="https://kellyalbert.com.br">www.kellyalbert.com.br</a><span class="rodape__sep">/</span><a href="https://instagram.com/kellyalbert.brand" target="_blank" rel="noopener">@kellyalbert.brand</a></p>
+<p class="rodape"><span class="rodape__ka">KA | Inteligência para Marcas</span><span class="rodape__sep">/</span><a href="https://kellyalbert.com.br">www.kellyalbert.com.br</a><span class="rodape__sep">/</span><a href="https://instagram.com/kellyalbert.brand" target="_blank" rel="noopener">@kellyalbert.brand</a><span class="rodape__sep">/</span><a href="/termos">Termos</a><span class="rodape__sep">/</span><a href="/privacidade">Privacidade</a></p>
 
 <script type="module">
 import { CONTEXTO, PERGUNTAS, DIFICULDADES, COMPLETO, PILARES_COMPLETO, ESTADOS_COMPLETO, TOTAL_COMPLETO } from '/valorpercebido/regras.mjs?v=13';
@@ -308,6 +308,7 @@ function telaEntrar(msg, aba) {
         <div class="campo"><label for="c-senha">Crie uma senha</label><input id="c-senha" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></div>
         <p class="erro" id="e-erro" role="alert"></p>
         <button class="btn" type="submit">Criar cadastro e entrar</button>
+        <p class="nota">Ao criar a conta, você concorda com os <a href="/termos" target="_blank" rel="noopener">Termos</a> e a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
       </form>` : `
       <form id="f-primeiro" novalidate>
         <p style="margin:0 0 4px;font-size:.95rem;color:var(--papel-70)">Use o e-mail da compra e o <b style="color:#fff">código da compra</b>, que está no e-mail da Hotmart (começa com HP). Serve também para criar uma senha nova.</p>
