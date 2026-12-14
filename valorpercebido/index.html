@@ -727,6 +727,7 @@ function avancar(et, valor, mostrar){
 // ─── FLUXO ─────────────────────────────────────────────────────
 function iniciar(){
   carregarConfig();
+  if(MODO_SISTEMA_TESTE){ var f=document.createElement('div'); f.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:999;background:#D86F2A;color:#fff;text-align:center;font:700 12px/1.2 Outfit,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:8px'; f.textContent='Modo de teste · nenhum lead é enviado · compra simulada'; document.body.appendChild(f); document.body.style.paddingBottom='34px'; }
   var salvo = carregar();
   if(salvo && !salvo.concluido && salvo.passo>0){
     estado = salvo; if(estado.fase===2) ativarFase2(); progresso();
@@ -1098,7 +1099,7 @@ function enviar(ev){
   enviarLead(lead, dados, classe);
   leadAtual = lead;
   if(senha){
-    fetch('/api/conta/criar', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({nome:nome, email:email, whatsapp:whatsapp, senha:senha, teste:dados})})
+    fetch('/api/conta/criar', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({nome:nome, email:email, whatsapp:whatsapp, senha:senha, teste:dados, modoTeste:MODO_SISTEMA_TESTE})})
       .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
       .then(function(x){
         if(x.ok && x.d.token){ try{ localStorage.setItem('ka_diag_sessao', JSON.stringify({token:x.d.token})); }catch(e){} }
@@ -1161,6 +1162,7 @@ function linhasDeRespostas(dados, classe){
   return linhas;
 }
 function enviarLead(lead, dados, classe){
+  if(MODO_SISTEMA_TESTE){ console.info('[modo teste] lead não enviado'); return; }
   var linhas = linhasDeRespostas(dados, classe);
   var pil = function(n){ var p=classe.pilares[n]; return 'estruturadas '+p.A+', informais '+p.B+', atenção '+p.C+', sem informação '+p.D+(p.NA?', não se aplica '+p.NA:''); };
   // 1) Netlify Forms (backup: sempre cai no painel do Netlify)
@@ -1214,7 +1216,10 @@ function contatoHtml(){
 }
 
 var leadAtual = null, avisoConta = '';
+// Área de teste do sistema: ?modo=teste não envia leads e simula a compra (kellyalbert.com.br/teste-sistema).
+var MODO_SISTEMA_TESTE = new URLSearchParams(location.search).get('modo') === 'teste';
 function linkCheckout(){
+  if(MODO_SISTEMA_TESTE) return '/teste-sistema/?email=' + encodeURIComponent((leadAtual||{}).email||'');
   if(!CONFIG.checkout) return 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Oi! Fiz o Teste de Autoavaliação de Marca e quero o diagnóstico completo.');
   var l = leadAtual || {};
   return CONFIG.checkout + (CONFIG.checkout.indexOf('?')>=0 ? '&' : '?') + 'email=' + encodeURIComponent(l.email||'') + '&name=' + encodeURIComponent(l.nome||'');

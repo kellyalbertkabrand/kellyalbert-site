@@ -21,7 +21,7 @@ export default async (req) => {
   }
   // Compra feita antes do cadastro (conta criada pela Hotmart, ainda sem senha): o primeiro acesso exige o código da compra.
   if (existente) return json({ erro: "Encontramos uma compra com este e-mail. Para criar a senha, use o primeiro acesso com o código da compra.", primeiroAcesso: true }, 409);
-  const conta = { email, nome, whatsapp, ...protegerSenha(b.senha), criadoEm: new Date().toISOString(), teste, acesso: { status: "sem_compra" }, relatorios: [] };
+  const conta = { email, nome, whatsapp, ...protegerSenha(b.senha), criadoEm: new Date().toISOString(), teste, acesso: { status: "sem_compra" }, relatorios: [], ...(b.modoTeste ? { ehTeste: true } : {}) };
   await store.setJSON(chave, conta);
   return json({ token: criarToken(chave), conta: publica(conta) });
 };

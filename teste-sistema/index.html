@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área de teste · Diagnóstico Completo</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#152535">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap">
+<style>
+:root{--marinho:#152535;--azul2:#223A52;--papel:#F8F7F2;--p70:rgba(248,247,242,.72);--p20:rgba(248,247,242,.2);--p08:rgba(248,247,242,.08);--laranja:#F0873A}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:'Outfit',Arial,sans-serif;background:var(--marinho);color:var(--papel);font-weight:300;line-height:1.5}
+b{font-weight:600}
+[hidden]{display:none!important}
+.faixa{padding:16px;background:#D86F2A;text-align:center;font-weight:700;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase}
+.app{max-width:640px;margin:0 auto;padding:26px 16px 60px}
+h1{margin:0;font-size:1.8rem;font-weight:800;line-height:1.15;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--p70);text-wrap:balance}
+.passo{margin-top:18px;padding:20px;border-radius:18px;background:var(--azul2);border:1px solid var(--p08)}
+.passo h2{margin:0;display:flex;align-items:center;gap:10px;font-size:1.08rem;font-weight:700}
+.passo h2 span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--laranja);color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:800}
+.passo p{margin:8px 0 0;font-size:.95rem;color:var(--p70)}
+label{display:block;margin-top:12px;font-size:.88rem;font-weight:600}
+input{width:100%;margin-top:6px;padding:12px 13px;border-radius:12px;border:1.5px solid var(--p20);background:rgba(21,37,53,.6);color:var(--papel);font-family:inherit;font-size:1rem}
+input:focus{outline:none;border-color:var(--laranja)}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:12px;padding:12px 18px;border:0;border-radius:100px;background:var(--laranja);color:#fff;font-family:inherit;font-weight:700;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none;text-align:center}
+.btn--c{background:transparent;border:1.5px solid var(--p20);color:var(--papel)}
+.lado{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(240,135,58,.12);border:1px solid rgba(240,135,58,.4);font-size:.92rem;line-height:1.5}
+.res a{color:var(--laranja);font-weight:700}
+.erro{color:#FFD9BD}
+.contas{display:grid;gap:8px;margin-top:10px}
+.conta{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(21,37,53,.5);font-size:.88rem}
+.conta small{color:var(--p70)}
+.conta button{flex:none;padding:6px 10px;border-radius:100px;border:1px solid var(--p20);background:none;color:var(--papel);font-family:inherit;font-size:.75rem;cursor:pointer}
+</style></head><body>
+<div class="faixa">Área de teste · não divulgar</div>
+<main class="app">
+  <h1>Área de teste do Diagnóstico Completo</h1>
+  <p class="sub">Percorra o sistema como cliente, sem pagar e sem enviar leads.</p>
+
+  <form class="passo" id="f-login">
+    <h2><span>🔒</span>Senha do painel</h2>
+    <label for="adm">Mesma senha do seu painel de clientes</label>
+    <input id="adm" type="password" autocomplete="current-password">
+    <p class="erro" id="l-erro" hidden></p>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+
+  <div id="area" hidden>
+    <div class="passo">
+      <h2><span>1</span>Fazer o teste gratuito</h2>
+      <p>Abre o teste em modo de teste: nada vai para o MailerLite nem para o Estúdio. No formulário, use um e-mail de teste (ex.: <b>teste1@exemplo.com</b>) e crie uma senha. No fim, o botão "Desbloquear" traz você de volta para cá.</p>
+      <a class="btn" href="/valorpercebido?modo=teste" target="_blank" rel="noopener">Abrir o teste em modo de teste</a>
+    </div>
+
+    <div class="passo">
+      <h2><span>2</span>Simular a compra</h2>
+      <p>Faz o mesmo que a Hotmart faz quando o pagamento é aprovado: libera o diagnóstico por 1 ano para este e-mail.</p>
+      <label for="email">E-mail da conta de teste</label>
+      <input id="email" type="email" placeholder="teste1@exemplo.com">
+      <div class="lado"><button class="btn" id="bt-comprar" type="button">Simular compra aprovada</button><button class="btn btn--c" id="bt-reembolso" type="button">Simular reembolso</button></div>
+      <div class="res" id="res" hidden></div>
+    </div>
+
+    <div class="passo">
+      <h2><span>3</span>Ver como cliente</h2>
+      <p>Abre a página de obrigado e a área do cliente, como depois de uma compra real. Se fez o teste neste mesmo navegador, você já entra logada.</p>
+      <a class="btn" href="/meudiagnostico?comprou=1" target="_blank" rel="noopener">Abrir a página de obrigado</a>
+      <a class="btn btn--c" href="/meudiagnostico" target="_blank" rel="noopener">Abrir a área do cliente</a>
+    </div>
+
+    <div class="passo">
+      <h2><span>4</span>Contas de teste</h2>
+      <p>Apague as contas de teste quando terminar. Só contas criadas no modo de teste (ou com e-mail @exemplo.com) podem ser apagadas aqui.</p>
+      <div class="contas" id="contas"></div>
+    </div>
+  </div>
+</main>
+<script>
+var senha = ''; try { senha = localStorage.getItem('ka_ferr_adm') || ''; } catch (e) {}
+function $(i){ return document.getElementById(i); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function api(c){ return fetch('/api/ferramenta/admin', {method:'POST', headers:{'content-type':'application/json','x-admin-senha':senha}, body:JSON.stringify(c)}).then(function(r){ return r.json().then(function(d){ if(!r.ok) throw new Error(d.erro||'Erro'); return d; }); }); }
+var SIT = { liberado:'Liberado', pendente:'Pagamento em confirmação', bloqueado:'Bloqueado', vencido:'Vencido', sem_compra:'Sem compra' };
+function carregar(){
+  return api({acao:'contas-listar'}).then(function(d){
+    var l = d.contas.filter(function(c){ return c.ehTeste || /@exemplo\.com$/.test(c.email); });
+    $('contas').innerHTML = l.length ? '' : '<p class="sub">Nenhuma conta de teste.</p>';
+    l.forEach(function(c){
+      var div = document.createElement('div'); div.className = 'conta';
+      div.innerHTML = '<div><b>'+esc(c.email)+'</b><br><small>'+SIT[c.acesso.situacao]+' · '+c.relatorios+' diagnóstico(s)'+(c.temSenha?'':' · sem senha')+'</small></div><button type="button">Apagar</button>';
+      div.querySelector('button').onclick = function(){ if(confirm('Apagar a conta de teste '+c.email+'?')) api({acao:'teste-apagar', email:c.email}).then(carregar).catch(function(e){ alert(e.message); }); };
+      div.querySelector('b').onclick = function(){ $('email').value = c.email; };
+      $('contas').appendChild(div);
+    });
+  });
+}
+function entrar(){ return carregar().then(function(){ try{ localStorage.setItem('ka_ferr_adm', senha); }catch(e){} $('f-login').hidden = true; $('area').hidden = false; }); }
+$('f-login').addEventListener('submit', function(ev){ ev.preventDefault(); senha = $('adm').value; entrar().catch(function(e){ $('l-erro').hidden=false; $('l-erro').textContent=e.message; }); });
+function acao(tipo){
+  var email = $('email').value.trim(); if(!email) return alert('Digite o e-mail da conta de teste.');
+  $('res').hidden = false; $('res').textContent = 'Enviando…';
+  api({acao:tipo, email:email}).then(function(d){
+    if(tipo==='teste-comprar') $('res').innerHTML = '✅ <b>Compra simulada.</b> Liberado até '+new Date(d.conta.acesso.ate).toLocaleDateString('pt-BR')+'.<br>'+(d.temSenha ? 'Entre com o e-mail e a senha criados no teste: <a href="/meudiagnostico?comprou=1" target="_blank">abrir a página de obrigado</a>.' : 'Esta conta não tem senha. Use o <a href="/meudiagnostico?aba=primeiro" target="_blank">Primeiro acesso</a> com o código <b>'+esc(d.codigo)+'</b>.');
+    else $('res').innerHTML = '↩️ <b>Reembolso simulado.</b> O acesso desta conta foi bloqueado.';
+    carregar();
+  }).catch(function(e){ $('res').textContent = e.message; });
+}
+$('bt-comprar').onclick = function(){ acao('teste-comprar'); };
+$('bt-reembolso').onclick = function(){ acao('teste-reembolso'); };
+var q = new URLSearchParams(location.search).get('email'); if(q) $('email').value = q;
+if(senha) entrar().catch(function(){});
+</script>
+</body></html>

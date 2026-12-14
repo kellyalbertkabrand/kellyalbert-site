@@ -246,7 +246,7 @@ function listarContas(){
   $('ct-lista').innerHTML = lista.length ? '' : '<p class="sub">Nenhum cliente ainda.</p>';
   lista.forEach(function(c){
     var div = document.createElement('div'); div.className='pessoa';
-    div.innerHTML = '<div class="pessoa__topo"><div><b>'+esc(c.nome||'Sem nome')+'</b><div class="pessoa__info">'+esc(c.email)+(c.whatsapp?' · '+esc(c.whatsapp):'')+'</div></div>'+
+    div.innerHTML = '<div class="pessoa__topo"><div><b>'+esc(c.nome||'Sem nome')+'</b>'+(c.ehTeste?' <span style="font-size:.7rem;font-weight:700;letter-spacing:.1em;padding:2px 8px;border-radius:100px;background:#F0873A;color:#fff">TESTE</span>':'')+'<div class="pessoa__info">'+esc(c.email)+(c.whatsapp?' · '+esc(c.whatsapp):'')+'</div></div>'+
       '<div class="pessoa__info" style="text-align:right"><span'+(c.acesso.situacao==='liberado'?'':' class="exp"')+'>'+SIT[c.acesso.situacao]+'</span>'+(c.acesso.ate?'<br>até '+dataBR(c.acesso.ate):'')+'<br>'+c.relatorios+' diagnóstico(s)'+(c.temSenha?'':' · sem senha ainda')+'</div></div>'+
       (c.ids.length ? '<div class="rels">'+c.ids.map(function(id,i){ return '<a href="/meudiagnostico/#adm='+id+'" target="_blank">Diagnóstico '+(c.ids.length-i)+'</a>'; }).join('')+'</div>' : '')+
       '<div class="pessoa__acoes">'+(c.acesso.situacao!=='liberado'?'<button class="btn btn--p" data-a="lib">Liberar 1 ano</button>':'<button class="btn btn--p" data-a="lib">Renovar 1 ano</button><button class="btn btn--p" data-a="blo">Bloquear</button>')+'</div><div class="extra"></div>';

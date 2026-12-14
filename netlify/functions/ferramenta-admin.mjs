@@ -18,7 +18,7 @@ export default async (req) => {
     const st = contas();
     const { blobs } = await st.list({ prefix: "c-" });
     const lista = [];
-    for (const b of blobs) { const c = await st.get(b.key, { type: "json" }); if (c) lista.push({ ...publica(c), temSenha: !!c.senhaHash, ids: (c.relatorios || []).slice().reverse(), transacao: c.acesso?.transacao || "" }); }
+    for (const b of blobs) { const c = await st.get(b.key, { type: "json" }); if (c) lista.push({ ...publica(c), ehTeste: !!c.ehTeste, temSenha: !!c.senhaHash, ids: (c.relatorios || []).slice().reverse(), transacao: c.acesso?.transacao || "" }); }
     lista.sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
     const av = (await st.list({ prefix: "h-" })).blobs.map((b) => b.key).sort().reverse().slice(0, 15);
     const avisos = [];
@@ -38,6 +38,33 @@ export default async (req) => {
     await st.setJSON(ch, c);
     return json({ conta: publica(c), codigo, temSenha: !!c.senhaHash });
   }
+  // Área de teste: simula a Hotmart sem pagamento real.
+  if (corpo.acao === "teste-comprar" || corpo.acao === "teste-reembolso" || corpo.acao === "teste-apagar") {
+    const email = normalizarEmail(corpo.email);
+    if (!emailValido(email)) return json({ erro: "E-mail inválido." }, 400);
+    const st = contas(), ch = chaveConta(email);
+    let c = await st.get(ch, { type: "json" });
+    if (corpo.acao === "teste-apagar") {
+      if (!c) return json({ ok: true });
+      if (!c.ehTeste && !/^teste|@exemplo\.com$/.test(email)) return json({ erro: "Só é possível apagar contas criadas no modo de teste." }, 403);
+      const { avaliacoes } = await import("../autoavaliacao/armazenamento.mjs");
+      for (const id of c.relatorios || []) await avaliacoes().delete("completo-" + id);
+      await st.delete(ch);
+      return json({ ok: true });
+    }
+    if (!c) c = { email, nome: limpa(corpo.nome, 80) || "Conta de teste", whatsapp: "", criadoEm: new Date().toISOString(), teste: null, acesso: { status: "sem_compra" }, relatorios: [], ehTeste: true };
+    if (corpo.acao === "teste-comprar") {
+      const codigo = "TESTE" + randomBytes(3).toString("hex").toUpperCase();
+      c.transacoes = [...(c.transacoes || []), codigo];
+      liberar(c, "teste", codigo);
+      await st.setJSON(ch, c);
+      return json({ conta: publica(c), codigo, temSenha: !!c.senhaHash });
+    }
+    c.acesso = { ...(c.acesso || {}), status: "bloqueado", motivo: "teste-reembolso" };
+    await st.setJSON(ch, c);
+    return json({ conta: publica(c) });
+  }
+
   if (corpo.acao === "conta-bloquear") {
     const st = contas(), ch = chaveConta(corpo.email);
     const c = await st.get(ch, { type: "json" });

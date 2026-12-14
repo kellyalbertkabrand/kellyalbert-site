@@ -82,6 +82,12 @@
   to = "/termos/index.html"
   status = 200
 
+# Área de teste do sistema (protegida pela senha do painel)
+[[redirects]]
+  from = "/teste-sistema"
+  to = "/teste-sistema/index.html"
+  status = 200
+
 # Área do cliente do Diagnóstico Completo de Marca
 [[redirects]]
   from = "/meudiagnostico"
@@ -244,5 +250,10 @@
 
 [[headers]]
   for = "/meudiagnostico/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/teste-sistema/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
