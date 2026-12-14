@@ -410,7 +410,7 @@ export function validarEntrada(e) {
 }
 
 // ═══════════════════════════════════════════════════════════════════
-// DIAGNÓSTICO COMPLETO · 24 perguntas novas (as 11 do teste já ficam salvas: 11 + 24 = 35)
+// DIAGNÓSTICO COMPLETO · 27 perguntas novas (as 11 do teste já ficam salvas: 11 + 27 = 38)
 // Pilares do completo: 1 Entrega de valor · 2 Comunicação de valor.
 // ═══════════════════════════════════════════════════════════════════
 export const PILARES_COMPLETO = {
@@ -428,6 +428,13 @@ export const COMPLETO = [
   { id: 'CO', tipo: 'texto', longo: true, q: 'Quais são os principais produtos ou serviços da sua empresa?', max: 240, min: 3, obrigatorio: true,
     ajuda: 'Ex.: pães de fermentação natural, bolos e cafés; ou consultoria tributária e planejamento para empresas.' },
   { id: 'CC', tipo: 'multi', q: 'Por quais canais sua empresa vende e atende?', ajuda: 'Marque todos os que você usa.', opcoes: CANAIS, outro: 'Outro canal' },
+  // Essência da marca (3, abertas): pistas de origem e convicção, base do Método Marca com Essência©
+  { id: 'S1', tipo: 'texto', longo: true, opcional: true, bloco: 'essencia', tema: 'Origem (aberta)', max: 400, min: 0,
+    q: 'Por que a sua empresa nasceu? O que te movia, ou te incomodava, antes de empreender?', ajuda: 'Opcional, mas é a resposta que mais revela a essência da sua marca. Escreva do seu jeito.' },
+  { id: 'S2', tipo: 'texto', longo: true, opcional: true, tema: 'O que não se negocia (aberta)', max: 300, min: 0,
+    q: 'O que a sua empresa não negocia, mesmo que isso custe uma venda?', ajuda: 'Opcional. Pode ser um jeito de fazer, um cuidado, um princípio.' },
+  { id: 'S3', tipo: 'texto', longo: true, opcional: true, tema: 'Decisão marcante (aberta)', max: 400, min: 0,
+    q: 'Conte uma decisão marcante da história da empresa e por que vocês decidiram assim.', ajuda: 'Opcional. Ex.: recusar um cliente, mudar de produto, investir em algo que ninguém fazia.' },
   // Pilar 1 · Entrega de valor (11)
   { id: 'E1', pilar: 1, bloco: 'entrega', tema: 'Padrão de entrega', q: 'A empresa tem um padrão definido para o que entrega (receita, checklist, roteiro de atendimento ou modelo de trabalho)?', r: [
     ['Sim, está escrito e todos seguem.', 'A'], ['Existe, mas cada um faz um pouco do seu jeito.', 'B'],
@@ -491,7 +498,7 @@ export const COMPLETO = [
     ['Sim, temos um padrão e todos os materiais seguem.', 'A'], ['Temos logo e cores, mas cada material sai de um jeito.', 'B'],
     ['Cada coisa é feita de um jeito.', 'C'], ['Não temos identidade visual definida.', 'C']] },
 ];
-export const TOTAL_COMPLETO = 11 + COMPLETO.length; // 35
+export const TOTAL_COMPLETO = 11 + COMPLETO.length; // 38
 
 export const ESTADOS_COMPLETO = { forte: 'Estruturado', desenvolvimento: 'Em desenvolvimento', fragil: 'Frágil', inconclusivo: 'Precisa ser verificado' };
 
@@ -543,7 +550,7 @@ export function validarCompleto(e) {
       respostas[p.id] = i;
     }
   }
-  return { ok: true, dados: { ...base.dados, completo: { empresa: abertas.CE, oferta: abertas.CO, canais: abertas.CC, desistir: abertas.E11 || '', motivo: abertas.M1 || '', respostas } } };
+  return { ok: true, dados: { ...base.dados, completo: { empresa: abertas.CE, oferta: abertas.CO, canais: abertas.CC, desistir: abertas.E11 || '', motivo: abertas.M1 || '', origem: abertas.S1 || '', inegociavel: abertas.S2 || '', decisao: abertas.S3 || '', respostas } } };
 }
 
 // Relatório de reserva do completo (usado se a Inteligência Artificial não responder).

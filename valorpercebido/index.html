@@ -592,7 +592,7 @@ PERGUNTAS.forEach(function(p){
 });
 ETAPAS.push({ id:'dificuldades', tipo:'dificuldades' });
 var TOTAL_PERGUNTAS = PERGUNTAS.length;
-// Fase 2 (diagnóstico completo): 24 perguntas novas.
+// Fase 2 (diagnóstico completo): 27 perguntas novas.
 var ETAPAS2 = COMPLETO.map(function(p){
   if(p.tipo==='texto') return { id:p.id, tipo:'texto', q:p.q, ajuda:p.ajuda, max:p.max, curto:!p.longo, obrigatorio:!!p.obrigatorio, opcional:!!p.opcional, bloco:p.bloco||null, fase2:true };
   if(p.tipo==='multi') return { id:p.id, tipo:'multi', q:p.q, ajuda:p.ajuda, opcoes:p.opcoes, outro:p.outro, bloco:p.bloco||null, fase2:true };
@@ -660,6 +660,7 @@ function marcaBloco(chave){
     p1: ['Pilar 1 de 2', PILARES[1].nome, 'Nas próximas perguntas: ' + PILARES[1].sub.charAt(0).toLowerCase() + PILARES[1].sub.slice(1) + '.'],
     p2: ['Pilar 2 de 2', PILARES[2].nome, 'Nas próximas perguntas: ' + PILARES[2].sub.charAt(0).toLowerCase() + PILARES[2].sub.slice(1) + '.'],
     empresa: ['Diagnóstico completo', 'Sobre a sua empresa', 'Para o diagnóstico considerar o que você vende e onde'],
+    essencia: ['Essência', 'A raiz da sua marca', 'De onde ela vem e o que ela defende'],
     entrega: ['Parte 1 de 2', PILARES_COMPLETO[1].nome, PILARES_COMPLETO[1].sub],
     comunicacao: ['Parte 2 de 2', PILARES_COMPLETO[2].nome, PILARES_COMPLETO[2].sub]
   }[chave];
@@ -700,7 +701,7 @@ function textoDificuldades(){ var d = estado.dificuldades || []; return d.length
 function redesenhar(){
   footer.innerHTML=''; body.innerHTML='';
   var de = 0;
-  if(estado.fase===2){ bolhaFixa('Diagnóstico completo: mais 24 perguntas. As 11 do teste já estão salvas.'); de = estado.inicio2; }
+  if(estado.fase===2){ bolhaFixa('Diagnóstico completo: mais 27 perguntas. As 11 do teste já estão salvas.'); de = estado.inicio2; }
   else TEXTOS.abertura.forEach(bolhaFixa);
   for(var i=de;i<estado.passo;i++){
     var et = ETAPAS[i];
@@ -873,7 +874,7 @@ function desbloquear(){
   if(cta) cta.innerHTML = '<h4>🔓 Diagnóstico completo <b>liberado</b></h4>';
   estado.fase = 2; ativarFase2(); estado.passo = estado.inicio2; estado.concluido = false; salvar(); progresso();
   evento('desbloqueou_completo');
-  bots(['Seu diagnóstico completo foi liberado! 🔓', 'Agora são mais 24 perguntas, cerca de 10 minutos. As 11 que você já respondeu ficam salvas.', 'Quanto mais sinceras as respostas, mais útil fica o diagnóstico.'], function(){ perguntar(); });
+  bots(['Seu diagnóstico completo foi liberado! 🔓', 'Agora são mais 27 perguntas, cerca de 12 minutos. As 11 que você já respondeu ficam salvas.', 'Quanto mais sinceras as respostas, mais útil fica o diagnóstico.'], function(){ perguntar(); });
 }
 
 function entradaCompleta(){
@@ -892,7 +893,7 @@ function enviarCompleto(){
   var reserva = completoDeReserva(cc);
   estado.concluido = true; salvar();
   footer.innerHTML='';
-  bot('Pronto! Estou montando o seu diagnóstico completo, cruzando as 35 respostas. Leva cerca de 1 minuto.', function(){
+  bot('Pronto! Estou montando o seu diagnóstico completo, cruzando as 38 respostas. Leva cerca de 1 minuto.', function(){
     var espera = document.createElement('div'); espera.className='digitando'; espera.innerHTML='<span></span><span></span><span></span>';
     body.appendChild(espera); rolar(espera);
     var fim = Date.now() + 150000, feito = false;
@@ -944,7 +945,7 @@ function mostrarCompleto(lead, dados, cc, t){
     '<article class="dc" aria-label="Diagnóstico completo">'+
       '<section class="dc-sec"><p class="dc-eyebrow">Diagnóstico Completo de Marca</p>'+
         '<h2 class="dc-empresa">'+esc(c.CE||'')+'</h2><p class="dc-data">'+esc(String(dados.segmento||'').replace(/^Outro: /,''))+' · '+hoje+(primeiro?' · '+primeiro:'')+'</p>'+
-        '<p class="dc-resumo">'+esc(t.resumo)+'</p><div class="dc-inds">'+indice(1)+indice(2)+'<small>Índice de 0 a 100 calculado a partir das suas 35 respostas.</small></div></section>'+
+        '<p class="dc-resumo">'+esc(t.resumo)+'</p><div class="dc-inds">'+indice(1)+indice(2)+'<small>Índice de 0 a 100 calculado a partir das suas respostas de múltipla escolha.</small></div></section>'+
       '<section class="dc-sec"><p class="dc-eyebrow">'+num()+'O que a sua marca entrega × O que a sua marca mostra</p>'+
         '<div class="dc-ee"><div class="dc-ee__col"><b>O que a sua marca entrega</b><p>'+esc(ee.entrega)+'</p></div><div class="dc-ee__x">×</div><div class="dc-ee__col"><b>O que a sua marca mostra</b><p>'+esc(ee.enxerga)+'</p></div></div>'+
         '<div class="dc-ee__dist"><b>A distância</b><p>'+esc(ee.distancia)+'</p></div></section>'+
@@ -1252,7 +1253,7 @@ function previaHtml(classe, t){
     '<div class="pv-cta">'+
       '<h4>Desbloqueie o seu <b>diagnóstico completo</b></h4>'+
       '<ul class="pv-lista">'+
-        '<li>Você responde mais 24 perguntas, cerca de 10 minutos. As 11 de hoje já ficam salvas na sua conta.</li>'+
+        '<li>Você responde mais 27 perguntas, cerca de 12 minutos. As 11 de hoje já ficam salvas na sua conta.</li>'+
         '<li>Análise aprofundada da entrega e da comunicação de valor da sua marca.</li>'+
         '<li>As 3 prioridades com o passo a passo, a rotina, o responsável e como acompanhar.</li>'+
         '<li>Acesso por 1 ano, para refazer e acompanhar a evolução.</li>'+
