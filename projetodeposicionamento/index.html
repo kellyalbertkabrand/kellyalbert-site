@@ -500,7 +500,9 @@
         origem: '/projetodeposicionamento',
         utm_source:   utm.get('utm_source')   || null,
         utm_medium:   utm.get('utm_medium')   || null,
-        utm_campaign: utm.get('utm_campaign') || null
+        utm_campaign: utm.get('utm_campaign') || null,
+        origem_primeira: window.kaOrigem ? window.kaOrigem().primeira : null,
+        origem_ultima:   window.kaOrigem ? window.kaOrigem().ultima : null
       };
       fetch('/.netlify/functions/salvar-lead', {
         method: 'POST',
@@ -522,5 +524,6 @@
 })();
 </script>
 
+<script src="/js/ka-origem.js"></script>
 </body>
 </html>

@@ -1206,7 +1206,8 @@ function enviarLead(lead, dados, classe){
         perfil:PERFIS[classe.perfil].nome,
         valor_real:indicePilar(classe.pilares[1]), valor_percebido:indicePilar(classe.pilares[2]),
         respostas:linhas,
-        origem:CONFIG.origem, utm_source:utm.utm_source||'', utm_medium:utm.utm_medium||'', utm_campaign:utm.utm_campaign||''
+        origem:CONFIG.origem, utm_source:utm.utm_source||'', utm_medium:utm.utm_medium||'', utm_campaign:utm.utm_campaign||'',
+        origem_primeira:(window.kaOrigem?window.kaOrigem().primeira:null), origem_ultima:(window.kaOrigem?window.kaOrigem().ultima:null)
       })
     }).then(function(res){ if(!res.ok) console.warn('[Estúdio] HTTP', res.status); }).catch(function(e){ console.warn('[Estúdio]',e); });
   }catch(e){}
@@ -1371,4 +1372,5 @@ function mostrarResultado(lead, dados, classe, t){
 
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 </script>
+<script src="/js/ka-origem.js"></script>
 </body></html>

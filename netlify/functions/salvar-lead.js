@@ -74,6 +74,46 @@ async function acharLead(email, whatsapp) {
   return achados.sort((a, b) => (quando(b) > quando(a) ? 1 : -1))[0];
 }
 
+// Origem da visita (vem do navegador): só textos curtos e campos conhecidos.
+function origem(o) {
+  if (!o || typeof o !== 'object') return null;
+  const out = {};
+  ['source', 'medium', 'campaign', 'content', 'referrer', 'pagina', 'em'].forEach((k) => {
+    const v = txt(o[k], 120);
+    if (v) out[k] = v;
+  });
+  return out.source || out.referrer ? out : null;
+}
+
+// Avisa o MOTOR do Funil KA (Estúdio de Marca): grava um evento "novo lead"
+// em `funil_eventos`; o motor lê em até 5 minutos e começa as automações cujo
+// gatilho combina. Se falhar, o lead já está salvo: só não dispara automação.
+async function avisarFunil(leadId, r) {
+  if (!leadId) return;
+  try {
+    const ev = {
+      tipo: 'novo_lead',
+      texto: /posicionamento/i.test(r.ferramenta) ? 'Chegou pelo formulário do projeto' : 'Chegou pelo teste do site',
+      em: new Date().toISOString(),
+      pendente: true,
+      origem: 'site',
+      ferramenta: r.ferramenta,
+      lead_ids: [leadId],
+      nome: r.nome || '',
+      email: r.email || '',
+      whatsapp: r.whatsapp || '',
+    };
+    const resp = await fetch(`${BASE}/funil_eventos${CHAVE ? `?key=${CHAVE}` : ''}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: campos(ev) }),
+    });
+    if (!resp.ok) console.error('[salvar-lead] funil', resp.status, (await resp.text()).slice(0, 300));
+  } catch (err) {
+    console.error('[salvar-lead] funil', String(err));
+  }
+}
+
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) };
@@ -118,6 +158,11 @@ exports.handler = async function (event) {
     utm_campaign: txt(p.utm_campaign, 120) || null,
     ultimo_teste_em: agora,
   };
+  // De onde a pessoa veio (js/ka-origem.js): a primeira origem conhecida e a
+  // mais recente. A primeira nunca é trocada depois de gravada.
+  const origemPrimeira = origem(p.origem_primeira);
+  const origemUltima = origem(p.origem_ultima);
+  if (origemUltima) resultado.origem_ultima = origemUltima;
 
   try {
     // A mesma pessoa (mesmo e-mail ou mesmo WhatsApp) não vira lead novo:
@@ -138,6 +183,7 @@ exports.handler = async function (event) {
       });
       const testes = (typeof antes.testes === 'number' ? antes.testes : 1) + 1;
       const atual = Object.assign({}, resultado, { testes, historico, refez_em: agora });
+      if (origemPrimeira && !antes.origem_primeira) atual.origem_primeira = origemPrimeira;
       const mascara = Object.keys(atual).map((k) => 'updateMask.fieldPaths=' + encodeURIComponent(k)).join('&');
       const url = `${BASE}/${existente.name.split('/documents/')[1]}?${mascara}${CHAVE ? `&key=${CHAVE}` : ''}`;
       const resp = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: campos(atual) }) });
@@ -145,10 +191,17 @@ exports.handler = async function (event) {
         console.error('[salvar-lead] atualizar', resp.status, (await resp.text()).slice(0, 500));
         return { statusCode: resp.status, body: JSON.stringify({ error: 'Firestore error' }) };
       }
-      return { statusCode: 200, body: JSON.stringify({ ok: true, id: existente.name.split('/').pop(), testes }) };
+      const idExistente = existente.name.split('/').pop();
+      // Usou OUTRA ferramenta (ex.: fez o teste e agora o formulário): para o
+      // Funil KA é um "novo lead" daquela ferramenta e pode começar automação.
+      if (resultado.ferramenta !== (antes.ferramenta || '')) {
+        await avisarFunil(idExistente, resultado);
+      }
+      return { statusCode: 200, body: JSON.stringify({ ok: true, id: idExistente, testes }) };
     }
 
     const doc = Object.assign({ criado_em: agora, status: 'novo', testes: 1, historico: [] }, resultado);
+    if (origemPrimeira || origemUltima) doc.origem_primeira = origemPrimeira || origemUltima;
     const resp = await fetch(`${BASE}/leads${CHAVE ? `?key=${CHAVE}` : ''}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -159,7 +212,9 @@ exports.handler = async function (event) {
       console.error('[salvar-lead] Firestore', resp.status, JSON.stringify(data).slice(0, 500));
       return { statusCode: resp.status, body: JSON.stringify({ error: 'Firestore error' }) };
     }
-    return { statusCode: 200, body: JSON.stringify({ ok: true, id: String(data.name || '').split('/').pop(), testes: 1 }) };
+    const idNovo = String(data.name || '').split('/').pop();
+    await avisarFunil(idNovo, resultado);
+    return { statusCode: 200, body: JSON.stringify({ ok: true, id: idNovo, testes: 1 }) };
   } catch (err) {
     console.error('[salvar-lead] rede', String(err));
     return { statusCode: 502, body: JSON.stringify({ error: 'Network error' }) };
