@@ -636,7 +636,7 @@ body{
 .pdp-cta--whats{background:#25D366;box-shadow:0 10px 28px rgba(37,211,102,.45);}
 .pdp-cta--whats:hover{background:#22bd5c;}
 
-/* MINI CARDS (podcast/livro row) */
+/* MINI CARDS */
 .mini-list{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2.2rem;}
 
 /* HERO DO PROJETO — card gigante clicável com mosaico de cases */
@@ -738,7 +738,7 @@ body{
   .hero-prod__subtitle{font-size:1.05rem;}
 }
 
-/* LISTA SIMPLES DE LINKS (livro, mentoria, direção, cases) */
+/* LISTA SIMPLES DE LINKS (serviços, cases) */
 .link-list{
   display:flex;flex-direction:column;gap:.6rem;
   margin:0 0 2.2rem;
@@ -764,7 +764,7 @@ body{
   box-shadow:0 4px 12px rgba(0,0,0,.4);
 }
 
-/* LINK FEAT — card medio com imagem grande em cima (ex: Livro) */
+/* LINK FEAT — card medio com imagem grande em cima */
 .link-feat{
   display:block;position:relative;overflow:hidden;
   background:#0a1119;
@@ -788,7 +788,7 @@ body{
   position:absolute;inset:0;
   width:100%;height:100%;object-fit:cover;display:block;
   opacity:0;
-  animation:livroFade 27s infinite;
+  animation:featFade 27s infinite;
 }
 .link-feat__slot img:nth-child(1){animation-delay:-0.5s;}
 .link-feat__slot img:nth-child(2){animation-delay:2.5s;}
@@ -803,7 +803,7 @@ body{
 .link-feat__slot img[src*="08-mulher-segurando"]{object-position:center 72%;}
 .link-feat__slot img[src*="07-mesa-estante"]{object-position:center 92%;}
 .link-feat__slot img[src*="05-pedestal-bege"]{object-position:center 25%;}
-@keyframes livroFade {
+@keyframes featFade {
   0%{opacity:0;}
   1.85%{opacity:1;}
   11.11%{opacity:1;}
@@ -1220,6 +1220,7 @@ a.foot__s:hover{color:var(--accent);}
     <p style="font-size:.72rem;color:rgba(237,232,221,.4);margin:0;letter-spacing:.08em;">
       KA | Inteligência para Marcas · <a href="https://kellyalbert.com.br" style="color:rgba(237,232,221,.55);text-decoration:none;">kellyalbert.com.br</a>
     </p>
+    <p style="font-size:.66rem;color:rgba(237,232,221,.4);margin:.5rem 0 0;letter-spacing:.06em;">Kelly Albert® 2026. CNPJ: 15.096.943/0001-37</p>
   </footer>
 
 </div>
@@ -1269,36 +1270,6 @@ a.foot__s:hover{color:var(--accent);}
 <script>
 (function(){
   var PDP = {
-    livro:{
-      title:'Livro Marca com Essência©',
-      price:'R$ 117',
-      priceSub:'à vista ou parcelado',
-      img:'/images/livro-mockup-hands.jpg',
-      desc:'Livro-consultoria de 126 páginas que te guia passo a passo para estruturar sua marca, ganhar Clareza Estratégica e fazê-la ser Lembrada, Desejada e Escolhida.',
-      feats:[
-        '11 capítulos com Agentes de IA exclusivos no ChatGPT',
-        'Exercícios estratégicos no Google Docs',
-        'Áudios complementares no Spotify',
-        'Versão digital com acesso imediato'
-      ],
-      cta:'Comprar o livro',
-      url:'/livro'
-    },
-    mentoria:{
-      title:'Mentoria Marca com Essência©',
-      price:'R$ 990',
-      priceSub:'à vista ou 10x R$ 118,98',
-      img:'/images/mentoria-turma-meet-12.jpg',
-      desc:'8 encontros ao vivo pelo Google Meet com Kelly Albert. Você constrói a Base Estratégica da Sua Marca com orientação em tempo real, exercícios estratégicos e Agentes de IA exclusivos.',
-      feats:[
-        '8 encontros ao vivo (terças e quintas, 19h30)',
-        'Próxima turma: 16 de junho de 2026',
-        '7 Agentes de IA exclusivos no ChatGPT',
-        'Livro Marca com Essência© incluso (digital) + 50% off na física'
-      ],
-      cta:'Garantir minha vaga',
-      url:'/mentoria'
-    },
     projeto:{
       title:'Projeto Marca com Essência©',
       price:'A partir de R$ 3.500',
@@ -1316,19 +1287,19 @@ a.foot__s:hover{color:var(--accent);}
       whats:true
     },
     direcao:{
-      title:'Direção Estratégica',
-      price:'A partir de R$ 990',
-      priceSub:'mensal, sob consulta',
-      img:'/images/kelly-hero.jpg',
-      desc:'Acompanhamento estratégico mensal em Branding, Comunicação e Marketing com a Kelly Albert. Direção contínua para sua marca e seu negócio.',
+      title:'Mentoria mensal Direção de Marca',
+      price:'12 encontros',
+      priceSub:'por ano, mínimo de 2 horas cada',
+      img:'/images/direcao-kelly.jpg',
+      desc:'Como ter uma diretora de marca na sua empresa, todo mês. Em cada encontro, olhamos os números e definimos o rumo da marca e do marketing.',
       feats:[
-        'Reuniões mensais estratégicas com a Kelly',
-        'Direção em branding, comunicação e marketing',
-        'Suporte contínuo por WhatsApp',
-        'Ideal para quem já tem marca estruturada'
+        'Análise dos indicadores de marca e de marketing do mês anterior',
+        'Definição dos indicadores a acompanhar no próximo mês',
+        'Revisão das ações e campanhas do mês, com ajustes de rota',
+        'Agência e equipe alinhadas, executando na mesma direção'
       ],
-      cta:'Falar com a Kelly',
-      url:'https://wa.me/5551993163333?text=Ol%C3%A1%20Kelly%21%20Quero%20saber%20sobre%20a%20Dire%C3%A7%C3%A3o%20Estrat%C3%A9gica.',
+      cta:'Conversar com a KA',
+      url:'https://wa.me/5551993163333?text='+encodeURIComponent('Olá! Quero saber mais sobre a Mentoria mensal Direção de Marca da KA.'),
       whats:true
     },
     diagnostico:{

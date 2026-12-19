@@ -18,6 +18,11 @@
   status = 200
 
 [[redirects]]
+  from = "/ia"
+  to = "/ia/index.html"
+  status = 200
+
+[[redirects]]
   from = "/cases"
   to = "/cases/index.html"
   status = 200
@@ -197,8 +202,8 @@
 
 [[redirects]]
   from = "/produtos"
-  to = "/livro"
-  status = 301
+  to = "/produtos/index.html"
+  status = 200
 [[redirects]]
   from = "/home2"
   to = "/home2/index.html"

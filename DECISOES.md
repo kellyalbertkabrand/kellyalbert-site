@@ -4,6 +4,16 @@
 
 ---
 
+## Novo portfólio de serviços · Dezembro 2026
+
+- Fonte: apresentação institucional da KA (dez/2026). O site passa a oferecer só 3 serviços:
+  1. **Projeto de Posicionamento e Reposicionamento de Marca** (`/programa/`): Método Marca com Essência©, 3 pilares, 10 etapas, 2 a 4 meses, identidade visual com a VM Rocks Design.
+  2. **Mentoria mensal Direção de Marca** (`/direcao/`): 12 encontros por ano, mínimo de 2 h cada, análise de indicadores. Sem preço publicado; CTA pelo WhatsApp. Substitui o antigo "Direção com Essência" (R$ 1.200).
+  3. **Inteligência Artificial aplicada às marcas** (`/ia/`, página nova): Agente de IA da marca, Estúdio de Marca, Skills de IA, soluções sob medida.
+- **Livro e Mentoria em turma saíram do site.** `/livro/` e `/mentoria/` continuam no ar (compradores e links antigos), mas com `noindex`, fora do sitemap, do menu, do rodapé e do `llms.txt`.
+- Menu: dropdown "Produtos" virou "Serviços" (Projeto de Posicionamento, Direção de Marca, IA para Marcas). Rodapé: coluna "Ecossistema" virou "Serviços".
+- Home: vitrine "04 produtos" virou "03 serviços para a sua marca" (o card caramelo agora é o da IA).
+
 ## Diagnóstico Marca com Essência© · Outubro 2026
 
 - **Nova ferramenta paga em `/diagnostico/`** (fora do menu e do Google por enquanto, `noindex`).

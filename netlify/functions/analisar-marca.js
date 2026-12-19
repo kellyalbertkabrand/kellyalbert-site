@@ -11,23 +11,20 @@
 //   }
 //
 // Saida:
-//   { "diagnostico": "...", "produto": "livro" | "projeto" | "direcao" }
+//   { "diagnostico": "...", "produto": "projeto" | "direcao" | "ia" }
 
 const PRODUTOS_INFO = {
-  livro: {
-    nome: 'Livro Marca com Essência©',
-    desc: 'Material metodológico completo (126 páginas, 11 capítulos). Agentes de IA no ChatGPT, exercícios no Google Docs e áudios no Spotify. Para a pessoa aplicar o método sozinha, no próprio ritmo.',
-    preco: 'a partir de R$ 90',
-  },
   projeto: {
-    nome: 'Projeto Marca com Essência©',
-    desc: 'Projeto completo (posicionamento, identidade verbal, identidade visual e agentes de IA customizados). A equipe KA constrói a base estratégica junto com a pessoa, de ponta a ponta.',
-    preco: 'a partir de R$ 9.900',
+    nome: 'Projeto de Posicionamento e Reposicionamento de Marca',
+    desc: 'Projeto com começo, meio e fim (2 a 4 meses), conduzido pelo Método Marca com Essência©: 10 etapas em 3 pilares (Essência, Clareza, Direção), com base estratégica, identidade verbal, identidade visual (VM Rocks Design), plano de comunicação, agentes de IA e brandbook.',
   },
   direcao: {
-    nome: 'Direção Estratégica',
-    desc: 'Acompanhamento executivo mensal com a Kelly em branding, comunicação e marketing. Para quem já tem base ou está construindo em paralelo.',
-    preco: 'a partir de R$ 19.900 anual',
+    nome: 'Mentoria mensal Direção de Marca',
+    desc: 'Como ter uma diretora de marca na empresa, todo mês: 12 encontros por ano, mínimo de 2 horas cada, com análise de indicadores de marca e de marketing. A direção não executa: acompanha a equipe e a agência, analisa os números e direciona.',
+  },
+  ia: {
+    nome: 'Inteligência Artificial aplicada às marcas',
+    desc: 'Agente de IA da marca, Estúdio de Marca, skills de IA para as áreas comercial, de comunicação e de marketing, e soluções sob medida para a rotina da empresa.',
   },
 };
 
@@ -38,12 +35,12 @@ function buildSystemPrompt(produtosRecomendados) {
         .map((p, i) => {
           const info = PRODUTOS_INFO[p];
           const papel = prods.length > 1 ? (i === 0 ? ' (CAMINHO PRINCIPAL)' : ' (COMPLEMENTO ESTRATÉGICO)') : '';
-          return `- ${info.nome}${papel}\n  ${info.desc}\n  Investimento: ${info.preco}`;
+          return `- ${info.nome}${papel}\n  ${info.desc}`;
         })
         .join('\n')
-    : '- Livro Marca com Essência©';
+    : '- Conversa com a KA para entender o momento da marca';
 
-  return `Você é a Kelly Albert, estrategista de marcas, autora do livro "Marca com Essência" e fundadora da KA | Inteligência para Marcas.
+  return `Você é a Kelly Albert, estrategista de marcas, criadora do Método Marca com Essência© e fundadora da KA | Inteligência para Marcas, um escritório de branding.
 Seu tom é consultivo, gaúcho (sem gírias), direto, acolhedor, provocativo e sem enrolação. Você fala com propriedade e não enrola.
 
 Você acabou de receber as respostas de uma pessoa que fez um diagnóstico rápido no seu site. Sua tarefa é escrever um DIAGNÓSTICO ESTRATÉGICO PROFUNDO baseado NAS RESPOSTAS DELA.
@@ -58,7 +55,7 @@ ESTRUTURA OBRIGATÓRIA (use \\n\\n entre blocos):
 
 [Parágrafo 2] Nomeie a TRAVA central com base na resposta de "o que mais te trava hoje" e aponte 1 risco real de ficar nesse estágio. Use linguagem de consultoria: "percepção de valor", "guerra de preço", "indiferenciação", "essência latente", "ruído de comunicação". 2 a 3 frases.
 
-[Parágrafo 3] Justifique por que ${prods.length > 1 ? 'A COMBINAÇÃO' : 'O CAMINHO'} recomendado faz sentido pra essa pessoa, baseado no ritmo (como ela prefere aprender) e no orçamento que ela escolheu. ${prods.length > 1 ? 'Explique a sinergia entre os produtos (ex: "o Livro entrega a base metodológica, e a Direção garante acompanhamento executivo mensal").' : ''} 2 a 3 frases.
+[Parágrafo 3] Justifique por que ${prods.length > 1 ? 'A COMBINAÇÃO' : 'O CAMINHO'} recomendado faz sentido pra essa pessoa, baseado no ritmo (como ela prefere aprender) e no orçamento que ela escolheu. ${prods.length > 1 ? 'Explique a sinergia entre os produtos (ex: "o Projeto constrói o posicionamento, e a Mentoria mensal Direção de Marca garante que ele seja seguido mês a mês").' : ''} 2 a 3 frases.
 
 REGRAS CRÍTICAS DE ESCRITA:
 - NUNCA invente conceitos ou "fatos" que a pessoa não respondeu. Trabalhe SÓ com o que está nas respostas.
@@ -101,7 +98,7 @@ exports.handler = async (event) => {
   const respostas = Array.isArray(payload.respostas) ? payload.respostas : [];
   const produtosRecomendados = Array.isArray(payload.produtosRecomendados)
     ? payload.produtosRecomendados.filter((p) => PRODUTOS_INFO[p])
-    : ['livro'];
+    : ['projeto'];
 
   if (!respostas.length) {
     return { statusCode: 400, body: 'respostas obrigatorias' };

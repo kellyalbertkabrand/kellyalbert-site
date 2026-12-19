@@ -1,11 +1,11 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>Kelly Albert | Bio · Marca com Essência©</title>
-<meta name="description" content="Kelly Albert · Estrategista de Marcas. Faça o Teste de Autoavaliação de Marca gratuito e conheça o Projeto Marca com Essência© e a Direção Estratégica.">
+<meta name="description" content="Kelly Albert · Estrategista de Marcas. Faça o Teste de Autoavaliação de Marca gratuito e conheça o Projeto de Posicionamento, a Direção de Marca e a IA para Marcas da KA.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://kellyalbert.com.br/bio/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Kelly Albert | Marca com Essência©">
-<meta property="og:description" content="Teste de Autoavaliação de Marca gratuito, Projeto Marca com Essência© e Direção Estratégica.">
+<meta property="og:description" content="Teste de Autoavaliação de Marca gratuito, Projeto de Posicionamento, Direção de Marca e IA para Marcas.">
 <meta property="og:image" content="https://kellyalbert.com.br/images/og/og-bio.jpg">
 <meta property="og:url" content="https://kellyalbert.com.br/bio/">
 <meta property="og:locale" content="pt_BR">
@@ -691,7 +691,7 @@ body{
 .pdp-cta--whats{background:#25D366;box-shadow:0 10px 28px rgba(37,211,102,.45);}
 .pdp-cta--whats:hover{background:#22bd5c;}
 
-/* MINI CARDS (podcast/livro row) */
+/* MINI CARDS */
 .mini-list{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2.2rem;}
 
 /* HERO DO PROJETO — card gigante clicável com mosaico de cases */
@@ -819,7 +819,7 @@ body{
   .hero-prod__subtitle{font-size:1.05rem;}
 }
 
-/* LISTA SIMPLES DE LINKS (livro, mentoria, direção, cases) */
+/* LISTA SIMPLES DE LINKS (serviços, cases) */
 .link-list{
   display:flex;flex-direction:column;gap:.6rem;
   margin:0 0 2.2rem;
@@ -850,7 +850,7 @@ body{
 .link-item--portfolio:hover{background:#F3EFE6;border-color:rgba(216,111,42,.8);}
 .link-item--portfolio .link-item__text{color:#152535;font-weight:700;letter-spacing:.14em;font-size:.95rem;}
 .link-item--portfolio .link-item__arrow{background:#D86F2A;color:#fff;}
-/* LINK FEAT — card medio com imagem grande em cima (ex: Livro) */
+/* LINK FEAT — card medio com imagem grande em cima */
 .link-feat{
   display:block;position:relative;overflow:hidden;
   background:#0a1119;
@@ -874,7 +874,7 @@ body{
   position:absolute;inset:0;
   width:100%;height:100%;object-fit:cover;display:block;
   opacity:0;
-  animation:livroFade 27s infinite;
+  animation:featFade 27s infinite;
 }
 .link-feat__slot img:nth-child(1){animation-delay:-0.5s;}
 .link-feat__slot img:nth-child(2){animation-delay:2.5s;}
@@ -889,7 +889,7 @@ body{
 .link-feat__slot img[src*="08-mulher-segurando"]{object-position:center 72%;}
 .link-feat__slot img[src*="07-mesa-estante"]{object-position:center 92%;}
 .link-feat__slot img[src*="05-pedestal-bege"]{object-position:center 25%;}
-@keyframes livroFade {
+@keyframes featFade {
   0%{opacity:0;}
   1.85%{opacity:1;}
   11.11%{opacity:1;}
@@ -1168,19 +1168,26 @@ a.foot__s:hover{color:var(--accent);}
 
   <!-- LISTA SIMPLES DE OUTROS LINKS -->
   <div class="link-list">
-    <!-- Direção Estratégica em destaque (card grande com foto) -->
+    <!-- Direção de Marca em destaque (card grande com foto) -->
     <a href="/direcao" class="link-feat link-feat--direcao">
       <img src="/images/direcao-kelly.jpg" alt="Kelly Albert" class="link-feat__img" loading="lazy">
       <div class="link-feat__row">
         <span class="link-feat__text">
-          <span class="link-feat__eyebrow">Direção Estratégica</span>
-          Acompanhamento mensal com a Kelly
-          <span class="link-feat__desc">Branding, comunicação e marketing para a sua marca não perder o rumo.</span>
+          <span class="link-feat__eyebrow">Mentoria mensal</span>
+          Direção de Marca
+          <span class="link-feat__desc">12 encontros por ano, com análise de indicadores, para a sua marca não perder o rumo.</span>
         </span>
         <span class="link-feat__arrow">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </span>
       </div>
+    </a>
+    <a href="/ia" class="link-item">
+      <img src="/images/escritorio-ka.jpg" alt="IA para Marcas" class="link-item__thumb" loading="lazy">
+      <span class="link-item__text">IA para Marcas</span>
+      <span class="link-item__arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </span>
     </a>
     <a href="/cases" class="link-item link-item--portfolio">
       <img src="/images/suvinil/cover.jpg" alt="Portfólio da KA" class="link-item__thumb" loading="lazy">
@@ -1221,6 +1228,7 @@ a.foot__s:hover{color:var(--accent);}
     <hr class="foot__divider">
     <p class="foot__b">KA | Inteligência para Marcas</p>
     <a href="https://www.kellyalbert.com.br" class="foot__s">www.kellyalbert.com.br</a>
+    <p class="foot__s" style="margin-top:.5rem;font-size:.66rem;opacity:.75;">Kelly Albert® 2026. CNPJ: 15.096.943/0001-37</p>
   </footer>
 
 </div>
@@ -1270,36 +1278,6 @@ a.foot__s:hover{color:var(--accent);}
 <script>
 (function(){
   var PDP = {
-    livro:{
-      title:'Livro Marca com Essência©',
-      price:'R$ 117',
-      priceSub:'à vista ou parcelado',
-      img:'/images/livro-mockup-hands.jpg',
-      desc:'Livro-consultoria de 126 páginas que te guia passo a passo para estruturar sua marca, ganhar Clareza Estratégica e fazê-la ser Lembrada, Desejada e Escolhida.',
-      feats:[
-        '11 capítulos com Agentes de IA exclusivos no ChatGPT',
-        'Exercícios estratégicos no Google Docs',
-        'Áudios complementares no Spotify',
-        'Versão digital com acesso imediato'
-      ],
-      cta:'Comprar o livro',
-      url:'/livro'
-    },
-    mentoria:{
-      title:'Mentoria Marca com Essência©',
-      price:'R$ 990',
-      priceSub:'à vista ou 10x R$ 118,98',
-      img:'/images/mentoria-turma-meet-12.jpg',
-      desc:'8 encontros ao vivo pelo Google Meet com Kelly Albert. Você constrói a Base Estratégica da Sua Marca com orientação em tempo real, exercícios estratégicos e Agentes de IA exclusivos.',
-      feats:[
-        '8 encontros ao vivo (terças e quintas, 19h30)',
-        'Próxima turma: 16 de junho de 2026',
-        '7 Agentes de IA exclusivos no ChatGPT',
-        'Livro Marca com Essência© incluso (digital) + 50% off na física'
-      ],
-      cta:'Garantir minha vaga',
-      url:'/mentoria'
-    },
     projeto:{
       title:'Projeto Marca com Essência©',
       price:'A partir de R$ 3.500',
@@ -1317,19 +1295,19 @@ a.foot__s:hover{color:var(--accent);}
       whats:true
     },
     direcao:{
-      title:'Direção Estratégica',
-      price:'A partir de R$ 990',
-      priceSub:'mensal, sob consulta',
-      img:'/images/kelly-hero.jpg',
-      desc:'Acompanhamento estratégico mensal em Branding, Comunicação e Marketing com a Kelly Albert. Direção contínua para sua marca e seu negócio.',
+      title:'Mentoria mensal Direção de Marca',
+      price:'12 encontros',
+      priceSub:'por ano, mínimo de 2 horas cada',
+      img:'/images/direcao-kelly.jpg',
+      desc:'Como ter uma diretora de marca na sua empresa, todo mês. Em cada encontro, olhamos os números e definimos o rumo da marca e do marketing.',
       feats:[
-        'Reuniões mensais estratégicas com a Kelly',
-        'Direção em branding, comunicação e marketing',
-        'Suporte contínuo por WhatsApp',
-        'Ideal para quem já tem marca estruturada'
+        'Análise dos indicadores de marca e de marketing do mês anterior',
+        'Definição dos indicadores a acompanhar no próximo mês',
+        'Revisão das ações e campanhas do mês, com ajustes de rota',
+        'Agência e equipe alinhadas, executando na mesma direção'
       ],
-      cta:'Falar com a Kelly',
-      url:'https://wa.me/5551993163333?text=Ol%C3%A1%20Kelly%21%20Quero%20saber%20sobre%20a%20Dire%C3%A7%C3%A3o%20Estrat%C3%A9gica.',
+      cta:'Conversar com a KA',
+      url:'https://wa.me/5551993163333?text='+encodeURIComponent('Olá! Quero saber mais sobre a Mentoria mensal Direção de Marca da KA.'),
       whats:true
     },
     diagnostico:{
@@ -1411,7 +1389,7 @@ a.foot__s:hover{color:var(--accent);}
 <script>
 (function(){
   // ─── FLUXO DE PERGUNTAS ─────────────────────────────────
-  // score: quanto essa resposta pontua pra cada produto (l=livro, m=mentoria, p=projeto, d=direcao)
+  // score: quanto essa resposta pontua pra cada caminho (c=conversa com a KA, p=projeto, d=direcao)
   var QUESTIONS = [
     {
       bot:'Olá! Que bom te ver por aqui 💛 Vou te fazer 6 perguntas rápidas pra entender o momento da sua marca e te indicar o melhor caminho.',
@@ -1420,43 +1398,43 @@ a.foot__s:hover{color:var(--accent);}
     {
       bot:'Primeiro, em que momento sua marca está agora?',
       opts:[
-        {t:'Estou começando do zero',s:{l:3,m:1}},
-        {t:'Já tenho a marca mas está desorganizada',s:{l:1,m:3,p:1}},
-        {t:'Preciso reposicionar completamente',s:{m:2,p:3}},
+        {t:'Estou começando do zero',s:{c:3}},
+        {t:'Já tenho a marca mas está desorganizada',s:{c:1,p:2}},
+        {t:'Preciso reposicionar completamente',s:{p:3}},
         {t:'Quero escalar o que já funciona',s:{p:2,d:3}}
       ]
     },
     {
       bot:'Sua marca é...',
       opts:[
-        {t:'Pessoal (eu = a marca)',s:{l:1,m:2,p:1}},
-        {t:'Empresarial',s:{m:1,p:2,d:1}},
-        {t:'Ambas / ainda não sei',s:{l:2,m:1}}
+        {t:'Pessoal (eu = a marca)',s:{c:1,p:1}},
+        {t:'Empresarial',s:{p:2,d:1}},
+        {t:'Ambas / ainda não sei',s:{c:2}}
       ]
     },
     {
       bot:'O que mais te trava hoje?',
       opts:[
-        {t:'Não sei quem é minha marca / o que representa',s:{l:3,m:2}},
-        {t:'Sei quem é mas não comunico com clareza',s:{m:3,p:1}},
+        {t:'Não sei quem é minha marca / o que representa',s:{c:1,p:2}},
+        {t:'Sei quem é mas não comunico com clareza',s:{p:3}},
         {t:'Comunico mas o valor percebido é baixo',s:{p:3,d:1}},
         {t:'Já tenho tudo, quero direção contínua',s:{d:3}}
       ]
     },
     {
-      bot:'Como você prefere aprender/aplicar?',
+      bot:'Como você prefere avançar com a sua marca?',
       opts:[
-        {t:'Sozinha, no meu ritmo',s:{l:3}},
-        {t:'Em grupo, ao vivo, com apoio da Kelly',s:{m:3}},
-        {t:'Quero que a Kelly e a equipe façam por mim',s:{p:3}},
-        {t:'Já sei fazer, só quero direcionamento mensal',s:{d:3}}
+        {t:'Primeiro quero entender por onde começar',s:{c:3}},
+        {t:'Quero usar Inteligência Artificial na comunicação',s:{c:2,p:1}},
+        {t:'Quero que a equipe da KA construa comigo',s:{p:3}},
+        {t:'Já tenho equipe, quero direção mensal',s:{d:3}}
       ]
     },
     {
       bot:'Quanto você pode investir agora pra construir sua marca?',
       opts:[
-        {t:'Até R$ 200',s:{l:3}},
-        {t:'A partir de R$ 1.200',s:{l:1,p:1}},
+        {t:'Ainda estou avaliando',s:{c:3}},
+        {t:'Um investimento mensal, com acompanhamento',s:{d:3}},
         {t:'A partir de R$ 9.900',s:{p:3}},
         {t:'A partir de R$ 19.900',s:{p:2,d:3}}
       ]
@@ -1464,50 +1442,42 @@ a.foot__s:hover{color:var(--accent);}
     {
       bot:'Última pergunta: qual sua urgência?',
       opts:[
-        {t:'Quero começar agora',s:{l:1,m:2,p:1}},
-        {t:'Tenho até 2-3 meses',s:{m:2,p:2}},
-        {t:'Estou pesquisando ainda',s:{l:2}},
+        {t:'Quero começar agora',s:{c:1,p:2}},
+        {t:'Tenho até 2-3 meses',s:{p:2}},
+        {t:'Estou pesquisando ainda',s:{c:2}},
         {t:'Preciso de acompanhamento contínuo',s:{d:3}}
       ]
     }
   ];
 
   var PRODUCTS = {
-    l:{
-      key:'livro',
-      eyebrow:'Seu caminho ideal',
-      title:'Livro Marca com Essência©',
-      desc:'Você quer aplicar o método no seu ritmo. O livro é seu ponto de partida perfeito: 126 páginas, 11 capítulos com Agentes de IA no ChatGPT, exercícios no Google Docs e áudios no Spotify.',
-      cta:'Conhecer o Livro',
-      url:'/livro'
-    },
-    m:{
-      key:'mentoria',
-      eyebrow:'Seu caminho ideal',
-      title:'Mentoria Marca com Essência©',
-      desc:'Você aprende melhor em grupo, ao vivo, com a Kelly guiando. Em 8 encontros você constrói a Base Estratégica da Sua Marca com orientação em tempo real e Agentes de IA exclusivos.',
-      cta:'Conhecer a Mentoria',
-      url:'/mentoria'
+    c:{
+      key:'conversa',
+      eyebrow:'Seu próximo passo',
+      title:'Uma conversa com a KA',
+      desc:'Antes de escolher um caminho, vale entender o momento da sua marca com quem faz isso todos os dias. Conte para a equipe da KA o que você vive hoje e receba uma orientação sobre por onde começar.',
+      cta:'Conversar no WhatsApp',
+      url:'https://wa.me/5551993163333?text=Ol%C3%A1!%20Fiz%20o%20diagn%C3%B3stico%20no%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA.'
     },
     p:{
       key:'projeto',
       eyebrow:'Seu caminho ideal',
-      title:'Projeto Marca com Essência©',
-      desc:'Você quer que a Kelly e a equipe da KA construam a base estratégica com você. O Projeto é conduzido de ponta a ponta: posicionamento, identidade verbal, arquitetura de marca e comunicação.',
+      title:'Projeto de Posicionamento e Reposicionamento de Marca',
+      desc:'Você quer que a equipe da KA construa a marca com você, de dentro para fora. O Projeto segue o Método Marca com Essência©, em 3 pilares (Essência, Clareza e Direção) e 10 etapas, de 2 a 4 meses.',
       cta:'Conhecer o Projeto',
       url:'/programa'
     },
     d:{
       key:'direcao',
       eyebrow:'Seu caminho ideal',
-      title:'Direção Estratégica',
-      desc:'Você já tem a base e precisa de acompanhamento estratégico contínuo. Direção é um acompanhamento mensal em branding, comunicação e marketing com a Kelly.',
-      cta:'Conhecer a Direção',
+      title:'Mentoria mensal Direção de Marca',
+      desc:'Você já tem a base e precisa de direção contínua. São 12 encontros por ano, com mínimo de 2 horas cada, para analisar os indicadores, revisar as ações e alinhar equipe e agência.',
+      cta:'Conhecer a Direção de Marca',
       url:'/direcao'
     }
   };
 
-  var step=0, scores={l:0,p:0,d:0};
+  var step=0, scores={c:0,p:0,d:0};
   var answers=[]; // {pergunta, resposta}
   var body=null, footer=null, opened=false;
 
@@ -1551,7 +1521,7 @@ a.foot__s:hover{color:var(--accent);}
       btn.type='button';btn.className='chat-opt';
       btn.textContent=o.t;
       btn.addEventListener('click',function(){
-        // aplica score (apenas l,p,d — mentoria removida)
+        // aplica score (c,p,d)
         if(o.s){Object.keys(o.s).forEach(function(k){if(scores[k]!==undefined) scores[k]+=o.s[k];});}
         // registra resposta para enviar pra IA
         answers.push({pergunta:perguntaTexto,resposta:o.t});
@@ -1576,23 +1546,21 @@ a.foot__s:hover{color:var(--accent);}
       if(p.indexOf('investir')>=0) investimento=r.resposta;
     });
     var invL=investimento.toLowerCase();
-    // Até R$ 200 → so Livro
-    if(invL.indexOf('200')>=0 && invL.indexOf('1.2')<0 && invL.indexOf('1200')<0) return ['livro'];
-    // A partir de R$ 1.200 → Livro + Direcao
-    if(invL.indexOf('1.2')>=0||invL.indexOf('1200')>=0) return ['livro','direcao'];
-    // A partir de R$ 9.900 → Projeto
-    if(invL.indexOf('9.9')>=0||invL.indexOf('9900')>=0) return ['projeto'];
-    // A partir de R$ 19.900 → Projeto (ou Projeto + Direcao se preferir expandir)
-    if(invL.indexOf('19')>=0) return ['projeto'];
+    // Ainda avaliando → conversa com a KA (WhatsApp)
+    if(invL.indexOf('avaliando')>=0) return ['conversa'];
+    // Investimento mensal → Direção de Marca
+    if(invL.indexOf('mensal')>=0) return ['direcao'];
+    // A partir de R$ 9.900 ou R$ 19.900 → Projeto
+    if(invL.indexOf('9.9')>=0||invL.indexOf('9900')>=0||invL.indexOf('19')>=0) return ['projeto'];
     // Default seguro
-    return ['livro'];
+    return ['conversa'];
   }
   // Mantido por retrocompat (nao usado mais no caminho principal)
   function pickProductsFallback(){ return escolherProdutos(); }
   function productByKey(k){
     if(k==='projeto'||k==='p') return PRODUCTS.p;
     if(k==='direcao'||k==='d') return PRODUCTS.d;
-    return PRODUCTS.l;
+    return PRODUCTS.c;
   }
 
   function showForm(){
@@ -1619,7 +1587,7 @@ a.foot__s:hover{color:var(--accent);}
     });
   }
 
-  // Validações reaproveitando o mesmo padrão da /mentoria/
+  // Validações de e-mail e WhatsApp
   function validateEmail(email){
     email=(email||'').trim().toLowerCase();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return 'Digite um e-mail válido (ex: nome@exemplo.com)';
@@ -1658,6 +1626,12 @@ a.foot__s:hover{color:var(--accent);}
     var prods=produtosKeys.map(productByKey);
     enviarMailerLite(nome,email,wa,produtosKeys.join('+'));
 
+    if(produtosKeys.indexOf('conversa')>=0){
+      f.remove();
+      mostrarDiagnostico(montarFallback(primeiroNome,answers,prods),prods,primeiroNome);
+      return;
+    }
+
     fetch('/.netlify/functions/analisar-marca',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
@@ -1688,7 +1662,7 @@ a.foot__s:hover{color:var(--accent);}
       if(p.indexOf('momento')>=0 && p.indexOf('marca')>=0) momento=r.resposta;
       else if(p.indexOf('sua marca')===0 || p.indexOf('tipo')>=0) ; // ignora
       else if(p.indexOf('trava')>=0) trava=r.resposta;
-      else if(p.indexOf('aprender')>=0 || p.indexOf('aplicar')>=0) aprendizado=r.resposta;
+      else if(p.indexOf('aprender')>=0 || p.indexOf('aplicar')>=0 || p.indexOf('avançar')>=0) aprendizado=r.resposta;
       else if(p.indexOf('investir')>=0) investimento=r.resposta;
       else if(p.indexOf('urgência')>=0 || p.indexOf('urgencia')>=0) urgencia=r.resposta;
     });
@@ -1731,16 +1705,14 @@ a.foot__s:hover{color:var(--accent);}
     else if(produtoKey&&produtoKey.key) keys=[produtoKey.key];
     var ap=aprendizado.toLowerCase(), inv=investimento.toLowerCase();
 
-    if(keys.length===2 && keys.indexOf('livro')>=0 && keys.indexOf('direcao')>=0){
-      p3='Pelo seu perfil ('+(ap||'aprender aplicando')+') e pelo orçamento que você escolheu, a combinação mais estratégica é <strong>Livro + Direção Estratégica</strong>. O Livro te entrega a base metodológica completa pra aplicar no seu ritmo. A Direção garante o acompanhamento executivo mensal com a Kelly, pra que a construção não perca o fio estratégico.';
-    } else if(keys.length===2 && keys.indexOf('projeto')>=0 && keys.indexOf('direcao')>=0){
-      p3='Pelo momento da sua marca e pelo investimento disponível, a combinação mais estratégica é <strong>Projeto + Direção Estratégica</strong>. O Projeto entrega a base construída de ponta a ponta pela equipe da KA. A Direção faz a continuidade: acompanhamento mensal com a Kelly pra que a base não se perca na operação do dia a dia.';
+    if(keys.length===2 && keys.indexOf('projeto')>=0 && keys.indexOf('direcao')>=0){
+      p3='Pelo momento da sua marca e pelo investimento disponível, a combinação mais estratégica é <strong>Projeto + Direção de Marca</strong>. O Projeto constrói a base da marca de ponta a ponta com a equipe da KA. A Direção de Marca faz a continuidade, com um encontro por mês para analisar os números e manter o rumo.';
     } else if(keys[0]==='projeto'){
-      p3='Pelo momento em que você está e pela faixa de investimento ('+(inv||'a partir de R$ 9.900')+'), o <strong>Projeto Marca com Essência</strong> é o caminho estratégico. A equipe da KA constrói a base junto com você: posicionamento, identidade verbal, identidade visual e agentes de IA. É a construção completa, feita a quatro mãos.';
+      p3='Pelo momento em que você está e pela faixa de investimento ('+(inv||'a partir de R$ 9.900')+'), o <strong>Projeto de Posicionamento e Reposicionamento de Marca</strong> é o caminho estratégico. A equipe da KA constrói a marca junto com você, de dentro para fora: essência, base estratégica, identidade verbal, identidade visual e plano de comunicação.';
     } else if(keys[0]==='direcao'){
-      p3='Pelo estágio da sua marca e pela sua necessidade de <strong>direção contínua</strong>, o programa de Direção Estratégica é o caminho certo. Acompanhamento executivo mensal com a Kelly em branding, comunicação e marketing. Clareza no mês, não só no início.';
+      p3='Pelo estágio da sua marca e pela sua necessidade de <strong>direção contínua</strong>, a Mentoria mensal Direção de Marca é o caminho certo. São 12 encontros por ano para analisar indicadores, revisar ações e campanhas e alinhar equipe e agência na mesma direção.';
     } else {
-      p3='Pelo seu ritmo ('+(ap||'aplicar sozinha')+') e pela faixa de investimento que você escolheu ('+(inv||'inicial')+'), o <strong>Livro Marca com Essência</strong> é o passo mais inteligente agora. Ele dá a estrutura completa do método, com agentes de IA e exercícios práticos, pra você construir a base da sua marca sem depender de ninguém.';
+      p3='Pelo seu momento ('+(ap||'entender por onde começar')+'), o passo mais inteligente agora é <strong>uma conversa com a equipe da KA</strong>. Assim você entende o que a sua marca precisa primeiro e qual caminho faz sentido para o seu negócio, sem gastar energia no lugar errado.';
     }
 
     return p1+'\n\n'+p2+'\n\n'+p3;
@@ -1847,15 +1819,16 @@ a.foot__s:hover{color:var(--accent);}
         '<p class="chat-result__eyebrow">'+eyebrow+'</p>'+
         '<h3 class="chat-result__title">'+prod.title+'</h3>'+
         '<p class="chat-result__desc">'+prod.desc+'</p>'+
-        '<a href="'+prod.url+'" class="chat-result__btn">'+prod.cta+' →</a>'+
+        '<a href="'+prod.url+'" class="chat-result__btn"'+(prod.url.indexOf('http')===0?' target="_blank" rel="noopener"':'')+'>'+prod.cta+' →</a>'+
       '</div>';
     body.appendChild(wrap);
   }
 
   // Botao WhatsApp padrao Fale conosco — vai sempre no FINAL, apos todos os produtos
   function showWhatsAppCta(prods){
+    if(prods.some(function(p){return p.key==='conversa';})) return;
     var titulos=prods.map(function(p){return p.title.replace(/<[^>]+>/g,'');});
-    var waMsg='Oi Kelly! Fiz o diagnóstico no site e meu caminho ideal foi *'+titulos.join('* + *')+'*. Queria conversar com você.';
+    var waMsg='Olá! Fiz o diagnóstico no site e meu caminho ideal foi *'+titulos.join('* + *')+'*. Quero conversar com a KA.';
     var waUrl='https://wa.me/5551993163333?text='+encodeURIComponent(waMsg);
     var wrap=document.createElement('a');
     wrap.href=waUrl;

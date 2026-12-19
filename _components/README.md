@@ -11,19 +11,19 @@ Sempre que for criar uma página nova ou adicionar uma seção padronizada em p�
 | Arquivo | Para que serve | Onde colar |
 |---------|----------------|------------|
 | `head.html` | `<head>` padrão com meta tags, OG, favicon, CSS | topo do HTML |
-| `nav.html` | Nav padrão com dropdown Produtos | logo após `<body>` |
+| `nav.html` | Nav padrão com dropdown Serviços (Projeto, Direção, IA) | logo após `<body>` |
 | `footer.html` | Footer padrão com 3 colunas + CNPJ | antes de `</body>` |
 | `cta-potencia.html` | Seção final "Sua marca tem Potência" | antes do footer |
-| `secao-kelly.html` | "Quem está por trás" com foto + bio + Time KA | em produtos (Livro/Mentoria/Programa/Direção) |
+| `secao-kelly.html` | "Quem está por trás" com foto + bio + Time KA | nas páginas de serviço (Projeto/Direção/IA) |
 | `secao-empresas.html` | "Empresas que já passaram" com 8 logos | institucional |
 
 ## Placeholders
 
 Arquivos com `{{VARIAVEL}}` precisam de substituição antes de usar:
 
-- `{{TITLE}}` — título da página (ex: "Livro Marca com Essência")
+- `{{TITLE}}` — título da página (ex: "Mentoria mensal Direção de Marca")
 - `{{DESCRIPTION}}` — meta description (máx 160 caracteres)
-- `{{PATH}}` — path URL sem trailing slash (ex: "/livro")
+- `{{PATH}}` — path URL sem trailing slash (ex: "/direcao")
 
 ## Regras
 

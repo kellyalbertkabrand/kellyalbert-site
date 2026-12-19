@@ -55,7 +55,9 @@ Sempre que qualquer texto quebrar em 2, 3 ou mais linhas (site, post, capa, slid
 - `MAILERLITE_FROM_NAME`
 - `MAILERLITE_DEFAULT_GROUP_ID`
 
-### 4. Próxima turma da Mentoria
+### 4. Mentoria em turma (NÃO é mais oferecida desde dez/2026)
+> Livro e Mentoria em turma saíram do site em dez/2026. Serviços atuais: Projeto de Posicionamento e Reposicionamento de Marca (`/programa/`), Mentoria mensal Direção de Marca (`/direcao/`) e Inteligência Artificial aplicada às marcas (`/ia/`). Ver `DECISOES.md`. Dados abaixo ficam só como histórico.
+
 - **Início:** 16 de junho de 2026 (terça)
 - **Fim:** 09 de julho de 2026 (quinta)
 - **Encontros:** 16, 18, 23, 25, 30 de junho + 02, 07, 09 de julho
@@ -65,7 +67,7 @@ Sempre que qualquer texto quebrar em 2, 3 ou mais linhas (site, post, capa, slid
 
 ---
 
-## Frente ativa: página `/mentoria/`
+## Página `/mentoria/` (histórico: fora do menu e com noindex desde dez/2026)
 
 **Arquivo:** `mentoria/index.html`
 **URL:** `kellyalbert.com.br/mentoria/`

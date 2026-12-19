@@ -144,6 +144,18 @@ body{overflow-x:hidden!important;max-width:100vw!important;width:100%!important;
 }
 
 
+/* Serviços KA no resultado: 3 cards (IA = caramelo) */
+.eco-products--3{grid-template-columns:repeat(3,1fr)}
+.eco-card--ia .em-key,.eco-card--ia .eco-card__name .hl{color:#fff !important}
+.eco-card--ia{background:#C47830;border:2px solid #C47830;color:#fff}
+.eco-card--ia:hover{box-shadow:0 20px 60px rgba(196,120,48,.25);transform:translateY(-4px)}
+.eco-card--ia .eco-card__tag{background:rgba(255,255,255,.18);color:#fff}
+.eco-card--ia .eco-card__name{color:#fff}
+.eco-card--ia .eco-card__desc{color:rgba(255,255,255,.88)}
+.eco-card--ia .eco-card__feature{color:rgba(255,255,255,.7)}
+.eco-card--ia .eco-card__feature::before{background:rgba(255,255,255,.5)}
+.eco-card--ia .eco-card__features{border-top-color:rgba(255,255,255,.2)}
+.eco-card--ia .btn{background:#fff;color:#C47830;font-weight:700}
 </style>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
@@ -547,25 +559,11 @@ function showResult(){
     console.error('Erro no diagnóstico:',e);
   }
 
-  // PRODUCTS — mesmo layout do Ecossistema Marca com Essência© da home
+  // SERVIÇOS KA — mesmo layout dos cards de serviços da home
   var prodHtml='<div style="margin-top:1rem;">';
-  prodHtml+='<div class="text-center" style="margin-bottom:3rem;"><span class="label">Ecossistema Marca com Essência<sup style="font-size:.55em;">©</sup></span><h2 style="max-width:650px;margin:0 auto;">Agora que você sabe onde está,<br>a pergunta é: o que fazer com isso?</h2><div class="line line--center"></div><p style="max-width:560px;margin:1rem auto 0;font-size:.95rem;color:var(--t-600);">Cada produto atende um nível de necessidade. Do primeiro passo à <strong style="font-weight:650;">Estruturação</strong> completa da marca.</p></div>';
+  prodHtml+='<div class="text-center" style="margin-bottom:3rem;"><span class="label">Serviços KA</span><h2 style="max-width:650px;margin:0 auto;text-wrap:balance;">Agora que você sabe onde está,<br>a pergunta é: o que fazer com isso?</h2><div class="line line--center"></div><p style="max-width:560px;margin:1rem auto 0;font-size:.95rem;color:var(--t-600);text-wrap:balance;">São 03 serviços para a sua marca. Do <strong style="font-weight:650;">posicionamento</strong> à direção mensal e à Inteligência Artificial.</p></div>';
 
-  prodHtml+='<div class="eco-products">';
-
-  // LIVRO
-  prodHtml+='<div class="eco-card eco-card--livro">';
-  prodHtml+='<img loading="eager" fetchpriority="high" src="/images/livro-mockup.jpg" alt="Livro Marca com Essência" style="width:100%;max-width:260px;margin:0 auto 1.2rem;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.1);" width="600" height="600">';
-  prodHtml+='<p class="eco-card__tag">Faça você mesmo</p>';
-  prodHtml+='<h3 class="eco-card__name"><span class="hl">Livro</span><br>Marca com Essência<sup style="font-size:.55em;">&copy;</sup></h3>';
-  prodHtml+='<p class="eco-card__desc">Estruture sua marca com clareza e direção, de forma 100% prática e com <span class="em-key">Inteligência Artificial</span> integrada. Você sai com a <span class="em-key">Base Estratégica</span> da sua marca pronta.</p>';
-  prodHtml+='<div class="eco-card__features">';
-  prodHtml+='<span class="eco-card__feature">Agentes de IA no ChatGPT treinados com o método</span>';
-  prodHtml+='<span class="eco-card__feature">Áudios complementares (Spotify)</span>';
-  prodHtml+='<span class="eco-card__feature">Exercícios estruturados (Google Docs)</span>';
-  prodHtml+='</div>';
-  prodHtml+='<a href="/livro" class="btn">Quero Meu Livro</a>';
-  prodHtml+='</div>';
+  prodHtml+='<div class="eco-products eco-products--3">';
 
   // PROJETO
   prodHtml+='<div class="eco-card eco-card--programa">';
@@ -580,13 +578,13 @@ function showResult(){
   prodHtml+='<circle cx="72" cy="24" r="2" fill="#fff" opacity=".4"><animate attributeName="opacity" values=".2;.6;.2" dur="1.8s" repeatCount="indefinite" begin=".3s"/></circle>';
   prodHtml+='<circle cx="8" cy="56" r="2" fill="#D4C49E" opacity=".3"><animate attributeName="opacity" values=".15;.5;.15" dur="2s" repeatCount="indefinite" begin=".6s"/></circle>';
   prodHtml+='</svg>';
-  prodHtml+='<p class="eco-card__tag">Estruturação completa</p>';
-  prodHtml+='<h3 class="eco-card__name"><span class="hl">Projeto</span><br>Marca com Essência<sup style="font-size:.55em;">&copy;</sup></h3>';
-  prodHtml+='<p class="eco-card__desc">O projeto completo de posicionamento. Um processo profundo, estruturado e conduzido da essência à presença no mercado.</p>';
+  prodHtml+='<p class="eco-card__tag">Serviço 01</p>';
+  prodHtml+='<h3 class="eco-card__name" style="text-wrap:balance;"><span class="hl">Projeto</span><br>de Posicionamento</h3>';
+  prodHtml+='<p class="eco-card__desc">Posicionamento e reposicionamento de marca pelo Método Marca com Essência<sup style="font-size:.55em;">&copy;</sup>, de dentro para fora, em 3 pilares: Essência, Clareza e Direção.</p>';
   prodHtml+='<div class="eco-card__features">';
-  prodHtml+='<span class="eco-card__feature">Revelação de essência + base estratégica</span>';
-  prodHtml+='<span class="eco-card__feature">Identidade verbal e plano de comunicação</span>';
-  prodHtml+='<span class="eco-card__feature">Agentes de IA exclusivos da marca</span>';
+  prodHtml+='<span class="eco-card__feature">10 etapas, de 2 a 4 meses</span>';
+  prodHtml+='<span class="eco-card__feature">Identidade verbal e identidade visual</span>';
+  prodHtml+='<span class="eco-card__feature">Plano de comunicação e agentes de IA</span>';
   prodHtml+='</div>';
   prodHtml+='<a href="/programa" class="btn">Saiba mais</a>';
   prodHtml+='</div>';
@@ -600,15 +598,37 @@ function showResult(){
   prodHtml+='<circle cx="40" cy="40" r="4" fill="#B89B6A" opacity=".6"/>';
   prodHtml+='<circle cx="55" cy="18" r="1.5" fill="#B89B6A" opacity=".4"><animate attributeName="opacity" values=".2;.7;.2" dur="1.5s" repeatCount="indefinite"/></circle>';
   prodHtml+='</svg>';
-  prodHtml+='<p class="eco-card__tag">Acompanhamento contínuo</p>';
-  prodHtml+='<h3 class="eco-card__name"><span class="hl">Direção</span><br>com Essência<sup style="font-size:.55em;">&copy;</sup></h3>';
-  prodHtml+='<p class="eco-card__desc">Acompanhamento estratégico mensal em branding, comunicação e marketing. Clareza e direção contínua para o seu negócio.</p>';
+  prodHtml+='<p class="eco-card__tag">Serviço 02</p>';
+  prodHtml+='<h3 class="eco-card__name" style="text-wrap:balance;"><span class="hl">Direção</span><br>de Marca</h3>';
+  prodHtml+='<p class="eco-card__desc">Mentoria mensal: como ter uma diretora de marca na sua empresa, todo mês, acompanhando a equipe e a agência.</p>';
   prodHtml+='<div class="eco-card__features">';
-  prodHtml+='<span class="eco-card__feature">04 encontros mensais individuais</span>';
-  prodHtml+='<span class="eco-card__feature">Resumo estratégico em PDF</span>';
-  prodHtml+='<span class="eco-card__feature">Revisão a cada encontro</span>';
+  prodHtml+='<span class="eco-card__feature">12 encontros por ano</span>';
+  prodHtml+='<span class="eco-card__feature">Mínimo de 2 horas cada</span>';
+  prodHtml+='<span class="eco-card__feature">Análise de indicadores</span>';
   prodHtml+='</div>';
   prodHtml+='<a href="/direcao" class="btn">Saiba mais</a>';
+  prodHtml+='</div>';
+
+  // IA
+  prodHtml+='<div class="eco-card eco-card--ia">';
+  prodHtml+='<svg class="eco-card__icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">';
+  prodHtml+='<rect x="18" y="18" width="44" height="44" rx="8" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="1.5" opacity=".6"/>';
+  prodHtml+='<rect x="28" y="28" width="24" height="24" rx="4" fill="none" stroke="#fff" stroke-width="1" opacity=".4"/>';
+  prodHtml+='<line x1="30" y1="10" x2="30" y2="18" stroke="#fff" stroke-width="1.2" opacity=".4"/><line x1="40" y1="10" x2="40" y2="18" stroke="#fff" stroke-width="1.2" opacity=".4"/><line x1="50" y1="10" x2="50" y2="18" stroke="#fff" stroke-width="1.2" opacity=".4"/>';
+  prodHtml+='<line x1="30" y1="62" x2="30" y2="70" stroke="#fff" stroke-width="1.2" opacity=".4"/><line x1="40" y1="62" x2="40" y2="70" stroke="#fff" stroke-width="1.2" opacity=".4"/><line x1="50" y1="62" x2="50" y2="70" stroke="#fff" stroke-width="1.2" opacity=".4"/>';
+  prodHtml+='<line x1="10" y1="30" x2="18" y2="30" stroke="#fff" stroke-width="1.2" opacity=".4"/><line x1="10" y1="50" x2="18" y2="50" stroke="#fff" stroke-width="1.2" opacity=".4"/>';
+  prodHtml+='<line x1="62" y1="30" x2="70" y2="30" stroke="#fff" stroke-width="1.2" opacity=".4"/><line x1="62" y1="50" x2="70" y2="50" stroke="#fff" stroke-width="1.2" opacity=".4"/>';
+  prodHtml+='<circle cx="40" cy="40" r="4" fill="#fff" opacity=".7"><animate attributeName="opacity" values=".35;.9;.35" dur="2s" repeatCount="indefinite"/></circle>';
+  prodHtml+='</svg>';
+  prodHtml+='<p class="eco-card__tag">Serviço 03</p>';
+  prodHtml+='<h3 class="eco-card__name" style="text-wrap:balance;"><span class="hl">IA</span><br>para Marcas</h3>';
+  prodHtml+='<p class="eco-card__desc">Inteligência Artificial aplicada às marcas, treinada com a estratégia de cada empresa para criar no tom certo.</p>';
+  prodHtml+='<div class="eco-card__features">';
+  prodHtml+='<span class="eco-card__feature">Agente de IA da marca</span>';
+  prodHtml+='<span class="eco-card__feature">Estúdio de Marca para cards e stories</span>';
+  prodHtml+='<span class="eco-card__feature">Skills e soluções sob medida</span>';
+  prodHtml+='</div>';
+  prodHtml+='<a href="/ia" class="btn">Saiba mais</a>';
   prodHtml+='</div>';
 
   prodHtml+='</div></div>';

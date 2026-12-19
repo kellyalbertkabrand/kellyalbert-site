@@ -28,23 +28,23 @@
 .quote-box{border-radius:10px;padding:1.5rem 2rem;margin-top:1.5rem;font-family:var(--heading);font-size:1rem;line-height:1.5;text-align:center}
 
 /* Eco cards — replicado exatamente da Home */
-.eco-products{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:1100px;margin:0 auto}
+.eco-products{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:0 auto}
 .eco-card{border-radius:16px;padding:2.5rem 1.8rem;display:flex;flex-direction:column;text-align:center;transition:all .4s ease;position:relative;overflow:hidden}
 .eco-card--light{background:rgba(61,107,126,.07);border:1px solid rgba(61,107,126,.15)}
 .eco-card--light:hover{border-color:rgba(61,107,126,.4);box-shadow:0 16px 50px rgba(0,0,0,.05);transform:translateY(-4px)}
 .eco-card--featured{background:var(--cta);border:2px solid var(--cta);color:#fff}
 .eco-card--featured:hover{box-shadow:0 20px 60px rgba(61,107,126,.2);transform:translateY(-4px)}
-/* Livro = Caramelo #C47830 */
-.eco-card--livro .em-key,.eco-card--livro .eco-card__name .hl{color:#fff !important}
-.eco-card--livro{background:#C47830;border:2px solid #C47830;color:#fff}
-.eco-card--livro:hover{box-shadow:0 20px 60px rgba(196,120,48,.25);transform:translateY(-4px)}
-.eco-card--livro .eco-card__tag{background:rgba(255,255,255,.18);color:#fff}
-.eco-card--livro .eco-card__name{color:#fff}
-.eco-card--livro .eco-card__desc{color:rgba(255,255,255,.88)}
-.eco-card--livro .eco-card__feature{color:rgba(255,255,255,.7)}
-.eco-card--livro .eco-card__feature::before{background:rgba(255,255,255,.5)}
-.eco-card--livro .eco-card__features{border-top-color:rgba(255,255,255,.2)}
-.eco-card--livro .btn{background:#fff;color:#C47830;font-weight:700}
+/* IA = Caramelo #C47830 */
+.eco-card--ia .em-key,.eco-card--ia .eco-card__name .hl{color:#fff !important}
+.eco-card--ia{background:#C47830;border:2px solid #C47830;color:#fff}
+.eco-card--ia:hover{box-shadow:0 20px 60px rgba(196,120,48,.25);transform:translateY(-4px)}
+.eco-card--ia .eco-card__tag{background:rgba(255,255,255,.18);color:#fff}
+.eco-card--ia .eco-card__name{color:#fff}
+.eco-card--ia .eco-card__desc{color:rgba(255,255,255,.88)}
+.eco-card--ia .eco-card__feature{color:rgba(255,255,255,.7)}
+.eco-card--ia .eco-card__feature::before{background:rgba(255,255,255,.5)}
+.eco-card--ia .eco-card__features{border-top-color:rgba(255,255,255,.2)}
+.eco-card--ia .btn{background:#fff;color:#C47830;font-weight:700}
 /* Projeto = Cobre oficial #8B5A2B */
 .eco-card--programa .eco-card__name,.eco-card--programa .eco-card__name .hl{color:#EDE8DD !important}
 .eco-card--direcao .eco-card__name,.eco-card--direcao .eco-card__name .hl{color:#EDE8DD !important}
@@ -140,7 +140,7 @@
 
 <nav class="nav"><div class="nav__inner">
   <a href="/" class="nav__brand"><img loading="eager" fetchpriority="high" src="/images/logo-ka.png" alt="KA | Inteligência para Marcas" class="nav__logo" width="1200" height="315"></a>
-  <ul class="nav__links"><li><a href="/">Home</a></li><li><a href="/sobre">Sobre</a></li><li class="nav__dropdown"><a class="nav__dropdown-toggle">Produtos</a><div class="nav__dropdown-menu"><a href="/livro">Livro</a><a href="/direcao">Direção</a><a href="/programa">Projeto</a></div></li><li><a href="/cases">Cases</a></li><li><a href="/bio-2/#diagnostico" class="nav__cta">Diagnóstico Gratuito</a></li></ul>
+  <ul class="nav__links"><li><a href="/">Home</a></li><li><a href="/sobre">Sobre</a></li><li class="nav__dropdown"><a class="nav__dropdown-toggle">Serviços</a><div class="nav__dropdown-menu"><a href="/programa">Projeto de Posicionamento</a><a href="/direcao">Direção de Marca</a><a href="/ia">IA para Marcas</a></div></li><li><a href="/cases">Cases</a></li><li><a href="/bio-2/#diagnostico" class="nav__cta">Diagnóstico Gratuito</a></li></ul>
   <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
 </div></nav>
 
@@ -385,35 +385,20 @@
 
 
 <!-- ═══════════════════════════════════════════════════════ -->
-<!-- 6. ECOSSISTEMA — 4 produtos (exato da home)           -->
+<!-- 6. SERVIÇOS — 3 serviços da KA                        -->
 <!-- ═══════════════════════════════════════════════════════ -->
 <section class="section bg-grid-light" style="background-color:var(--bg-2);">
   <div class="container">
     <div class="text-center animate-on-scroll" style="margin-bottom:3rem;">
-      <span class="label">Ecossistema <span class="nowrap">Marca&nbsp;com&nbsp;Essência</span><sup style="font-size:.55em;">©</sup></span>
-      <h1 style="max-width:650px;margin:0 auto;">04 produtos para 04 momentos diferentes</h1>
+      <span class="label">Serviços KA</span>
+      <h1 style="max-width:650px;margin:0 auto;text-wrap:balance;">03 serviços para a sua marca</h1>
       <div class="line line--center"></div>
-      <p style="max-width:560px;margin:1rem auto 0;font-size:.95rem;color:var(--t-600);">Cada produto atende um nível de necessidade. Do primeiro passo à <span class="hl">Estruturação</span> completa da marca.</p>
+      <p style="max-width:560px;margin:1rem auto 0;font-size:.95rem;color:var(--t-600);text-wrap:balance;">Do <span class="hl">posicionamento</span> da marca à direção mensal e à Inteligência Artificial treinada com a sua estratégia.</p>
     </div>
 
     <div class="eco-products">
-      <!-- LIVRO -->
-      <div class="eco-card eco-card--livro animate-on-scroll">
-        <img loading="eager" fetchpriority="high" src="/images/livro-mockup.jpg" alt="Livro Marca com Essência" style="width:100%;max-width:260px;margin:0 auto 1.2rem;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.1);" width="600" height="600">
-        <p class="eco-card__tag">Faça você mesmo</p>
-        <h3 class="eco-card__name"><span class="hl">Livro</span><br><span class="nowrap">Marca&nbsp;com&nbsp;Essência</span><sup style="font-size:.55em;">©</sup></h3>
-        <p class="eco-card__desc">Estruture sua marca com clareza e direção, de forma 100% prática e com <span class="em-key">Inteligência Artificial</span> integrada. Você sai com a <span class="em-key">Base Estratégica</span> da sua marca pronta.</p>
-        <div class="eco-card__features">
-          <span class="eco-card__feature">Agentes de IA no ChatGPT treinados com o método</span>
-          <span class="eco-card__feature">Áudios complementares (Spotify)</span>
-          <span class="eco-card__feature">Exercícios estruturados (Google Docs)</span>
-        </div>
-        <a href="/livro" class="btn" style="background:#fff;color:#C47830;font-weight:700;">Quero Meu Livro</a>
-      </div>
-
-
       <!-- PROJETO -->
-      <div class="eco-card eco-card--programa animate-on-scroll stagger-2">
+      <div class="eco-card eco-card--programa animate-on-scroll">
         <svg class="eco-card__icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
           <polygon points="40,8 72,24 72,56 40,72 8,56 8,24" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="1.5" opacity=".55"/>
           <polygon points="40,16 62,28 62,52 40,64 18,52 18,28" fill="none" stroke="#fff" stroke-width="1" opacity=".3"/>
@@ -427,19 +412,19 @@
           <circle cx="72" cy="24" r="2" fill="#fff" opacity=".4"><animate attributeName="opacity" values=".2;.6;.2" dur="1.8s" repeatCount="indefinite" begin=".3s"/></circle>
           <circle cx="8" cy="56" r="2" fill="#D4C49E" opacity=".3"><animate attributeName="opacity" values=".15;.5;.15" dur="2s" repeatCount="indefinite" begin=".6s"/></circle>
         </svg>
-        <p class="eco-card__tag">Estruturação completa</p>
-        <h3 class="eco-card__name"><span class="hl">Projeto</span><br><span class="nowrap">Marca&nbsp;com&nbsp;Essência</span><sup style="font-size:.55em;">©</sup></h3>
-        <p class="eco-card__desc">O projeto completo de posicionamento. Um processo profundo, estruturado e conduzido da essência à presença no mercado.</p>
+        <p class="eco-card__tag">Serviço 01</p>
+        <h3 class="eco-card__name" style="text-wrap:balance;"><span class="hl">Projeto</span><br>de Posicionamento</h3>
+        <p class="eco-card__desc">Posicionamento e reposicionamento de marca pelo Método <span class="nowrap">Marca&nbsp;com&nbsp;Essência</span>©, de dentro para fora, em 3 pilares: Essência, Clareza e Direção.</p>
         <div class="eco-card__features">
-          <span class="eco-card__feature">Revelação de essência + base estratégica</span>
-          <span class="eco-card__feature">Identidade verbal e plano de comunicação</span>
-          <span class="eco-card__feature">Agentes de IA exclusivos da marca</span>
+          <span class="eco-card__feature">10 etapas, de 2 a 4 meses</span>
+          <span class="eco-card__feature">Identidade verbal e identidade visual</span>
+          <span class="eco-card__feature">Plano de comunicação e agentes de IA</span>
         </div>
         <a href="/programa" class="btn" style="background:#E0B880;color:#8B5A2B;font-weight:700;border:none;">Saiba mais</a>
       </div>
 
       <!-- DIREÇÃO -->
-      <div class="eco-card eco-card--direcao animate-on-scroll stagger-3">
+      <div class="eco-card eco-card--direcao animate-on-scroll stagger-2">
         <svg class="eco-card__icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
           <circle cx="40" cy="40" r="28" fill="none" stroke="#3D6B7E" stroke-width="1.5" opacity=".4"/>
           <circle cx="40" cy="40" r="18" fill="none" stroke="#3D6B7E" stroke-width="1" opacity=".25" stroke-dasharray="3 4"><animateTransform attributeName="transform" type="rotate" values="0 40 40;360 40 40" dur="20s" repeatCount="indefinite"/></circle>
@@ -447,15 +432,37 @@
           <circle cx="40" cy="40" r="4" fill="#B89B6A" opacity=".6"/>
           <circle cx="55" cy="18" r="1.5" fill="#B89B6A" opacity=".4"><animate attributeName="opacity" values=".2;.7;.2" dur="1.5s" repeatCount="indefinite"/></circle>
         </svg>
-        <p class="eco-card__tag">Acompanhamento contínuo</p>
-        <h3 class="eco-card__name"><span class="hl">Direção</span><br>com Essência<sup style="font-size:.55em;">©</sup></h3>
-        <p class="eco-card__desc">Acompanhamento estratégico mensal em branding, comunicação e marketing. Clareza e direção contínua para o seu negócio.</p>
+        <p class="eco-card__tag">Serviço 02</p>
+        <h3 class="eco-card__name" style="text-wrap:balance;"><span class="hl">Direção</span><br>de Marca</h3>
+        <p class="eco-card__desc">Mentoria mensal: como ter uma diretora de marca na sua empresa, todo mês, acompanhando a equipe e a agência.</p>
         <div class="eco-card__features">
-          <span class="eco-card__feature">04 encontros mensais individuais</span>
-          <span class="eco-card__feature">Resumo estratégico em PDF</span>
-          <span class="eco-card__feature">Revisão a cada encontro</span>
+          <span class="eco-card__feature">12 encontros por ano</span>
+          <span class="eco-card__feature">Mínimo de 2 horas cada</span>
+          <span class="eco-card__feature">Análise de indicadores</span>
         </div>
         <a href="/direcao" class="btn" style="background:#E0B880;color:#152535;font-weight:700;border:none;">Saiba mais</a>
+      </div>
+
+      <!-- IA -->
+      <div class="eco-card eco-card--ia animate-on-scroll stagger-3">
+        <svg class="eco-card__icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="18" width="44" height="44" rx="8" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+          <rect x="28" y="28" width="24" height="24" rx="4" fill="none" stroke="#fff" stroke-width="1" opacity=".4"/>
+          <line x1="30" y1="10" x2="30" y2="18" stroke="#fff" stroke-width="1.2" opacity=".4"/><line x1="40" y1="10" x2="40" y2="18" stroke="#fff" stroke-width="1.2" opacity=".4"/><line x1="50" y1="10" x2="50" y2="18" stroke="#fff" stroke-width="1.2" opacity=".4"/>
+          <line x1="30" y1="62" x2="30" y2="70" stroke="#fff" stroke-width="1.2" opacity=".4"/><line x1="40" y1="62" x2="40" y2="70" stroke="#fff" stroke-width="1.2" opacity=".4"/><line x1="50" y1="62" x2="50" y2="70" stroke="#fff" stroke-width="1.2" opacity=".4"/>
+          <line x1="10" y1="30" x2="18" y2="30" stroke="#fff" stroke-width="1.2" opacity=".4"/><line x1="10" y1="50" x2="18" y2="50" stroke="#fff" stroke-width="1.2" opacity=".4"/>
+          <line x1="62" y1="30" x2="70" y2="30" stroke="#fff" stroke-width="1.2" opacity=".4"/><line x1="62" y1="50" x2="70" y2="50" stroke="#fff" stroke-width="1.2" opacity=".4"/>
+          <circle cx="40" cy="40" r="4" fill="#fff" opacity=".7"><animate attributeName="opacity" values=".35;.9;.35" dur="2s" repeatCount="indefinite"/></circle>
+        </svg>
+        <p class="eco-card__tag">Serviço 03</p>
+        <h3 class="eco-card__name" style="text-wrap:balance;"><span class="hl">IA</span><br>para Marcas</h3>
+        <p class="eco-card__desc">Inteligência Artificial aplicada às marcas, treinada com a estratégia de cada empresa para criar no tom certo.</p>
+        <div class="eco-card__features">
+          <span class="eco-card__feature">Agente de IA da marca</span>
+          <span class="eco-card__feature">Estúdio de Marca para cards e stories</span>
+          <span class="eco-card__feature">Skills e soluções sob medida</span>
+        </div>
+        <a href="/ia" class="btn" style="background:#fff;color:#C47830;font-weight:700;">Saiba mais</a>
       </div>
     </div>
   </div>
@@ -487,7 +494,7 @@
       <div class="footer__brand"><img loading="eager" fetchpriority="high" src="/images/logo-ka.png" alt="KA" class="footer__logo" width="1200" height="315"></div>
       <p class="footer__desc">Porque essência <b>conecta</b><br>e <b>posicionamento</b> faz vender.</p>
     </div>
-    <div><h4>Ecossistema</h4><ul class="footer__links"><li><a href="/livro">Livro</a></li><li></li><li><a href="/direcao">Direção</a></li><li><a href="/programa">Projeto</a></li><li><a href="/cases">Cases</a></li></ul></div>
+    <div><h4>Serviços</h4><ul class="footer__links"><li><a href="/programa">Projeto de Posicionamento</a></li><li><a href="/direcao">Direção de Marca</a></li><li><a href="/ia">IA para Marcas</a></li><li><a href="/cases">Cases</a></li></ul></div>
     <div><h4>Conteúdo</h4><ul class="footer__links"><li><a href="/sobre">Sobre</a></li><li><a href="/bio-2/#diagnostico">Diagnóstico</a></li></ul></div>
   </div>
   <div class="footer__bottom"><span>Kelly Albert® 2026. CNPJ: 15.096.943/0001-37</span><div class="footer__social"><a href="https://wa.me/5551993163333" target="_blank">WhatsApp</a><a href="https://instagram.com/kellyalbert.brand" target="_blank">Instagram</a><a href="https://www.tiktok.com/@kellyalbertbr" target="_blank">TikTok</a></div></div>
