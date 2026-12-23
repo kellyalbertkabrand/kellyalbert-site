@@ -6,17 +6,20 @@
 <meta name="description" content="Cases de sucesso do Método Marca com Essência©. Marcas reais transformadas.">
 <link rel="stylesheet" href="/css/style.css">
 <style>
-.case-card{display:flex;flex-direction:column;max-width:800px;margin:0 auto 4rem;padding-bottom:4rem;border-bottom:1px solid var(--border)}
-.case-card:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
-.case-card--reverse{direction:ltr}
-.case-card--reverse > *{direction:ltr}
-.case-card__image{border-radius:12px;overflow:hidden;cursor:pointer;transition:var(--ease);margin-bottom:2rem}
-.case-card__image:hover{transform:scale(1.02);box-shadow:0 24px 60px rgba(0,0,0,.08)}
-.case-card__image a{display:block}
-.case-card__image img{width:100%;border-radius:12px}
-.case-card__image .img-placeholder{aspect-ratio:16/10;margin:0}
-.case-card__btn{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;padding:.85rem 2rem;border-radius:100px;font-family:var(--body);font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--cta);color:#fff;transition:var(--ease);text-decoration:none}
-.case-card__btn:hover{background:var(--cta-hover);color:#fff;transform:translateY(-2px);box-shadow:0 12px 40px rgba(61,107,126,.25)}
+.cases-wrap{max-width:1240px}
+.cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 2.5rem}
+.case-tile{display:block;text-decoration:none;color:inherit}
+.case-tile__img{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#152535}
+.case-tile__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.case-tile__hover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(21,37,53,.55);color:#EDE8DD;font-family:var(--body);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .35s ease}
+.case-tile:hover .case-tile__img img{transform:scale(1.04)}
+.case-tile:hover .case-tile__hover{opacity:1}
+.case-tile__info{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding-top:1rem}
+.case-tile__name{display:block;font-family:var(--body);font-size:1.05rem;font-weight:600;color:var(--t-900,#152535);line-height:1.3}
+.case-tile__seg{display:block;text-wrap:balance;font-size:.85rem;color:var(--t-500);margin-top:.2rem;line-height:1.4}
+.case-tile__link{flex-shrink:0;font-family:var(--body);font-size:.8rem;font-weight:600;letter-spacing:.04em;color:#C47830;white-space:nowrap;padding-top:.2rem}
+.case-tile:hover .case-tile__link{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.cases-grid{grid-template-columns:1fr;gap:2.5rem}}
 </style>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
@@ -61,102 +64,33 @@
 </header>
 
 <section class="section" style="padding-top:5rem;">
-  <div class="container">
-
-    <!-- SUVINIL -->
-    <div class="case-card animate-on-scroll">
-      <div class="case-card__image">
-        <a href="/casesuvinil"><img loading="lazy" decoding="async" src="/images/suvinil/cover.jpg" alt="Case Suvinil Pintou Parceria" style="width:100%;border-radius:12px;"></a>
-      </div>
-            <div>
-        <h2>Suvinil Pintou Parceria</h2>
-        <div class="line"></div>
-        <p style="color:var(--t-500);font-size:.92rem;margin:0 0 .35rem;letter-spacing:.01em;">Indústria de Tintas</p>
-        <p style="font-weight:700;color:var(--t-500);font-size:.92rem;margin:0 0 1.3rem;letter-spacing:.01em;">Aula de Branding</p>
-        <p>Kelly Albert foi convidada pela Suvinil para ministrar uma aula de branding a marcas pessoais e empresariais dentro do programa Pintou Parceria — mostrando como posicionamento e essência transformam a forma como o mercado percebe uma marca.</p>
-        <a href="/casesuvinil" class="case-card__btn">Ver Case Completo</a>
-      </div>
-    </div>
-
-    <!-- AMOR DE BICHO -->
-    <div class="case-card animate-on-scroll">
-      <div class="case-card__image">
-        <a href="/caseamordebicho"><img loading="lazy" decoding="async" src="/images/amordebicho/cover.jpg" alt="Case Amor de Bicho"></a>
-      </div>
-            <div>
-        <h2>Amor de Bicho</h2>
-        <div class="line"></div>
-        <p style="color:var(--t-500);font-size:.92rem;margin:0 0 .35rem;letter-spacing:.01em;">Hospital Veterinário</p>
-        <p style="font-weight:700;color:var(--t-500);font-size:.92rem;margin:0 0 1.3rem;letter-spacing:.01em;">Posicionamento Estratégico + Identidade Visual</p>
-        <p><strong>O primeiro Hospital Veterinário de Gravataí/RS</strong> tinha 20 anos de história e não conseguia traduzir essa autoridade no mercado. A KA revelou a essência da fundadora e transformou em posicionamento, linguagem verbal e identidade visual — agora coerentes com o tamanho da entrega.</p>
-        <div style="display:flex;gap:2rem;margin-top:1rem;">
-          <div><div class="stat__number" style="font-size:2rem;">20+</div><div class="stat__label">Anos de história</div></div>
-          <div><div class="stat__number" style="font-size:2rem;">12</div><div class="stat__label">Especialidades</div></div>
-        </div>
-        <a href="/caseamordebicho" class="case-card__btn">Ver Case Completo</a>
-      </div>
-    </div>
-
-    <!-- SHAPES -->
-    <div class="case-card animate-on-scroll">
-      <div class="case-card__image">
-        <a href="/caseshapes"><img loading="lazy" decoding="async" src="/images/shapes/cover.jpg" alt="Case Shapes" style="width:100%;border-radius:12px;"></a>
-      </div>
-            <div>
-        <h2>Shapes</h2>
-        <div class="line"></div>
-        <p style="color:var(--t-500);font-size:.92rem;margin:0 0 .35rem;letter-spacing:.01em;">Estúdio de Design Autoral</p>
-        <p style="font-weight:700;color:var(--t-500);font-size:.92rem;margin:0 0 1.3rem;letter-spacing:.01em;">Posicionamento Estratégico + Identidade Visual</p>
-        <p>Uma marca autoral cheia de potencial sem linguagem estruturada para sustentar o crescimento. A KA construiu o posicionamento a partir da causa e da essência da fundadora, traduzindo tudo em território visual e identidade própria.</p>
-        <a href="/caseshapes" class="case-card__btn">Ver Case Completo</a>
-      </div>
-    </div>
-
-    <!-- YUFIL -->
-    <div class="case-card animate-on-scroll">
-      <div class="case-card__image">
-        <a href="/caseyufil"><img loading="lazy" decoding="async" src="/images/cases/yufil-capa.png" alt="Case YUFIL" style="width:100%;border-radius:12px;"></a>
-      </div>
-            <div>
-        <h2>YUFIL</h2>
-        <div class="line"></div>
-        <p style="color:var(--t-500);font-size:.92rem;margin:0 0 .35rem;letter-spacing:.01em;">Indústria de Cosméticos</p>
-        <p style="font-weight:700;color:var(--t-500);font-size:.92rem;margin:0 0 1.3rem;letter-spacing:.01em;">Posicionamento Estratégico + Personalização das Redes Sociais</p>
-        <p>Duas fundadoras com visão clara, mas sem uma estrutura que conectasse a essência da marca ao posicionamento de mercado. A KA transformou essa base em uma estratégia completa: posicionamento, linguagem verbal, arquitetura de marca e plano de comunicação.</p>
-        <a href="/caseyufil" class="case-card__btn">Ver Case Completo</a>
-      </div>
-    </div>
-
-    <!-- RAMARIM -->
-    <div class="case-card animate-on-scroll">
-      <div class="case-card__image">
-        <a href="/caseramarim"><img loading="lazy" decoding="async" src="/images/ramarim/capa-cases.jpg" alt="Case Ramarim" style="width:100%;border-radius:12px;"></a>
-      </div>
-            <div>
-        <h2>Ramarim Calçados</h2>
-        <div class="line"></div>
-        <p style="color:var(--t-500);font-size:.92rem;margin:0 0 .35rem;letter-spacing:.01em;">Indústria de Calçados</p>
-        <p style="font-weight:700;color:var(--t-500);font-size:.92rem;margin:0 0 1.3rem;letter-spacing:.01em;">Posicionamento Estratégico + Identidade Visual</p>
-        <p>Uma das marcas referência em calçados femininos do Brasil precisava conectar a força da sua essência à percepção real do mercado. A KA conduziu um posicionamento estratégico que alinhou marca, comunicação e marketing.</p>
-        <a href="/caseramarim" class="case-card__btn">Ver Case Completo</a>
-      </div>
-    </div>
-
-    <!-- COMFORTFLEX -->
-    <div class="case-card animate-on-scroll">
-      <div class="case-card__image">
-        <a href="/casecomfortflex"><img loading="lazy" decoding="async" src="/images/comfortflex/cover.jpg" alt="Case ComfortFlex" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;"></a>
-      </div>
-            <div>
-        <h2>ComfortFlex</h2>
-        <div class="line"></div>
-        <p style="color:var(--t-500);font-size:.92rem;margin:0 0 .35rem;letter-spacing:.01em;">Indústria de Calçados</p>
-        <p style="font-weight:700;color:var(--t-500);font-size:.92rem;margin:0 0 1.3rem;letter-spacing:.01em;">Posicionamento Estratégico + Identidade Visual</p>
-        <p>Marca com produto forte e proposta de valor diluída na comunicação. A KA redesenhou o posicionamento pra que o conforto se traduzisse em percepção real de marca — com estratégia alinhada ao público certo.</p>
-        <a href="/casecomfortflex" class="case-card__btn">Ver Case Completo</a>
-      </div>
-    </div>
-
+  <div class="container cases-wrap">
+  <div class="cases-grid">
+    <a class="case-tile animate-on-scroll" href="/casesuvinil">
+      <span class="case-tile__img"><img loading="lazy" decoding="async" src="/images/suvinil/cover.jpg" alt="Case Suvinil Pintou Parceria" width="1600" height="900"><span class="case-tile__hover">Conhecer o case</span></span>
+      <span class="case-tile__info"><span><span class="case-tile__name">Suvinil Pintou Parceria</span><span class="case-tile__seg">Indústria de Tintas</span></span><span class="case-tile__link">Ver case <span aria-hidden="true">→</span></span></span>
+    </a>
+    <a class="case-tile animate-on-scroll" href="/caseamordebicho">
+      <span class="case-tile__img"><img loading="lazy" decoding="async" src="/images/amordebicho/cover.jpg" alt="Case Amor de Bicho" width="1600" height="900"><span class="case-tile__hover">Conhecer o case</span></span>
+      <span class="case-tile__info"><span><span class="case-tile__name">Amor de Bicho</span><span class="case-tile__seg">Hospital Veterinário</span></span><span class="case-tile__link">Ver case <span aria-hidden="true">→</span></span></span>
+    </a>
+    <a class="case-tile animate-on-scroll" href="/caseshapes">
+      <span class="case-tile__img"><img loading="lazy" decoding="async" src="/images/shapes/cover.jpg" alt="Case Shapes" width="1600" height="900"><span class="case-tile__hover">Conhecer o case</span></span>
+      <span class="case-tile__info"><span><span class="case-tile__name">Shapes</span><span class="case-tile__seg">Estúdio de Design Autoral</span></span><span class="case-tile__link">Ver case <span aria-hidden="true">→</span></span></span>
+    </a>
+    <a class="case-tile animate-on-scroll" href="/caseyufil">
+      <span class="case-tile__img"><img loading="lazy" decoding="async" src="/images/cases/yufil-capa.png" alt="Case YUFIL" width="1600" height="900"><span class="case-tile__hover">Conhecer o case</span></span>
+      <span class="case-tile__info"><span><span class="case-tile__name">YUFIL</span><span class="case-tile__seg">Indústria de Cosméticos</span></span><span class="case-tile__link">Ver case <span aria-hidden="true">→</span></span></span>
+    </a>
+    <a class="case-tile animate-on-scroll" href="/caseramarim">
+      <span class="case-tile__img"><img loading="lazy" decoding="async" src="/images/ramarim/capa-cases.jpg" alt="Case Ramarim Calçados" width="1600" height="900"><span class="case-tile__hover">Conhecer o case</span></span>
+      <span class="case-tile__info"><span><span class="case-tile__name">Ramarim Calçados</span><span class="case-tile__seg">Indústria de Calçados</span></span><span class="case-tile__link">Ver case <span aria-hidden="true">→</span></span></span>
+    </a>
+    <a class="case-tile animate-on-scroll" href="/casecomfortflex">
+      <span class="case-tile__img"><img loading="lazy" decoding="async" src="/images/comfortflex/cover.jpg" alt="Case ComfortFlex" width="1600" height="900"><span class="case-tile__hover">Conhecer o case</span></span>
+      <span class="case-tile__info"><span><span class="case-tile__name">ComfortFlex</span><span class="case-tile__seg">Indústria de Calçados</span></span><span class="case-tile__link">Ver case <span aria-hidden="true">→</span></span></span>
+    </a>
+  </div>
   </div>
 </section>
 
