@@ -8,6 +8,7 @@
 <style>
 .cases-wrap{max-width:1240px}
 .cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 2.5rem}
+.cases-grid>.case-tile:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 1.25rem)}
 .case-tile{display:block;text-decoration:none;color:inherit}
 .case-tile__img{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#152535}
 .case-tile__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
@@ -19,7 +20,7 @@
 .case-tile__seg{display:block;text-wrap:balance;font-size:.85rem;color:var(--t-500);margin-top:.2rem;line-height:1.4}
 .case-tile__link{flex-shrink:0;font-family:var(--body);font-size:.8rem;font-weight:600;letter-spacing:.04em;color:#C47830;white-space:nowrap;padding-top:.2rem}
 .case-tile:hover .case-tile__link{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:760px){.cases-grid{grid-template-columns:1fr;gap:2.5rem}}
+@media(max-width:760px){.cases-grid{grid-template-columns:1fr;gap:2.5rem}.cases-grid>.case-tile:last-child:nth-child(odd){width:auto;justify-self:stretch}}
 </style>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
@@ -73,6 +74,10 @@
     <a class="case-tile animate-on-scroll" href="/caseamordebicho">
       <span class="case-tile__img"><img loading="lazy" decoding="async" src="/images/amordebicho/cover.jpg" alt="Case Amor de Bicho" width="1600" height="900"><span class="case-tile__hover">Conhecer o case</span></span>
       <span class="case-tile__info"><span><span class="case-tile__name">Amor de Bicho</span><span class="case-tile__seg">Hospital Veterinário</span></span><span class="case-tile__link">Ver case <span aria-hidden="true">→</span></span></span>
+    </a>
+    <a class="case-tile animate-on-scroll" href="/casesabre">
+      <span class="case-tile__img"><img loading="lazy" decoding="async" src="/images/sabre/cover.jpg" alt="Case SABRE Odonto" width="1600" height="900"><span class="case-tile__hover">Conhecer o case</span></span>
+      <span class="case-tile__info"><span><span class="case-tile__name">SABRE Odonto</span><span class="case-tile__seg">Clínica Odontológica</span></span><span class="case-tile__link">Ver case <span aria-hidden="true">→</span></span></span>
     </a>
     <a class="case-tile animate-on-scroll" href="/caseshapes">
       <span class="case-tile__img"><img loading="lazy" decoding="async" src="/images/shapes/cover.jpg" alt="Case Shapes" width="1600" height="900"><span class="case-tile__hover">Conhecer o case</span></span>
