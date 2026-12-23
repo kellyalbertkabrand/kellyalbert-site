@@ -177,4 +177,34 @@
   <div class="footer__bottom"><span>Kelly Albert® 2026. CNPJ: 15.096.943/0001-37</span><div class="footer__social"><a href="https://wa.me/5551993163333" target="_blank">WhatsApp</a><a href="https://instagram.com/kellyalbert.brand" target="_blank">Instagram</a><a href="https://www.tiktok.com/@kellyalbertbr" target="_blank">TikTok</a></div></div>
 </div></footer>
 <script src="/js/main.js"></script>
+<script>
+/* Volta da página de um case: posiciona a lista no case seguinte ao que a pessoa viu */
+(function(){
+  function slugFrom(){
+    var m=location.hash.match(/^#de-(case[a-z0-9-]+)/);
+    if(m) return m[1];
+    try{
+      var r=document.referrer?new URL(document.referrer):null;
+      if(r&&r.host===location.host){var k=r.pathname.match(/^\/(case[a-z0-9-]+)\/?$/);if(k&&k[1]!=='cases')return k[1];}
+    }catch(e){}
+    return null;
+  }
+  var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(nav&&nav.type==='back_forward'&&!location.hash) return;
+  var slug=slugFrom(); if(!slug) return;
+  var tiles=[].slice.call(document.querySelectorAll('.cases-grid .case-tile'));
+  var i=-1; tiles.forEach(function(t,n){var h=t.getAttribute('href').replace(/\/$/,'');if(h==='/'+slug)i=n;});
+  if(i<0) return;
+  var alvo=tiles[i+1]||tiles[i];
+  tiles.forEach(function(t){t.classList.add('visible');});
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  function ir(){
+    var navEl=document.querySelector('.nav'); var off=(navEl?navEl.offsetHeight:80)+24;
+    var y=alvo.getBoundingClientRect().top+window.pageYOffset-off;
+    window.scrollTo(0,Math.max(0,y));
+  }
+  ir(); window.addEventListener('load',ir);
+  if(location.hash) history.replaceState(null,'',location.pathname);
+})();
+</script>
 </body></html>
