@@ -16,6 +16,10 @@ Esse arquivo contém:
 
 Sempre que qualquer texto quebrar em 2, 3 ou mais linhas (site, post, capa, slide, vinheta, botão), distribuir as palavras para que cada linha tenha mais ou menos a mesma quantidade de palavras e largura parecida. Nunca 4 palavras em cima e 1 embaixo, nem palavra sozinha na última linha. No site, usar `text-wrap: balance` em títulos e subtítulos e conferir no celular (360 px) e no computador antes de publicar. Detalhe no item 11 de "Princípios" do `INICIO-DE-CHAT-KA.md`.
 
+## Regra fixa de texto: pontuação na cor do destaque
+
+Quando uma palavra ou trecho tem cor de destaque (em site, post, capa, slide, card, vinheta), a pontuação que vem logo depois dela (ponto, vírgula, exclamação, interrogação) fica na mesma cor do destaque. Nunca a palavra colorida e o ponto na cor do texto. Detalhe no item 12 de "Princípios" do `INICIO-DE-CHAT-KA.md`.
+
 ## Frentes ativas
 
 ### 1. Site `kellyalbert.com.br`
