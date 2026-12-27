@@ -216,6 +216,6 @@
     var o=Math.sin(i/C*6.2832*3)*1.6+Math.sin(i/C*6.2832*5)*1.2,k=(j+o)/(L-1);
     if(j===L-1||r()<k*k*k*1.15)x.fillRect(i*P,j*P,k>.9?P:P-1,k>.9?P:P-1);}
   document.documentElement.style.setProperty('--mascara','url('+c.toDataURL()+')');
-  document.querySelectorAll('.vit,.quem,.pilha article,main>.secao').forEach(function(e){
+  document.querySelectorAll('.vit,.quem,.pilha article,main>.secao,.obra').forEach(function(e){
     var d=document.createElement('div');d.className='costura';d.setAttribute('aria-hidden','true');e.appendChild(d);});
 })();
