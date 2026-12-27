@@ -77,7 +77,7 @@
 .empresas .logos{gap:clamp(44px,5vw,72px) clamp(36px,5vw,80px);max-width:1040px}.empresas .logos img{height:auto;width:calc(var(--l)*1.3px);max-width:100%}
 /* os logos acendem um a um, conforme a página passa */
 .empresas .logos img,.empresas .logos img:hover{filter:grayscale(1);opacity:.38;transition:opacity .5s ease}.empresas .logos img.acesa{opacity:1;animation:logo-acende 1s ease-out}
-@keyframes logo-acende{0%{transform:none;filter:grayscale(1) drop-shadow(0 0 0 rgba(216,111,42,0))}40%{transform:scale(1.13);filter:grayscale(1) drop-shadow(0 0 13px rgba(216,111,42,.75))}100%{transform:none;filter:grayscale(1) drop-shadow(0 0 0 rgba(216,111,42,0))}}
+@keyframes logo-acende{0%{transform:none;filter:grayscale(1) drop-shadow(0 0 0 rgba(255,255,255,0)) drop-shadow(0 0 0 rgba(255,255,255,0))}40%{transform:scale(1.13);filter:grayscale(1) drop-shadow(0 0 7px #fff) drop-shadow(0 0 18px #fff)}100%{transform:none;filter:grayscale(1) drop-shadow(0 0 0 rgba(255,255,255,0)) drop-shadow(0 0 0 rgba(255,255,255,0))}}
 @media(prefers-reduced-motion:reduce){.empresas .logos img.acesa{animation:none}}
 /* rodapé em outro tom, base centralizada */
 .rodape ul{gap:5px}.rodape h4{margin-bottom:10px}
