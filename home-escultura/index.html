@@ -35,7 +35,23 @@
 .esc__pontos{position:absolute;right:max(14px,calc((100vw - var(--largura))/4));top:calc(50% + 46px);transform:translateY(-50%);display:grid;color:var(--claro)}
 .esc--claro .esc__pontos{color:var(--tinta)}.esc__pontos button{width:32px;height:32px;padding:0;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
 .esc__pontos button::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35;transition:.3s}.esc__pontos button[aria-current=true]::before{background:var(--laranja);opacity:1;height:22px;border-radius:4px}
-.quem>.costura{display:none}
+.metodo>.costura{display:none}.no-fim .metodo>.costura{display:block}
+.esc__cena[data-ate="1"] .lead span{display:block;text-wrap:balance}
+/* as 10 etapas: um desenho de pixels que se refaz a cada passo */
+.metodo{overflow:visible;padding-bottom:0}.metodo .lead{color:var(--claro-2);max-width:560px;margin-top:16px}
+.metodo__grade{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:24px}
+.metodo__palco{order:2;position:sticky;top:92px;height:calc(100vh - 92px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.metodo__palco canvas{width:min(100%,62vh);aspect-ratio:1}
+.metodo__pilares{display:grid;grid-template-columns:3fr 3fr 4fr;gap:10px;width:min(100%,460px)}
+.metodo__pilares span{font-size:15px;color:var(--claro-3);padding-top:10px;position:relative;transition:color .4s}
+.metodo__pilares span::before,.metodo__pilares span::after{content:"";position:absolute;left:0;top:0;height:3px;border-radius:2px;width:100%;background:var(--fio-claro)}
+.metodo__pilares span::after{background:var(--laranja);width:calc(var(--v,0)*100%);transition:width .5s ease}
+.metodo__pilares span.ativo{color:var(--claro);font-weight:600}
+.metodo__lista{list-style:none;padding:0 0 14vh}
+.metodo__lista li{min-height:58vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .45s}.metodo__lista li.ativo{opacity:1}
+.metodo__lista b{font-size:clamp(64px,8vw,120px);font-weight:200;line-height:1;color:var(--laranja)}
+.metodo__lista p{font-size:clamp(26px,2.9vw,42px);font-weight:300;line-height:1.18;color:var(--claro);text-wrap:balance;margin-top:10px;max-width:520px}
+.metodo__pilar{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* sinais */
 .sinais .titulo b,.convite .titulo b{color:var(--laranja-marinho)}
 .sinais__grade{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
@@ -71,13 +87,18 @@
  .topo__abrir{background:var(--papel-3)}.topo__abrir span{background:#000}
  .esc__pontos button{width:28px;height:24px}.esc__pontos button::before{width:5px;height:5px}.esc__pontos button[aria-current=true]::before{height:13px;border-radius:3px}
  .no-fim .esc__pontos{color:var(--claro)}.no-fim .esc__pontos button[aria-current=true]::before{background:var(--papel)}
- .no-fim .quem>.costura{display:block}
+
+ .esc .titulo{line-height:1.04}.esc__cena[data-de=".205"] .titulo{margin-bottom:6px}.esc__cena[data-de=".205"] .lead{line-height:1.36}
+ .metodo__grade{display:block;margin-top:8px}.metodo__palco{top:80px;height:auto;padding:14px 0 16px;gap:12px;background:var(--marinho);z-index:2}
+ .metodo__palco canvas{width:min(78vw,37svh)}.metodo__pilares span{font-size:14px;padding-top:8px}
+ .metodo__lista{padding-bottom:8svh}.metodo__lista li{min-height:38svh;justify-content:flex-start;padding-top:18px}.metodo__lista b{font-size:58px}.metodo__lista p{font-size:27px;margin-top:4px}
+ .quem{min-height:0}
  .esc__cena[data-ate="1"],.esc__cena[data-ate="1"] .lead,.esc__cena[data-ate="1"] .titulo b{color:var(--papel)}.esc__cena[data-ate="1"] .lead{font-size:19px;font-weight:500}
  .esc--parado .esc__cena[data-ate="1"]{background:var(--laranja)}
- .quem__txt{padding-bottom:8px}.empresas{padding-top:40px}
+ .quem__txt{padding-bottom:44px}.quem__txt p:last-child{margin-bottom:0}.empresas{padding-top:30px}
  .rodape__grade{text-align:left;grid-template-columns:1fr;gap:32px}.rodape__marca{align-items:flex-start}.rodape__base{align-items:flex-start;text-align:left}.marca-ka--rodape{--h:28px;margin-bottom:0}
 .vit .titulo b{display:block}
- .esc__cena{left:var(--margem);right:var(--margem);width:auto;top:auto;bottom:9svh;transform:none}.esc__cena:first-of-type{bottom:6svh}.esc__cena[data-ate="1"]{bottom:14svh}.esc__tres{margin-bottom:10px}
+ .esc__cena{left:var(--margem);right:var(--margem);width:auto;top:auto;bottom:9svh;transform:none}.esc__cena:first-of-type{bottom:10svh}.esc__cena[data-ate="1"]{bottom:14svh}.esc__tres{margin-bottom:10px}
  .esc .titulo{font-size:34px;margin-bottom:12px}.esc .titulo--solto{font-size:29px}.esc .lead{font-size:17px;line-height:1.45}.esc .botoes{margin-top:18px}
  .esc .esc__cena[data-de=".63"] .titulo{font-size:clamp(28px,8.2vw,34px)}
  .esc__pilares{gap:8px}.esc__pilares div{grid-template-columns:90px 1fr;gap:12px;padding-top:8px}.esc__pilares dt{font-size:18px}.esc__pilares dd{font-size:16px}
@@ -172,19 +193,37 @@ main>.secao{overflow:visible;overflow-x:clip}
     </div>
     <div class="esc__cena" data-de=".42" data-ate=".555">
       <h2 class="titulo titulo--solto">Sem perceber o valor do que a sua marca entrega, <b>o&nbsp;cliente te compara por&nbsp;preço.</b></h2>
-      <p class="lead">Nosso trabalho é revelar o valor que já existe na sua empresa e torná‑lo claro para você e para seus clientes.</p><img class="esc__par" src="/images/escultura/2-luz.webp" alt="A pedra se abre e mostra uma luz laranja" loading="lazy">
+      <p class="lead">Nosso trabalho é revelar o valor que já existe na sua empresa e torná‑lo claro para você, sua equipe e seus clientes.</p><img class="esc__par" src="/images/escultura/2-luz.webp" alt="A pedra se abre e mostra uma luz laranja" loading="lazy">
     </div>
     <div class="esc__cena" data-de=".63" data-ate=".775">
       <h2 class="titulo">Uma marca se constrói <b>de dentro para fora.</b></h2>
-      <p class="lead esc__tres">Através de 3 pilares:</p>
+      <p class="lead esc__tres">O Método Marca com Essência© atua com 3 pilares:</p>
       <dl class="esc__pilares"><div><dt>Essência</dt><dd>O que a marca é na raiz.</dd></div><div><dt>Clareza</dt><dd>O que ela representa e como se posiciona.</dd></div><div><dt>Direção</dt><dd>Como ela se expressa, em palavras e em imagem.</dd></div></dl><img class="esc__par" src="/images/escultura/3-forma.webp" alt="A escultura surge de dentro da pedra" loading="lazy">
     </div>
     <div class="esc__cena esc__cena--clara" data-de=".87" data-ate="1">
-      <h2 class="titulo">Essência conecta <b>e posicionamento faz vender.</b></h2>
-      <p class="lead">Sua empresa passa a ter clareza sobre quem é, identidade verbal e visual, e uma equipe alinhada.</p><img class="esc__par" src="/images/escultura/4-marca.webp" alt="A escultura pronta" loading="lazy">
+      <h2 class="titulo">Essência conecta. <b>Posicionamento faz vender.</b></h2>
+      <p class="lead"><span>Sua empresa entende o que a diferencia.</span> <span>Seu cliente entende por que escolhê‑la.</span></p><img class="esc__par" src="/images/escultura/4-marca.webp" alt="A escultura pronta" loading="lazy">
     </div>
   </div>
 </section>
+<section class="secao secao--marinho metodo" id="metodo" data-metodo><div class="wrap">
+  <h2 class="titulo">3 pilares, <b>10 etapas.</b></h2>
+  <p class="lead">Veja como funciona o Projeto de Posicionamento com o Método Marca com Essência©.</p>
+  <div class="metodo__grade">
+    <div class="metodo__palco" aria-hidden="true"><canvas></canvas><div class="metodo__pilares"><span>Essência</span><span>Clareza</span><span>Direção</span></div></div>
+    <ol class="metodo__lista">
+      <li data-pilar="Essência"><span class="metodo__pilar">Essência</span><b>01</b><p>Imersão na história dos fundadores, na história e na cultura da empresa</p></li>
+      <li data-pilar="Essência"><span class="metodo__pilar">Essência</span><b>02</b><p>Análise da percepção dos clientes</p></li>
+      <li data-pilar="Essência"><span class="metodo__pilar">Essência</span><b>03</b><p>Análise de mercado e concorrência</p></li>
+      <li data-pilar="Clareza"><span class="metodo__pilar">Clareza</span><b>04</b><p>Identificação dos diferenciais</p></li>
+      <li data-pilar="Clareza"><span class="metodo__pilar">Clareza</span><b>05</b><p>Definição do posicionamento</p></li>
+      <li data-pilar="Clareza"><span class="metodo__pilar">Clareza</span><b>06</b><p>Construção da identidade verbal e visual</p></li>
+      <li data-pilar="Direção"><span class="metodo__pilar">Direção</span><b>07</b><p>Desenvolvimento do Brandbook</p></li>
+      <li data-pilar="Direção"><span class="metodo__pilar">Direção</span><b>08</b><p>Planejamento da comunicação</p></li>
+      <li data-pilar="Direção"><span class="metodo__pilar">Direção</span><b>09</b><p>Criação de agentes de Inteligência Artificial personalizados</p></li>
+      <li data-pilar="Direção"><span class="metodo__pilar">Direção</span><b>10</b><p>Alinhamento com a equipe e agência</p></li>
+    </ol>
+  </div></div></section>
 <section class="quem">
   <div class="quem__foto" data-cortina><img src="/images/2026/kelly-palestra.jpg" alt="Kelly Albert, estrategista de marcas, apresentando em um evento" width="900" height="1184" loading="lazy"></div>
   <div class="quem__txt"><h2 class="titulo">Quem conduz é <b>Kelly Albert.</b></h2>
@@ -192,7 +231,7 @@ main>.secao{overflow:visible;overflow-x:clip}
     <p>Publicitária, com MBA pela <b>FGV/SP</b> e especializações pela <b>ESPM/SP</b>. Já atuou com pequenas, médias e grandes marcas.</p></div>
 </section>
 <!-- MARCAS -->
-<section class="secao secao--papel empresas">
+<section class="secao secao--papel-2 empresas">
   <div class="wrap">
     <div class="cabeca centro surge"><h2 class="titulo titulo--m">Em mais de 20 anos, atuamos ou atendemos <b>empresas como</b></h2></div>
     <div class="logos surge">
