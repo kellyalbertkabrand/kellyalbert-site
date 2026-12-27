@@ -20,6 +20,8 @@
 .topo{opacity:.999} /* sem isto o navegador recorta a cena por baixo do menu */
 /* filme da escultura */
 .esc{position:relative}
+/* iPhone: atrás da barra do navegador segue a cor da cena, nunca a próxima seção */
+.esc{z-index:4}.esc::after{content:"";position:absolute;left:0;right:0;top:100%;height:260px;margin-top:-1px;background:var(--cena,var(--papel));opacity:0;pointer-events:none;transition:opacity .3s}.no-topo .esc:not(.esc--parado)::after{opacity:1;pointer-events:auto;transition:none}
 .esc__palco{position:relative;cursor:pointer;height:100vh;height:100svh;overflow:hidden;background:var(--papel)}
 .esc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .esc__cena{position:absolute;top:calc(50% + 46px);left:max(var(--margem),calc((100vw - var(--largura))/2 + var(--margem)));width:min(560px,46vw);transform:translateY(-50%);color:var(--claro);pointer-events:none}

@@ -60,7 +60,7 @@
   function desenha(p,tempo){
     var e=estado(p),i=Math.min(fontes.length-1,Math.floor(e.img)),t=e.img-i,A=tex[i],B=tex[i+1]||A;
     var cor=e.cor;if(W<860&&e.img>2)cor=LARANJA.map(function(v,k){return Math.round(21+[0,16,32][k]+(v-21-[0,16,32][k])*suave(e.img-2));});
-    palco.style.backgroundColor='rgb('+cor+')';if(!A){for(var k=i;k>=0&&!A;k--)A=B=tex[k];if(!A)return;}
+    palco.style.backgroundColor='rgb('+cor+')';F.style.setProperty('--cena','rgb('+cor+')');if(!A){for(var k=i;k>=0&&!A;k--)A=B=tex[k];if(!A)return;}
     var fino=W<860,menu=92,alt=fino?e.a:(H-menu)*.86*e.z,larg=alt*razao;
     var cx=fino?W*.5:W*.73,cy=(fino?e.c:menu+(H-menu)*.5+e.y*H)+Math.sin(tempo*.7)*3;
     var d=dpr;gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
@@ -90,18 +90,18 @@
   function pode(s){return s>0?cena<FIM:cena>0;}
   /* celular: um deslize curto basta, e cada deslize vale uma cena só */
   var y0=0,x0=0,preso=false,usado=false,mexeu=false;
-  palco.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;x0=e.touches[0].clientX;preso=usado=mexeu=false;if(e.touches.length>1)mexeu=usado=true;},{passive:true});
-  palco.addEventListener('touchmove',function(e){
+  F.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;x0=e.touches[0].clientX;preso=usado=mexeu=false;if(e.touches.length>1)mexeu=usado=true;},{passive:true});
+  F.addEventListener('touchmove',function(e){
     if(e.touches.length>1)return;var dy=y0-e.touches[0].clientY,dx=x0-e.touches[0].clientX,s=dy>0?1:-1;
     if(!mexeu){if(!dy&&!dx)return;mexeu=true;preso=noTopo()&&(andando||pode(s))&&Math.abs(dy)>=Math.abs(dx);}
     if(!preso)return;if(e.cancelable)e.preventDefault();
     if(!usado&&Math.abs(dy)>18){usado=true;if(pode(s))vai(cena+s);}
   },{passive:false});
   /* toque simples ou clique também avança */
-  palco.addEventListener('click',function(e){if(e.target.closest('a,button'))return;if(noTopo()&&cena<FIM)vai(cena+1);});
+  F.addEventListener('click',function(e){if(e.target.closest('a,button'))return;if(noTopo()&&cena<FIM)vai(cena+1);});
   /* computador: o impulso que sobra da roda não puxa a cena seguinte */
   var roda=0,forca=0,gasto=false;
-  palco.addEventListener('wheel',function(e){
+  F.addEventListener('wheel',function(e){
     if(e.ctrlKey||!e.deltaY)return;var agora=e.timeStamp,s=e.deltaY>0?1:-1,f=Math.abs(e.deltaY);
     if(agora-roda>200||(!andando&&f>30&&f>forca*1.6))gasto=false;roda=agora;forca=f;
     if(!noTopo())return;if(andando||gasto){e.preventDefault();return;}
@@ -111,6 +111,7 @@
     if(!noTopo()||e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(e.target.tagName))return;
     var s={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];if(!s)return;
     if(andando||pode(s)){e.preventDefault();if(pode(s))vai(cena+s);}});
+  function topo(){document.body.classList.toggle('no-topo',noTopo());}addEventListener('scroll',topo,{passive:true});topo();
   /* quem volta de baixo encontra a escultura pronta */
   addEventListener('scroll',function(){if(cena!==FIM&&scrollY>H*.6){cena=FIM;andando=false;atual=chega(FIM);marca();}},{passive:true});
   new IntersectionObserver(function(e){visivel=e[0].isIntersecting;document.body.classList.toggle('no-filme',visivel);}).observe(F);
