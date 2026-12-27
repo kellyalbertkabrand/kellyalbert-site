@@ -1,5 +1,6 @@
 /* KA · filme da escultura: a pedra se desfaz em retícula e forma o estado seguinte.
-   A rolagem conduz. Para mudar o filme, mexa em ROTEIRO. Sem bibliotecas. */
+   Um gesto, uma cena: nada avança sozinho. Para mudar o filme, mexa em ROTEIRO
+   (cada cena ocupa duas linhas: a chegada e a saída, com o mesmo enquadramento). Sem bibliotecas. */
 (function(){
   'use strict';
   var F=document.querySelector('[data-escultura]');if(!F)return;
@@ -7,11 +8,11 @@
   var fontes=F.dataset.imagens.split('|');
   /* img = estado da pedra (as frações são a passagem). z = aproximação. y = altura na tela. cor = fundo. */
   var ROTEIRO=[
-    {p:0,  img:0,z:1,   y:0,   cor:[248,247,242]},{p:.13,img:0,z:1.04,y:0,   cor:[248,247,242]},
-    {p:.21,img:0,z:1.42,y:.05, cor:[43,72,101]}, {p:.34,img:0,z:1.5, y:.05, cor:[43,72,101]},
-    {p:.43,img:1,z:1.18,y:0,   cor:[21,37,53]},  {p:.55,img:1,z:1.24,y:0,   cor:[21,37,53]},
-    {p:.64,img:2,z:1.06,y:0,   cor:[21,37,53]},  {p:.77,img:2,z:1.1, y:0,   cor:[21,37,53]},
-    {p:.88,img:3,z:1,   y:0,   cor:[248,247,242]},{p:1,  img:3,z:1.03,y:0,   cor:[248,247,242]}];
+    {p:0,  img:0,z:1,   y:0,   cor:[248,247,242]},{p:.13,img:0,z:1,y:0,   cor:[248,247,242]},
+    {p:.21,img:0,z:1.46,y:.05, cor:[43,72,101]}, {p:.34,img:0,z:1.46, y:.05, cor:[43,72,101]},
+    {p:.43,img:1,z:1.2,y:0,   cor:[21,37,53]},  {p:.55,img:1,z:1.2,y:0,   cor:[21,37,53]},
+    {p:.64,img:2,z:1.08,y:0,   cor:[21,37,53]},  {p:.77,img:2,z:1.08, y:0,   cor:[21,37,53]},
+    {p:.88,img:3,z:1,   y:0,   cor:[248,247,242]},{p:1,  img:3,z:1,y:0,   cor:[248,247,242]}];
   var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var gl=!calmo&&cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
   if(!gl){F.classList.add('esc--parado');return;}
@@ -63,26 +64,51 @@
     gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);gl.uniform2f(U.tela,cv.width,cv.height);gl.uniform2f(U.org,(cx-larg/2)*d,(cy-alt/2)*d);gl.uniform2f(U.tam,larg*d,alt*d);
     gl.uniform1f(U.t,t);gl.uniform1f(U.cel,Math.round((fino?2.5:3.5)*d));gl.uniform1f(U.tempo,tempo);gl.drawArrays(gl.TRIANGLES,0,3);
   }
-  /* os textos entram e saem no próprio tempo, sem depender da força do gesto */
-  function textos(p,dt){cenas.forEach(function(c){var a=+c.dataset.de,b=+c.dataset.ate,dentro=p>=a&&p<=b?1:0,o=c._o===undefined?dentro:c._o;
-    o+=Math.max(-dt/.3,Math.min(dt/.55,dentro-o));c._o=o;var e=suave(o);
-    c.style.opacity=e;c.style.visibility=o>0?'visible':'hidden';c.style.translate='0 '+((p<(a+b)/2?1:-1)*(1-e)*18).toFixed(1)+'px';});}
+  /* Um gesto, uma cena. A pedra só muda quando a pessoa toca, desliza, gira a roda ou usa o teclado;
+     no fim da passagem ela para e espera o próximo gesto. Na última cena a página segue normalmente. */
+  var DUR=1700,FIM=cenas.length-1,cena=0,atual=0,de=0,para=0,t0=0,andando=false,ini=0,visivel=true,antes=0;
+  function chega(i){return ROTEIRO[2*i].p;}
+  function sai(i){return ROTEIRO[2*i+1].p;}
+  function marca(){palco.classList.toggle('esc--claro',cena===0||cena===FIM);pontos.forEach(function(b,i){b.setAttribute('aria-current',i===cena?'true':'false');});}
+  function vai(i){if(andando||i===cena||i<0||i>FIM)return false;var frente=i>cena;de=frente?sai(cena):chega(cena);para=frente?chega(i):sai(i);cena=i;t0=performance.now();andando=true;marca();return true;}
+  function textos(dt,pronto){cenas.forEach(function(c,i){var dentro=i===cena&&pronto?1:0,o=c._o===undefined?dentro:c._o;
+    o+=Math.max(-dt/.3,Math.min(dt/.5,dentro-o));c._o=o;var e=suave(o);
+    c.style.opacity=e;c.style.visibility=o>0?'visible':'hidden';c.style.translate='0 '+((i<cena?-1:1)*(1-e)*18).toFixed(1)+'px';});}
+  function quadro(ts){requestAnimationFrame(quadro);var dt=Math.min(.05,(ts-antes)/1000);antes=ts;if(!visivel)return;ini=ini||ts;var l=1;
+    if(andando){l=Math.max(0,Math.min(1,(ts-t0)/DUR));atual=de+(para-de)*(.5-Math.cos(l*Math.PI)/2);if(l===1)andando=false;}
+    desenha(atual,(ts-ini)/1000);textos(dt,l>.62);}
 
-  /* Ajuda: com um toque leve a passagem começa e se completa sozinha.
-     A página nunca é empurrada: só a imagem anda até a cena mais próxima. */
-  var atual=null,ini=0,visivel=true,ultimo=0,antes=0,sentido=1,mexeu=0;
-  function ajuda(p,ts){
-    if(Math.abs(p-ultimo)>.0004){sentido=p>ultimo?1:-1;mexeu=ts;ultimo=p;}
-    if(ts-mexeu<110)return p;
-    for(var i=1;i<ROTEIRO.length-1;i+=2){var a=ROTEIRO[i].p,b=ROTEIRO[i+1].p;
-      if(p>a&&p<b){var l=(p-a)/(b-a);return (sentido>0?l>.12:l>.88)?b+.015:a-.015;}}
-    return p;}
-  function quadro(ts){requestAnimationFrame(quadro);var dt=Math.min(.05,(ts-antes)/1000);antes=ts;if(!visivel&&atual!==null)return;ini=ini||ts;
-    var r=F.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-H))),alvo=ajuda(p,ts);
-    if(atual===null)atual=alvo;var passo=(alvo-atual)*(1-Math.exp(-dt*4.5)),teto=dt*Math.max(.085,Math.abs(alvo-atual)*.9);
-    /* limite de velocidade: mesmo com um gesto forte, a pedra se transforma com calma */
-    passo=Math.max(-teto,Math.min(teto,passo));atual+=passo;if(Math.abs(alvo-atual)<.0002)atual=alvo;
-    desenha(atual,(ts-ini)/1000);textos(atual,dt);}
+  var nav=document.createElement('div');nav.className='esc__pontos';nav.setAttribute('role','group');nav.setAttribute('aria-label','Cenas');
+  var pontos=cenas.map(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Cena '+(i+1)+' de '+cenas.length);b.addEventListener('click',function(){vai(i);});nav.appendChild(b);return b;});
+  palco.appendChild(nav);marca();
+
+  function noTopo(){return scrollY<=2;}
+  function pode(s){return s>0?cena<FIM:cena>0;}
+  /* celular: um deslize curto basta, e cada deslize vale uma cena só */
+  var y0=0,x0=0,preso=false,usado=false,mexeu=false;
+  palco.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;x0=e.touches[0].clientX;preso=usado=mexeu=false;if(e.touches.length>1)mexeu=usado=true;},{passive:true});
+  palco.addEventListener('touchmove',function(e){
+    if(e.touches.length>1)return;var dy=y0-e.touches[0].clientY,dx=x0-e.touches[0].clientX,s=dy>0?1:-1;
+    if(!mexeu){if(!dy&&!dx)return;mexeu=true;preso=noTopo()&&(andando||pode(s))&&Math.abs(dy)>=Math.abs(dx);}
+    if(!preso)return;if(e.cancelable)e.preventDefault();
+    if(!usado&&Math.abs(dy)>18){usado=true;if(pode(s))vai(cena+s);}
+  },{passive:false});
+  /* toque simples ou clique também avança */
+  palco.addEventListener('click',function(e){if(e.target.closest('a,button'))return;if(noTopo()&&cena<FIM)vai(cena+1);});
+  /* computador: o impulso que sobra da roda não puxa a cena seguinte */
+  var roda=0,forca=0,gasto=false;
+  palco.addEventListener('wheel',function(e){
+    if(e.ctrlKey||!e.deltaY)return;var agora=e.timeStamp,s=e.deltaY>0?1:-1,f=Math.abs(e.deltaY);
+    if(agora-roda>200||(!andando&&f>30&&f>forca*1.6))gasto=false;roda=agora;forca=f;
+    if(!noTopo())return;if(andando||gasto){e.preventDefault();return;}
+    if(pode(s)){e.preventDefault();gasto=true;vai(cena+s);}
+  },{passive:false});
+  addEventListener('keydown',function(e){
+    if(!noTopo()||e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(e.target.tagName))return;
+    var s={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];if(!s)return;
+    if(andando||pode(s)){e.preventDefault();if(pode(s))vai(cena+s);}});
+  /* quem volta de baixo encontra a escultura pronta */
+  addEventListener('scroll',function(){if(cena!==FIM&&scrollY>H*.6){cena=FIM;andando=false;atual=chega(FIM);marca();}},{passive:true});
   new IntersectionObserver(function(e){visivel=e[0].isIntersecting;document.body.classList.toggle('no-filme',visivel);}).observe(F);
   mede();addEventListener('resize',mede);requestAnimationFrame(quadro);
 })();

@@ -19,8 +19,8 @@
 <style>
 .topo{opacity:.999} /* sem isto o navegador recorta a cena por baixo do menu */
 /* filme da escultura */
-.esc{position:relative;height:500vh}
-.esc__palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--papel)}
+.esc{position:relative}
+.esc__palco{position:relative;cursor:pointer;height:100vh;height:100svh;overflow:hidden;background:var(--papel)}
 .esc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .esc__cena{position:absolute;top:calc(50% + 46px);left:max(var(--margem),calc((100vw - var(--largura))/2 + var(--margem)));width:min(560px,46vw);transform:translateY(-50%);color:var(--claro);pointer-events:none}
 .esc__cena a{pointer-events:auto}.esc__cena--clara{color:var(--tinta)}
@@ -32,6 +32,10 @@
 .esc--parado{height:auto}.esc--parado .esc__palco{position:static;height:auto;overflow:visible}.esc--parado canvas{display:none}
 .esc--parado .esc__cena{position:static;transform:none;width:auto;padding:120px var(--margem) 56px;background:var(--marinho)}.esc--parado .esc__cena--clara{background:var(--papel)}
 .esc--parado .esc__par{display:block;height:60vh;margin:32px auto 0}
+.esc__pontos{position:absolute;right:max(14px,calc((100vw - var(--largura))/4));top:calc(50% + 46px);transform:translateY(-50%);display:grid;color:var(--claro)}
+.esc--claro .esc__pontos{color:var(--tinta)}.esc__pontos button{width:32px;height:32px;padding:0;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.esc__pontos button::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35;transition:.3s}.esc__pontos button[aria-current=true]::before{background:var(--laranja);opacity:1;height:22px;border-radius:4px}
+.quem>.costura{display:none}
 /* sinais */
 .sinais .titulo b,.convite .titulo b{color:var(--laranja-marinho)}
 .sinais__grade{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
@@ -59,9 +63,10 @@
 .depo__nota{display:block;margin-top:6px}.depo__nota i{font-style:normal;color:var(--laranja);letter-spacing:.08em}
 .depo__item--curto blockquote{font-size:23px;line-height:1.45}
 @media(max-width:859px){
+ .esc__pontos{right:4px;top:36%}
  .caso__pe{grid-template-columns:1fr auto;gap:2px 16px;padding-top:14px}.caso__pe span{grid-row:2;font-size:17px}.caso__pe i{grid-row:1/3;grid-column:2;align-self:center}.caso__img{border-radius:12px}.depo__item{padding:26px}.depo__item blockquote{font-size:17px}.depo__item--curto blockquote{font-size:21px}
  .no-filme .whats-flutua{opacity:0;pointer-events:none}.vit .titulo b{display:block}
- .esc{height:400vh}.esc__cena{left:var(--margem);right:var(--margem);width:auto;top:auto;bottom:4.5vh;transform:none}
+ .esc__cena{left:var(--margem);right:var(--margem);width:auto;top:auto;bottom:4.5vh;transform:none}
  .esc .titulo{font-size:34px;margin-bottom:12px}.esc .lead{font-size:17px;line-height:1.45}.esc .botoes{margin-top:18px}
  .esc__pilares{gap:8px}.esc__pilares div{grid-template-columns:90px 1fr;gap:12px;padding-top:8px}.esc__pilares dt{font-size:18px}.esc__pilares dd{font-size:16px}
  .sinais__grade{grid-template-columns:1fr;gap:10px;margin-top:28px}.sinais button{min-height:0;font-size:18px;padding:20px 20px 20px 60px}.sinais button::before{left:20px;top:20px}.sinais button[aria-pressed=true]::after{left:26px;top:26px}
