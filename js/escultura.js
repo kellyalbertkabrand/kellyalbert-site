@@ -97,3 +97,10 @@
     links.forEach(function(l){l.href='https://wa.me/5551993163333?text='+encodeURIComponent(t);});}
   bts.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');att();});});
 })();
+
+/* cases: o fundo assume a cor da marca que está no meio da tela */
+(function(){
+  var s=document.querySelector('[data-casos]');if(!s||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)s.style.backgroundColor=e.target.dataset.cor;});},{rootMargin:'-49% 0px -49% 0px'});
+  s.querySelectorAll('.caso').forEach(function(c){io.observe(c);});
+})();
