@@ -1,0 +1,83 @@
+/* KA · filme da escultura: a pedra se desfaz em retícula e forma o estado seguinte.
+   A rolagem conduz. Para mudar o filme, mexa em ROTEIRO. Sem bibliotecas. */
+(function(){
+  'use strict';
+  var F=document.querySelector('[data-escultura]');if(!F)return;
+  var palco=F.querySelector('.esc__palco'),cv=F.querySelector('canvas'),cenas=[].slice.call(F.querySelectorAll('.esc__cena'));
+  var fontes=F.dataset.imagens.split('|');
+  /* img = estado da pedra (as frações são a passagem). z = aproximação. y = altura na tela. cor = fundo. */
+  var ROTEIRO=[
+    {p:0,  img:0,z:1,   y:0,   cor:[248,247,242]},{p:.13,img:0,z:1.04,y:0,   cor:[248,247,242]},
+    {p:.21,img:0,z:1.42,y:.05, cor:[43,72,101]}, {p:.34,img:0,z:1.5, y:.05, cor:[43,72,101]},
+    {p:.43,img:1,z:1.18,y:0,   cor:[21,37,53]},  {p:.55,img:1,z:1.24,y:0,   cor:[21,37,53]},
+    {p:.64,img:2,z:1.06,y:0,   cor:[21,37,53]},  {p:.77,img:2,z:1.1, y:0,   cor:[21,37,53]},
+    {p:.88,img:3,z:1,   y:0,   cor:[248,247,242]},{p:1,  img:3,z:1.03,y:0,   cor:[248,247,242]}];
+  var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var gl=!calmo&&cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
+  if(!gl){F.classList.add('esc--parado');return;}
+
+  var VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var FS='precision highp float;uniform sampler2D A,B;uniform vec2 tela,org,tam;uniform float t,cel,tempo;'+
+  'float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}'+
+  'vec4 tx(sampler2D s,vec2 q){vec2 u=(q-org)/tam;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec4(0.);return texture2D(s,u);}'+
+  'float idade(vec2 c){vec2 u=((c+.5)*cel-org)/tam;return (t*1.6-(u.y*.62+h(c)*.38))/.3;}'+
+  'vec3 tom(float r){return r<.42?vec3(.847,.435,.165):r<.7?vec3(.55,.765,.86):vec3(.24,.42,.494);}'+
+  'void main(){vec2 px=vec2(gl_FragCoord.x,tela.y-gl_FragCoord.y);vec2 c=floor(px/cel),m=(c+.5)*cel;vec4 o;'+
+  'float a=idade(c);'+
+  'if(t<=0.||a<=0.)o=tx(A,px);else if(t>=1.||a>=1.)o=tx(B,px);'+
+  'else{float r=h(c+3.);o=r>a?tx(A,m):tx(B,m);if(h(c+9.)<.34*sin(a*3.1416))o=vec4(tom(h(c+5.)),1.)*step(.5,max(tx(A,m).a,tx(B,m).a));}'+
+  'if(t>0.&&t<1.&&o.a<.5){for(int i=0;i<9;i++){float j=float(i);vec2 v=vec2((h(vec2(j,1.))-.38)*.75,h(vec2(j,2.))*.5+.05);'+
+  'vec2 s=c-floor(v*t*tela.y/cel);float k=idade(s);if(k>.1&&h(s+j*17.)<.2*(1.-t)*min(1.,k)&&tx(A,(s+.5)*cel).a>.5){'+
+  'vec4 q=tx(A,(s+.5)*cel);o=h(s+j)<.3?vec4(tom(h(s+2.)),1.):q;'+
+  'vec2 f=fract(px/cel);if(f.x>.8||f.y>.8)o=vec4(0.);break;}}}'+
+  'gl_FragColor=o;}';
+  function sh(tp,s){var x=gl.createShader(tp);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x;}
+  var P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(P,'p'),2,gl.FLOAT,false,0,0);
+  var U={};['A','B','tela','org','tam','t','cel','tempo'].forEach(function(n){U[n]=gl.getUniformLocation(P,n);});
+
+  var tex=[],razao=.8;
+  function carrega(i){if(i>=fontes.length)return;var im=new Image();im.onload=function(){
+      var x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+      [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(z){gl.texParameteri(gl.TEXTURE_2D,z[0],z[1]);});
+      tex[i]=x;razao=im.width/im.height;carrega(i+1);};im.src=fontes[i];}
+  carrega(0);
+
+  var W,H,dpr;
+  function mede(){var r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  function suave(t){return t*t*(3-2*t);}
+  function estado(p){var i=0;while(i<ROTEIRO.length-2&&p>ROTEIRO[i+1].p)i++;var a=ROTEIRO[i],b=ROTEIRO[i+1],l=Math.max(0,Math.min(1,(p-a.p)/(b.p-a.p))),t=suave(l),o={};
+    ['z','y'].forEach(function(k){o[k]=a[k]+(b[k]-a[k])*t;});o.img=a.img+(b.img-a.img)*l;o.cor=a.cor.map(function(v,k){return Math.round(v+(b.cor[k]-v)*t);});return o;}
+  function desenha(p,tempo){
+    var e=estado(p),i=Math.min(fontes.length-1,Math.floor(e.img)),t=e.img-i,A=tex[i],B=tex[i+1]||A;
+    palco.style.backgroundColor='rgb('+e.cor+')';if(!A){for(var k=i;k>=0&&!A;k--)A=B=tex[k];if(!A)return;}
+    var fino=W<860,menu=fino?76:92,alt=fino?(H-menu)*.5*(1+(e.z-1)*.55):(H-menu)*.86*e.z,larg=alt*razao;
+    var cx=fino?W*.5:W*.73,cy=(fino?menu+(H-menu)*.29:menu+(H-menu)*.5)+e.y*H+Math.sin(tempo*.7)*3;
+    var d=dpr;gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,A);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,B);
+    gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);gl.uniform2f(U.tela,cv.width,cv.height);gl.uniform2f(U.org,(cx-larg/2)*d,(cy-alt/2)*d);gl.uniform2f(U.tam,larg*d,alt*d);
+    gl.uniform1f(U.t,t);gl.uniform1f(U.cel,Math.round((fino?4:6)*d));gl.uniform1f(U.tempo,tempo);gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  function textos(p){cenas.forEach(function(c){var a=+c.dataset.de,b=+c.dataset.ate,f=.03,o=Math.max(0,Math.min(1,a<=0?1:(p-a)/f,b>=1?1:(b-p)/f));
+    c.style.opacity=o;c.style.visibility=o?'visible':'hidden';c.style.translate='0 '+((p<(a+b)/2?1:-1)*(1-o)*26).toFixed(1)+'px';});}
+
+  var atual=null,ini=0,visivel=true;
+  function quadro(ts){requestAnimationFrame(quadro);if(!visivel&&atual!==null)return;ini=ini||ts;
+    var r=F.getBoundingClientRect(),alvo=Math.max(0,Math.min(1,-r.top/(r.height-H)));
+    atual=atual===null?alvo:atual+(alvo-atual)*.12;if(Math.abs(alvo-atual)<.0002)atual=alvo;desenha(atual,(ts-ini)/1000);textos(atual);}
+  new IntersectionObserver(function(e){visivel=e[0].isIntersecting;document.body.classList.toggle('no-filme',visivel);}).observe(F);
+  mede();addEventListener('resize',mede);requestAnimationFrame(quadro);
+})();
+
+/* Sinais: o que a pessoa marca segue junto na mensagem do WhatsApp */
+(function(){
+  var s=document.querySelector('[data-sinais]');if(!s)return;
+  var bts=[].slice.call(s.querySelectorAll('button')),conta=document.querySelector('[data-conta]'),links=document.querySelectorAll('[data-whats]');
+  function att(){var m=bts.filter(function(b){return b.getAttribute('aria-pressed')==='true';}).map(function(b){return b.textContent.trim();});
+    conta.innerHTML=m.length?'Você reconheceu <b>'+m.length+(m.length>1?' sinais.':' sinal.')+'</b> '+(m.length>2?'É o momento de olhar para a sua marca.':'Vale uma conversa sobre a sua marca.'):'Toque nos sinais que você reconhece.';
+    var t='Olá, vim pelo site e quero conversar sobre a minha marca com a KA.'+(m.length?'\n\nReconheci estes sinais:\n'+m.map(function(x){return '• '+x;}).join('\n'):'');
+    links.forEach(function(l){l.href='https://wa.me/5551993163333?text='+encodeURIComponent(t);});}
+  bts.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');att();});});
+})();
