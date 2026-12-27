@@ -117,17 +117,6 @@
   mede();addEventListener('resize',mede);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mede);requestAnimationFrame(quadro);
 })();
 
-/* Sinais: o que a pessoa marca segue junto na mensagem do WhatsApp */
-(function(){
-  var s=document.querySelector('[data-sinais]');if(!s)return;
-  var bts=[].slice.call(s.querySelectorAll('button')),conta=document.querySelector('[data-conta]'),links=document.querySelectorAll('[data-whats]');
-  function att(){var m=bts.filter(function(b){return b.getAttribute('aria-pressed')==='true';}).map(function(b){return b.textContent.trim();});
-    conta.innerHTML=m.length?'Você reconheceu <b>'+m.length+(m.length>1?' sinais.':' sinal.')+'</b> '+(m.length>2?'É o momento de olhar para a sua marca.':'Vale uma conversa sobre a sua marca.'):'';
-    var t='Olá, vim pelo site e quero conversar sobre a minha marca com a KA.'+(m.length?'\n\nReconheci estes sinais:\n'+m.map(function(x){return '• '+x;}).join('\n'):'');
-    links.forEach(function(l){l.href='https://wa.me/5551993163333?text='+encodeURIComponent(t);});}
-  bts.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');att();});});
-})();
-
 /* cases: o fundo assume a cor da marca que está no meio da tela */
 (function(){
   var s=document.querySelector('[data-casos]');if(!s||!('IntersectionObserver' in window))return;
@@ -168,4 +157,21 @@
     e.classList.toggle('acesa',b.top+b.height/2<h*.72);});}
   function s(){if(!pede){pede=true;requestAnimationFrame(p);}}
   addEventListener('scroll',s,{passive:true});addEventListener('resize',s);p();
+})();
+
+/* Logos: acendem um a um, da esquerda para a direita, linha por linha */
+(function(){
+  var g=document.querySelector('.empresas .logos');if(!g)return;var l=[].slice.call(g.querySelectorAll('img')),pede=false;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){l.forEach(function(e){e.classList.add('acesa');});return;}
+  function p(){pede=false;var c=getComputedStyle(g).gridTemplateColumns.split(' ').length,b=g.getBoundingClientRect(),n=Math.ceil(l.length/c),h=b.height/n,y=innerHeight*.74-b.top;
+    l.forEach(function(e,i){e.classList.toggle('acesa',y>=(Math.floor(i/c)+(i%c)/c+.25)*h);});}
+  function s(){if(!pede){pede=true;requestAnimationFrame(p);}}
+  addEventListener('scroll',s,{passive:true});addEventListener('resize',s);p();
+})();
+
+/* Depoimentos: a seta de voltar só aparece depois do primeiro */
+(function(){
+  var d=document.querySelector('.depo-palco');if(!d)return;var t=d.querySelector('.depo'),a=d.querySelector('[data-dir="-1"]'),z=d.querySelector('[data-dir="1"]');
+  function v(){a.hidden=t.scrollLeft<20;z.hidden=t.scrollLeft>t.scrollWidth-t.clientWidth-20;}
+  t.addEventListener('scroll',v,{passive:true});addEventListener('resize',v);v();
 })();

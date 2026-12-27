@@ -57,31 +57,31 @@
 .ka-junto{white-space:nowrap}
 .metodo__lista b{display:block;font-size:clamp(54px,6vw,92px);font-weight:200;line-height:1;color:var(--laranja)}
 .metodo__lista p{font-size:clamp(20px,2.3vw,34px);font-weight:300;line-height:1.2;color:var(--claro);text-wrap:balance;margin-top:8px}
-/* sinais */
-.quem .titulo b{color:var(--marinho);display:block}.quem__txt p{text-wrap:balance}
-.sinais .titulo b,.convite .titulo b{color:var(--laranja-marinho)}
-.sinais__grade{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-.sinais button{font:inherit;font-size:20px;line-height:1.35;text-align:left;text-wrap:balance;color:var(--claro);background:var(--marinho);border:1.5px solid transparent;border-radius:var(--raio-card);padding:26px 26px 26px 66px;min-height:112px;position:relative;cursor:pointer;transition:background-color .2s}
-.sinais button::before{content:"";position:absolute;left:24px;top:28px;width:24px;height:24px;border:1.5px solid var(--claro-3);border-radius:6px}
-.sinais button[aria-pressed=true]{background:var(--essencia);font-weight:400}
-.sinais button[aria-pressed=true]::before{background:var(--laranja);border-color:var(--laranja)}
-.sinais button[aria-pressed=true]::after{content:"";position:absolute;left:30px;top:34px;width:13px;height:7px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg)}
-.sinais button:hover{border-color:var(--claro-3)}
-.sinais .lead{margin-top:16px}.sinais__fim p:empty{display:none}.sinais__fim{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:32px;font-size:20px}
+/* quem conduz: as duas linhas do título terminam juntas */
+.quem .titulo{white-space:nowrap}.quem .titulo b{color:var(--marinho);display:block;font-size:1.38em;line-height:1}.quem__txt p{text-wrap:balance}
+/* agora é a sua vez */
+.vez .titulo b,.convite .titulo b{color:var(--laranja-marinho)}
+.vez__pergunta{font-size:clamp(25px,2.9vw,42px);font-weight:300;line-height:1.2;text-wrap:balance;max-width:720px;margin-top:18px}.vez .lead{text-wrap:balance;max-width:520px;margin-top:18px}.vez .botoes{margin-top:30px}
 /* serviços */
 .serv .titulo{max-width:900px;font-size:clamp(34px,4.4vw,60px)}.serv .titulo b{color:var(--laranja)}.serv .lead{max-width:620px;margin-top:18px}
+.acesa .obra__img::before{opacity:.36}.acesa .obra__img img{filter:brightness(.98);animation-name:acende-leve}
+@keyframes acende-leve{0%{filter:brightness(.5) saturate(.55)}45%{filter:brightness(1.14)}100%{filter:brightness(.98)}}
 .serv{padding-bottom:clamp(64px,8vw,120px)}
-.obra{display:block;position:relative;color:var(--claro);overflow-x:clip;background:var(--marinho)}.obra--2{background:var(--essencia)}.obra--3{background:var(--azul-3)}
+.obra{display:block;position:relative;color:var(--claro);overflow-x:clip;background:var(--marinho)}.obra--2{background:var(--azul-2)}.obra--3{background:var(--azul-3)}
 .obra .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center;min-height:min(92vh,760px);padding-top:70px;padding-bottom:70px}
-.obra--2 .obra__img{order:2}.obra__img{display:grid;place-items:center}.obra__img img{height:min(66vh,540px);width:auto;max-width:100%;object-fit:contain;will-change:transform}
-.obra__txt b{display:block;font-size:clamp(96px,13vw,210px);font-weight:200;line-height:.86;color:var(--laranja)}.obra--2 .obra__txt b{color:var(--laranja-claro)}
+.obra--2 .obra__img{order:2}.obra__img{display:grid;place-items:center}.obra__img img{height:min(56vh,460px);width:auto;max-width:100%;object-fit:contain;will-change:transform}
+.obra__txt b{display:block;font-size:clamp(96px,13vw,210px);font-weight:200;line-height:.86;color:var(--laranja)}
 .obra h3{font-size:clamp(30px,3.6vw,54px);font-weight:300;line-height:1.1;text-wrap:balance;margin-top:18px}.obra p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;color:var(--claro);text-wrap:balance;margin-top:16px;max-width:480px}.obra strong{font-weight:600}
 .obra__ir{display:inline-flex;gap:12px;align-items:center;margin-top:28px;font-size:18px;font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:6px}.obra__ir i{font-style:normal;transition:transform .25s}.obra:hover .obra__ir i{transform:translateX(8px)}
 /* logos com o mesmo peso visual e mais respiro */
 .empresas .logos{gap:clamp(44px,5vw,72px) clamp(36px,5vw,80px);max-width:1040px}.empresas .logos img{height:auto;width:calc(var(--l)*1.3px);max-width:100%}
+/* os logos acendem um a um, conforme a página passa */
+.empresas .logos img,.empresas .logos img:hover{filter:grayscale(1);opacity:.38;transition:opacity .5s ease}.empresas .logos img.acesa{opacity:1;animation:logo-acende 1s ease-out}
+@keyframes logo-acende{0%{transform:none;filter:grayscale(1) drop-shadow(0 0 0 rgba(216,111,42,0))}40%{transform:scale(1.13);filter:grayscale(1) drop-shadow(0 0 13px rgba(216,111,42,.75))}100%{transform:none;filter:grayscale(1) drop-shadow(0 0 0 rgba(216,111,42,0))}}
+@media(prefers-reduced-motion:reduce){.empresas .logos img.acesa{animation:none}}
 /* rodapé em outro tom, base centralizada */
 .rodape ul{gap:5px}.rodape h4{margin-bottom:10px}
-.rodape{background:var(--azul-3)}.rodape__base{flex-direction:column;align-items:center;text-align:center;gap:2px;line-height:1.35;color:var(--claro-2)}
+.rodape{background:var(--azul-3)}.rodape__grade{grid-template-columns:repeat(3,1fr)}.rodape__base{flex-direction:column;align-items:center;text-align:center;gap:2px;line-height:1.35;color:var(--claro-2)}
 /* convite */
 .convite .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}.convite img{height:min(72vh,620px);width:auto;margin:auto}.convite .botoes{margin-top:28px}.convite .lead{color:var(--claro-2)}
 /* cases, um embaixo do outro; o fundo assume a cor de cada marca */
@@ -91,12 +91,17 @@
 .caso__img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .8s ease}.caso:hover img{transform:scale(1.03)}
 .caso__pe{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:baseline;padding-top:20px}.caso__pe b{font-size:clamp(23px,2.6vw,34px);line-height:1.15}.caso__pe span{color:var(--claro);font-size:18px}.caso__pe i{font-style:normal;font-size:26px;transition:transform .25s}.caso:hover i{transform:translateX(8px)}
 .casos__ver{text-align:center;margin-top:clamp(44px,6vw,80px)}.casos__ver .botao{background:var(--papel);color:var(--marinho);border-color:var(--papel)}
+/* setas no meio da altura dos depoimentos */
+.depo-secao .cabeca .rotulo{margin-bottom:6px}
+.depo-palco{position:relative}.depo-palco .depo__nav{margin:0}
+.depo-palco .depo__nav button{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;background:var(--laranja);border-color:var(--laranja);color:var(--papel);box-shadow:0 8px 22px rgba(21,37,53,.22);z-index:2}.depo-palco .depo__nav button:hover{background:var(--laranja-escuro)}
+.depo-palco [data-dir="-1"]{left:-26px}.depo-palco [data-dir="1"]{right:-36px}.depo-palco button[hidden]{display:none}
 /* depoimentos do Google */
 .depo__nota{display:block;margin-top:6px}.depo__nota i{font-style:normal;color:var(--laranja);letter-spacing:.08em}
 .depo__item--curto blockquote{font-size:23px;line-height:1.45}
 @media(max-width:859px){
  .esc__pontos{right:4px;top:36%}
- .caso__pe{grid-template-columns:1fr auto;gap:2px 16px;padding-top:14px}.caso__pe span{grid-row:2;font-size:17px}.caso__pe i{grid-row:1/3;grid-column:2;align-self:center}.caso__img{border-radius:12px}.depo__item{padding:26px}.depo__item blockquote{font-size:17px}.depo__item--curto blockquote{font-size:21px}
+ .caso__pe{grid-template-columns:1fr auto;gap:2px 16px;padding-top:14px}.caso__pe span{grid-row:2;font-size:17px}.caso__pe i{grid-row:1/3;grid-column:2;align-self:center}.caso__img{border-radius:12px}.depo-palco .depo__nav button{width:46px;height:46px;margin-top:-23px}.depo-palco .depo__nav [data-dir="-1"]{left:-20px;width:40px;height:40px;margin-top:-20px}.depo-palco [data-dir="1"]{right:auto;left:calc(84vw - 23px)}.depo__item{padding:26px}.depo__item blockquote{font-size:17px}.depo__item--curto blockquote{font-size:21px}
 
  /* celular: abertura só com a pergunta, cena final em laranja, menu em gelo com traços pretos */
  .esc__cena:first-of-type .lead,.esc__cena:first-of-type .botoes{display:none}
@@ -118,9 +123,7 @@
  .esc .titulo{font-size:34px;margin-bottom:12px}.esc .titulo--solto{font-size:29px}.esc .lead{font-size:17px;line-height:1.45}.esc .botoes{margin-top:18px}
  .esc .esc__cena[data-de=".63"] .titulo{font-size:clamp(28px,8.2vw,34px)}
  .esc__pilares{gap:8px}.esc__pilares div{grid-template-columns:90px 1fr;gap:12px;padding-top:8px}.esc__pilares dt{font-size:18px}.esc__pilares dd{font-size:16px}
- .sinais__grade{grid-template-columns:1fr;gap:10px;margin-top:28px}.sinais button{min-height:0;font-size:18px;padding:20px 20px 20px 60px}.sinais button::before{left:20px;top:20px}.sinais button[aria-pressed=true]::after{left:26px;top:26px}
- .sinais__fim{flex-direction:column;align-items:flex-start}
- .obra .wrap{grid-template-columns:1fr;gap:26px;min-height:0;padding-top:56px;padding-bottom:60px}.obra--2 .obra__img{order:0}.obra__img img{height:min(44svh,350px)}.obra__txt b{font-size:88px}.obra h3{margin-top:10px}
+ .obra .wrap{grid-template-columns:1fr;gap:26px;min-height:0;padding-top:56px;padding-bottom:60px}.obra--2 .obra__img{order:0}.obra__img img{height:min(37svh,295px)}.obra__txt b{font-size:88px}.obra h3{margin-top:10px}
  .empresas .logos{gap:46px 40px;max-width:330px}.empresas .logos img{height:auto;width:calc(var(--l)*1px);max-width:100%}
  .convite .wrap{grid-template-columns:1fr}.convite img{height:46vh;order:-1}
 }
@@ -179,7 +182,7 @@ main>.secao{overflow:visible;overflow-x:clip}
       </li>
       <li><a href="/cases">Cases</a></li>
     </ul>
-    <a class="botao botao--laranja topo__cta" href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA." target="_blank" rel="noopener">Fale conosco</a>
+    <a class="botao botao--laranja topo__cta" href="/projetodeposicionamento">Fale conosco</a>
   </nav>
   <button class="topo__abrir" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
@@ -191,7 +194,7 @@ main>.secao{overflow:visible;overflow-x:clip}
   <a href="/direcao">Direção de <b>Marca</b></a>
   <a href="/ia"><b>IA</b> para Marcas</a>
   <a href="/cases">Cases</a>
-  <a class="botao botao--laranja" href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA." target="_blank" rel="noopener">Fale conosco</a>
+  <a class="botao botao--laranja" href="/projetodeposicionamento">Fale conosco</a>
 </div>
 <!-- /KA:TOPO -->
 
@@ -202,7 +205,7 @@ main>.secao{overflow:visible;overflow-x:clip}
     <div class="esc__cena esc__cena--clara" data-de="0" data-ate=".14">
       <h1 class="titulo">Seu cliente percebe o que <b>diferencia a sua marca?</b></h1>
       <p class="lead">Posicionamento e reposicionamento de marcas, com Inteligência Artificial aplicada ao seu negócio.</p>
-      <div class="botoes"><a class="botao botao--laranja" data-whats href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA." target="_blank" rel="noopener">Vamos posicionar a sua marca?</a></div><img class="esc__par" src="/images/escultura/1-pedra.webp" alt="Bloco de pedra bruta" loading="lazy">
+      <div class="botoes"><a class="botao botao--laranja" href="/projetodeposicionamento">Vamos posicionar a sua marca?</a></div><img class="esc__par" src="/images/escultura/1-pedra.webp" alt="Bloco de pedra bruta" loading="lazy">
     </div>
     <div class="esc__cena" data-de=".205" data-ate=".345">
       <h2 class="titulo">Não somos <b>uma agência.</b></h2>
@@ -284,13 +287,13 @@ main>.secao{overflow:visible;overflow-x:clip}
   <a class="obra obra--3" href="/ia"><div class="wrap"><span class="obra__img"><img src="/images/escultura/servico-3.webp" alt="" loading="lazy"></span><div class="obra__txt"><b>3</b><h3>Ferramentas de Inteligência Artificial aplicadas a marcas</h3><p><strong>Ferramentas personalizadas,</strong> criadas sob medida para a sua empresa e treinadas com a estratégia da sua marca.</p><span class="obra__ir">Quero conhecer <i aria-hidden="true">→</i></span></div></div></a>
 </div>
 <!-- DEPOIMENTOS -->
-<section class="secao secao--papel-2" data-depo>
+<section class="secao secao--papel-2 depo-secao" data-depo>
   <div class="wrap">
     <div class="cabeca surge">
       <span class="rotulo">Depoimentos</span>
       <h2 class="titulo titulo--m">O que dizem <b>sobre nós</b></h2>
     </div>
-    <div class="depo">
+    <div class="depo-palco"><div class="depo">
       <figure class="depo__item"><blockquote>Quando procuramos a Kelly, nós já tínhamos uma identidade visual definida. O que estava faltando era clareza sobre como comunicar a essência da Bauer &amp; Machado Advogadas. (...) Hoje, produzir conteúdo, escrever textos, apresentar nossos serviços e até tomar decisões sobre comunicação ficou muito mais fácil, porque existe uma direção clara. A nossa marca passou a ter uma voz, e isso faz toda a diferença.</blockquote><figcaption class="depo__quem"><b>Natália Colling Machado</b><span>Bauer &amp; Machado Advogadas</span><span class="depo__nota"><i aria-label="5 estrelas">★★★★★</i> Avaliação no Google</span></figcaption></figure>
       <figure class="depo__item"><blockquote>O trabalho foi conduzido de maneira clara e objetiva e com um resultado final fantástico. Sermos conduzidos nesse processo foi muito valioso para refletirmos sobre inúmeros pontos importantes da empresa e que nos afazeres diários podem ser negligenciados. Depois de 20 anos de trajetória foi recompensador enxergarmos tudo o que nos trouxe até aqui e qual rumo deveremos seguir daqui pra frente!</blockquote><figcaption class="depo__quem"><b>Daniel Candido Haddad</b><span>SABRE</span><span class="depo__nota"><i aria-label="5 estrelas">★★★★★</i> Avaliação no Google</span></figcaption></figure>
       <figure class="depo__item"><blockquote>A Kelly é um excelente profissional! Conduz o processo com clareza, respeitando a essência da empresa e das pessoas! Os projetos são de fato a alma da marca, como ela mesmo fala! Eu super indico, e tenho certeza que fará total diferença na tua empresa!</blockquote><figcaption class="depo__quem"><b>Eveline Pinheiro</b><span class="depo__nota"><i aria-label="5 estrelas">★★★★★</i> Avaliação no Google</span></figcaption></figure>
@@ -309,19 +312,19 @@ main>.secao{overflow:visible;overflow-x:clip}
       <figure class="depo__item"><blockquote>Extremamente cordial, com bastante conhecimento e cheia de proatividade. Personaliza a mentoria de acordo com as necessidades da marca. Ótima em todos os sentidos!</blockquote><figcaption class="depo__quem"><b>Francisco Oliveira</b><span>Designer Floral, Flowers By Francis, New Jersey, EUA</span></figcaption></figure>
       <figure class="depo__item"><blockquote>Estou amando todo o processo e tudo que tem surgido com ele. Obrigada Kelly, por todo carinho e atenção. Tu é incrível!</blockquote><figcaption class="depo__quem"><b>Robertha Silveira</b><span>Arquiteta, Ser Arquitetura e Alma</span></figcaption></figure>
     </div>
-    <div class="depo__nav"><button type="button" data-dir="-1" aria-label="Depoimento anterior">←</button><button type="button" data-dir="1" aria-label="Próximo depoimento">→</button></div>
+    <div class="depo__nav"><button type="button" data-dir="-1" aria-label="Depoimento anterior">←</button><button type="button" data-dir="1" aria-label="Próximo depoimento">→</button></div></div>
   </div>
 </section>
-<section class="secao secao--azul-2 sinais" id="sinais"><div class="wrap">
-  <h2 class="titulo titulo--m">É o momento de posicionar <b>a sua marca?</b></h2>
-  <p class="lead">Toque nos sinais que você reconhece.</p>
-  <div class="sinais__grade" data-sinais><button type="button" aria-pressed="false">Minha empresa cresceu, mas a marca ficou para trás.</button><button type="button" aria-pressed="false">O cliente me compara só por preço.</button><button type="button" aria-pressed="false">Minha comunicação não mostra a qualidade do que entrego.</button><button type="button" aria-pressed="false">Cada funcionário explica a empresa de um jeito.</button><button type="button" aria-pressed="false">Minha marca se parece com a concorrência.</button><button type="button" aria-pressed="false">Tudo depende de mim para ser explicado.</button></div>
-  <div class="sinais__fim"><p data-conta aria-live="polite"></p><a class="botao botao--laranja" data-whats href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA." target="_blank" rel="noopener">Fale conosco</a></div>
+<section class="secao secao--azul-2 vez" id="sua-vez"><div class="wrap">
+  <h2 class="titulo">Agora é <b>a sua vez.</b></h2>
+  <p class="vez__pergunta">É o momento de posicionar ou reposicionar a sua marca?</p>
+  <p class="lead">Responda a um questionário rápido e a nossa equipe entra em contato com você.</p>
+  <div class="botoes"><a class="botao botao--laranja" href="/projetodeposicionamento">Responder agora</a></div>
 </div></section>
 <!-- CTA FINAL -->
 <section class="secao secao--marinho convite"><div class="wrap">
   <div><h2 class="titulo">Vamos posicionar <b>a sua marca?</b></h2><p class="lead">O valor já está aí dentro. Falta o mercado enxergar.</p>
-  <div class="botoes"><a class="botao botao--laranja" data-whats href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA." target="_blank" rel="noopener">Fale conosco</a></div></div>
+  <div class="botoes"><a class="botao botao--laranja" href="/projetodeposicionamento">Fale conosco</a></div></div>
   <img src="/images/escultura/2-luz.webp" alt="" loading="lazy">
 </div></section>
 
@@ -332,9 +335,6 @@ main>.secao{overflow:visible;overflow-x:clip}
 <footer class="rodape">
   <div class="wrap">
     <div class="rodape__grade">
-      <div class="rodape__marca">
-        <span class="marca-ka marca-ka--rodape"><img src="/images/raio-x-marca/ka-logo-horizontal-papel.svg" alt="KA | Inteligência para Marcas" width="206" height="40"><span class="marca-ka__desc">Escritório de branding</span></span>
-      </div>
       <div><h4>Serviços</h4><ul><li><a href="/programa">Projeto de Posicionamento</a></li><li><a href="/direcao">Direção de Marca</a></li><li><a href="/ia">IA para Marcas</a></li></ul></div>
       <div><h4>A KA</h4><ul><li><a href="/sobre">Sobre</a></li><li><a href="/cases">Cases</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/5551993163333" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://instagram.com/kellyalbert.brand" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@kellyalbertbr" target="_blank" rel="noopener">TikTok</a></li></ul></div>
