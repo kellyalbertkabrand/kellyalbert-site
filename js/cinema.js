@@ -184,7 +184,7 @@
 /* Vitrine de cases: o cartão do centro acende e tinge o ambiente */
 (function(){
   var v=document.querySelector('[data-vitrine]');if(!v)return;
-  var tr=v.querySelector('.vit__trilho'),it=[].slice.call(tr.children),nome=v.querySelector('[data-mostra=nome]'),seg=v.querySelector('[data-mostra=seg]'),link=v.querySelector('[data-link]');
+  var tr=v.querySelector('.vit__trilho'),it=[].slice.call(tr.children),palavra=v.querySelector('[data-mostra=palavra]'),nome=v.querySelector('[data-mostra=nome]'),seg=v.querySelector('[data-mostra=seg]'),link=v.querySelector('[data-link]');
   var atual=-1,pede=false,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function centro(i){return it[i].offsetLeft+it[i].offsetWidth/2-tr.clientWidth/2;}
   function pinta(){pede=false;var m=0,md=1e9;
@@ -192,7 +192,7 @@
       if(Math.abs(d)<md){md=Math.abs(d);m=i;}var k=Math.max(-2,Math.min(2,d)),f=e.firstElementChild;
       if(!calmo)f.style.transform='perspective(1100px) rotateY('+(-k*24).toFixed(2)+'deg) scale('+(1-Math.min(1,Math.abs(k))*.16).toFixed(3)+')';
       f.style.setProperty('--sombra',Math.min(.62,Math.abs(k)*.62).toFixed(3));});
-    if(m!==atual){atual=m;var d=it[m].dataset;v.style.backgroundColor=d.cor;nome.textContent=d.nome;seg.textContent=d.segmento;link.href=it[m].querySelector('a').href;}}
+    if(m!==atual){atual=m;var d=it[m].dataset;v.style.backgroundColor=d.cor;nome.textContent=d.nome;palavra.textContent=d.palavra;palavra.style.fontSize='min(21vw,250px,'+(136/d.palavra.length).toFixed(1)+'vw)';seg.textContent=d.segmento;link.href=it[m].querySelector('a').href;}}
   function vai(i){tr.scrollTo({left:centro(Math.max(0,Math.min(it.length-1,i))),behavior:calmo?'auto':'smooth'});}
   tr.addEventListener('scroll',function(){if(!pede){pede=true;requestAnimationFrame(pinta);}},{passive:true});
   v.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){vai(atual+Number(b.dataset.dir));});});
@@ -206,4 +206,16 @@
   function c(){var r=f.getBoundingClientRect(),h=innerHeight,p=Math.max(0,Math.min(1,(h-r.top)/(h*.85)));p=1-Math.pow(1-p,2);
     f.style.clipPath='inset('+((1-p)*26)+'% '+((1-p)*30)+'% round '+((1-p)*28)+'px)';f.firstElementChild.style.transform='scale('+(1.25-.25*p)+')';}
   addEventListener('scroll',c,{passive:true});addEventListener('resize',c);c();
+})();
+
+/* Costura: a borda de pixels da água se repete na chegada de cada seção */
+(function(){
+  var P=4,C=300,L=12,c=document.createElement('canvas');c.width=C*P;c.height=L*P;var x=c.getContext('2d'),s=11;
+  function r(){s=(s*16807)%2147483647;return s/2147483647;}
+  for(var i=0;i<C;i++)for(var j=0;j<L;j++){
+    var o=Math.sin(i/C*6.2832*3)*1.6+Math.sin(i/C*6.2832*5)*1.2,k=(j+o)/(L-1);
+    if(j===L-1||r()<k*k*k*1.15)x.fillRect(i*P,j*P,k>.9?P:P-1,k>.9?P:P-1);}
+  document.documentElement.style.setProperty('--mascara','url('+c.toDataURL()+')');
+  document.querySelectorAll('.vit,.quem,.pilha article,main>.secao').forEach(function(e){
+    var d=document.createElement('div');d.className='costura';d.setAttribute('aria-hidden','true');e.appendChild(d);});
 })();

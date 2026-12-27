@@ -20,6 +20,10 @@ Sempre que qualquer texto quebrar em 2, 3 ou mais linhas (site, post, capa, slid
 
 Quando uma palavra ou trecho tem cor de destaque (em site, post, capa, slide, card, vinheta), a pontuação que vem logo depois dela (ponto, vírgula, exclamação, interrogação) fica na mesma cor do destaque. Nunca a palavra colorida e o ponto na cor do texto. Detalhe no item 12 de "Princípios" do `INICIO-DE-CHAT-KA.md`.
 
+## Site cinematográfico (padrão guardado)
+
+Quando a Kelly pedir "site cinematográfico", seguir `.claude/skills/site-cinematografico-ka/SKILL.md`: a rolagem conduz um filme com um único protagonista que se transforma. Exemplo da KA em `/home-cinema/` (código em `js/cinema.js`).
+
 ## Frentes ativas
 
 ### 1. Site `kellyalbert.com.br`

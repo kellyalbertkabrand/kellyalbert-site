@@ -46,9 +46,9 @@
 .cin__role{position:absolute;left:max(var(--margem),calc((100vw - var(--largura))/2 + var(--margem)));bottom:26px;font-size:15px;color:var(--claro);background:var(--marinho);padding:8px 18px;border-radius:100px;white-space:nowrap}
 .vit{background:#3B1466;color:var(--claro);padding:clamp(64px,9vw,120px) 0;transition:background-color .7s ease;overflow:hidden}
 .vit .titulo{margin:0 auto;text-align:center}.vit .titulo b{color:inherit}
-.vit__trilho{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:clamp(28px,4vw,52px) calc(50% - min(29vw,400px,44vh));list-style:none;position:relative}
+.vit__trilho{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:clamp(28px,4vw,52px) calc(50% - min(27vw,380px,38vh));list-style:none;position:relative}
 .vit__trilho::-webkit-scrollbar{display:none}
-.vit__trilho li{flex:0 0 min(58vw,800px,88vh);scroll-snap-align:center;min-width:0}
+.vit__trilho li{flex:0 0 min(54vw,760px,76vh);scroll-snap-align:center;min-width:0}
 .vit__trilho a{display:block;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(5,10,16,.35);will-change:transform}
 .vit__trilho a::after{content:"";position:absolute;inset:0;background:rgb(8,12,18);opacity:var(--sombra,0)}
 .vit__trilho img{width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -94,6 +94,15 @@
 .cin--parado .cin__meio,.cin--parado .cam,.cin--parado .cams,.cin--parado .cin__fim{position:static;transform:none;margin-bottom:24px}
 .cin--parado .cin__logo{position:relative;top:0;opacity:1;transform:translateX(-50%)}
 .cin--parado .cin__marca,.cin--parado .cin__role{display:none}
+/* costura entre as seções: a borda de retícula da água se repete na página toda */
+.costura{position:absolute;left:0;right:0;top:-47px;height:48px;background-color:inherit;-webkit-mask:var(--mascara) 0 0/auto 48px repeat-x;mask:var(--mascara) 0 0/auto 48px repeat-x;pointer-events:none;z-index:3}
+.vit,.quem,.pilha article{position:relative}.pilha article{position:sticky}
+main>.secao{overflow:visible;overflow-x:clip}
+.vit{overflow:visible;overflow-x:clip}
+/* palavra gigante atrás do cartão */
+.vit__palavra{display:flex;align-items:flex-end;justify-content:center;height:clamp(84px,13vw,170px);font-weight:800;line-height:.74;letter-spacing:-.03em;white-space:nowrap;text-transform:uppercase;color:var(--papel);margin-top:18px}
+.vit__palavra span{transform:translateY(.24em)}
+.vit__trilho{padding-top:0!important;z-index:2}
 </style>
 </head>
 <body>
@@ -167,14 +176,15 @@
 </section>
 <section class="vit" data-vitrine>
   <h2 class="titulo titulo--m">Cada marca <b>tem o seu mundo.</b></h2>
+  <div class="vit__palavra" aria-hidden="true"><span data-mostra="palavra">BPS</span></div>
   <ul class="vit__trilho" tabindex="0" aria-label="Cases da KA">
-      <li data-nome="SABRE Odonto" data-segmento="Clínica Odontológica" data-cor="#4A4237"><a href="/casesabre" aria-label="Case SABRE Odonto"><img src="/images/sabre/cover.jpg" alt="Capa do case SABRE Odonto" loading="lazy"></a></li>
-      <li data-nome="BPS School" data-segmento="Escola de Inglês" data-cor="#3B1466"><a href="/casebps" aria-label="Case BPS School"><img src="/images/bps/cover.jpg" alt="Capa do case BPS School" loading="lazy"></a></li>
-      <li data-nome="Shapes" data-segmento="Estúdio de Design Autoral" data-cor="#806408"><a href="/caseshapes" aria-label="Case Shapes"><img src="/images/shapes/cover.jpg" alt="Capa do case Shapes" loading="lazy"></a></li>
-      <li data-nome="Amor de Bicho" data-segmento="Hospital Veterinário" data-cor="#3E4F63"><a href="/caseamordebicho" aria-label="Case Amor de Bicho"><img src="/images/amordebicho/cover.jpg" alt="Capa do case Amor de Bicho" loading="lazy"></a></li>
-      <li data-nome="YUFIL" data-segmento="Indústria de Cosméticos" data-cor="#4C6B53"><a href="/caseyufil" aria-label="Case YUFIL"><img src="/images/yufil/cover.jpg" alt="Capa do case YUFIL" loading="lazy"></a></li>
-      <li data-nome="ComfortFlex" data-segmento="Indústria de Calçados" data-cor="#5E4C8C"><a href="/casecomfortflex" aria-label="Case ComfortFlex"><img src="/images/comfortflex/cover.jpg" alt="Capa do case ComfortFlex" loading="lazy"></a></li>
-      <li data-nome="Suvinil Pintou Parceria" data-segmento="Indústria de Tintas" data-cor="#A84800"><a href="/casesuvinil" aria-label="Case Suvinil Pintou Parceria"><img src="/images/suvinil/cover.jpg" alt="Capa do case Suvinil Pintou Parceria" loading="lazy"></a></li>
+      <li data-nome="SABRE Odonto" data-segmento="Clínica Odontológica" data-cor="#4A4237" data-palavra="Sabre"><a href="/casesabre" aria-label="Case SABRE Odonto"><img src="/images/sabre/cover.jpg" alt="Capa do case SABRE Odonto" loading="lazy"></a></li>
+      <li data-nome="BPS School" data-segmento="Escola de Inglês" data-cor="#3B1466" data-palavra="BPS"><a href="/casebps" aria-label="Case BPS School"><img src="/images/bps/cover.jpg" alt="Capa do case BPS School" loading="lazy"></a></li>
+      <li data-nome="Shapes" data-segmento="Estúdio de Design Autoral" data-cor="#806408" data-palavra="Shapes"><a href="/caseshapes" aria-label="Case Shapes"><img src="/images/shapes/cover.jpg" alt="Capa do case Shapes" loading="lazy"></a></li>
+      <li data-nome="Amor de Bicho" data-segmento="Hospital Veterinário" data-cor="#3E4F63" data-palavra="Amor de Bicho"><a href="/caseamordebicho" aria-label="Case Amor de Bicho"><img src="/images/amordebicho/cover.jpg" alt="Capa do case Amor de Bicho" loading="lazy"></a></li>
+      <li data-nome="YUFIL" data-segmento="Indústria de Cosméticos" data-cor="#4C6B53" data-palavra="YUFIL"><a href="/caseyufil" aria-label="Case YUFIL"><img src="/images/yufil/cover.jpg" alt="Capa do case YUFIL" loading="lazy"></a></li>
+      <li data-nome="ComfortFlex" data-segmento="Indústria de Calçados" data-cor="#5E4C8C" data-palavra="ComfortFlex"><a href="/casecomfortflex" aria-label="Case ComfortFlex"><img src="/images/comfortflex/cover.jpg" alt="Capa do case ComfortFlex" loading="lazy"></a></li>
+      <li data-nome="Suvinil Pintou Parceria" data-segmento="Indústria de Tintas" data-cor="#A84800" data-palavra="Suvinil"><a href="/casesuvinil" aria-label="Case Suvinil Pintou Parceria"><img src="/images/suvinil/cover.jpg" alt="Capa do case Suvinil Pintou Parceria" loading="lazy"></a></li>
   </ul>
   <div class="vit__pe"><button type="button" data-dir="-1" aria-label="Case anterior">←</button><div aria-live="polite"><b data-mostra="nome">BPS School</b><span data-mostra="seg">Escola de Inglês</span></div><button type="button" data-dir="1" aria-label="Próximo case">→</button></div>
   <div class="vit__ver"><a class="botao" style="border-color:currentColor" data-link href="/casebps">Conhecer o case</a></div>
