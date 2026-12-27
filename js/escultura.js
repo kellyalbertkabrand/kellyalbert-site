@@ -49,8 +49,8 @@
       tex[i]=x;razao=im.width/im.height;carrega(i+1);};im.src=fontes[i];}
   carrega(0);
 
-  var W,H,dpr,LARANJA=[216,111,42];
-  function mede(){var r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  var W,H,dpr,deitado=false,LARANJA=[216,111,42];
+  function mede(){deitado=matchMedia('(max-height:500px) and (orientation:landscape)').matches;var r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
     /* celular: a pedra ocupa o espaço entre o menu e o texto de cada cena. Acima de 1, ela passa por trás do menu */
     var OCUPA=[.94,1.2,.96,.98,.96];cenas.forEach(function(c,i){var topo=c.offsetTop-10,area=topo-84,a=Math.min(area*OCUPA[i],W*1.35),
       y=OCUPA[i]>1?topo-a/2:84+area/2;[0,1].forEach(function(k){var x=ROTEIRO[2*i+k];x.a=a;x.c=y;});});}
@@ -61,8 +61,8 @@
     var e=estado(p),i=Math.min(fontes.length-1,Math.floor(e.img)),t=e.img-i,A=tex[i],B=tex[i+1]||A;
     var cor=e.cor;if(W<860&&e.img>2)cor=LARANJA.map(function(v,k){return Math.round(21+[0,16,32][k]+(v-21-[0,16,32][k])*suave(e.img-2));});
     palco.style.backgroundColor='rgb('+cor+')';F.style.setProperty('--cena','rgb('+cor+')');if(!A){for(var k=i;k>=0&&!A;k--)A=B=tex[k];if(!A)return;}
-    var fino=W<860,menu=92,alt=fino?e.a:(H-menu)*.86*e.z,larg=alt*razao;
-    var cx=fino?W*.5:W*.73,cy=(fino?e.c:menu+(H-menu)*.5+e.y*H)+Math.sin(tempo*.7)*3;
+    var fino=W<860&&!deitado,menu=deitado?80:92,alt=fino?e.a:(H-menu)*.86*e.z,larg=alt*razao;
+    var cx=fino?W*.5:W*(deitado?.76:.73),cy=(fino?e.c:menu+(H-menu)*.5+e.y*H)+Math.sin(tempo*.7)*3;
     var d=dpr;gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,A);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,B);
     gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);gl.uniform2f(U.tela,cv.width,cv.height);gl.uniform2f(U.org,(cx-larg/2)*d,(cy-alt/2)*d);gl.uniform2f(U.tam,larg*d,alt*d);

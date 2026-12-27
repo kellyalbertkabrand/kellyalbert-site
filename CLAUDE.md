@@ -24,6 +24,10 @@ Quando uma palavra ou trecho tem cor de destaque (em site, post, capa, slide, ca
 
 O nome "KA | Inteligência para Marcas" nunca quebra: o KA fica sempre na mesma linha de "Inteligência para Marcas" (site, post, slide, documento, assinatura). Se não couber, o nome inteiro desce para a linha seguinte ou a fonte diminui. No site, usar `white-space: nowrap` (classe `ka-junto` na home escultura). Detalhe no item 13 de "Princípios" do `INICIO-DE-CHAT-KA.md`.
 
+## Regra fixa de site: todos os formatos e navegadores
+
+Toda página precisa funcionar em computador, tablet, Android e iOS, no Google Chrome, no Safari e nos demais navegadores. Antes de publicar, conferir em pé e deitado: 320, 360, 390, 412, 768, 820, 844x390 (celular deitado), 1024, 1280x640 (notebook baixo), 1366, 1920 e 2560 px. No Safari do iPhone, a barra flutuante deixa ver o que vem depois da tela: a cor da cena tem que continuar atrás dela.
+
 ## Site cinematográfico (padrão guardado)
 
 Quando a Kelly pedir "site cinematográfico", seguir `.claude/skills/site-cinematografico-ka/SKILL.md`: a rolagem conduz um filme com um único protagonista que se transforma. Exemplo da KA em `/home-cinema/` (código em `js/cinema.js`).
