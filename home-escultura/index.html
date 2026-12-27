@@ -24,7 +24,7 @@
 .esc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .esc__cena{position:absolute;top:calc(50% + 46px);left:max(var(--margem),calc((100vw - var(--largura))/2 + var(--margem)));width:min(560px,46vw);transform:translateY(-50%);color:var(--claro);pointer-events:none}
 .esc__cena a{pointer-events:auto}.esc__cena--clara{color:var(--tinta)}
-.esc .titulo{font-size:clamp(38px,4.9vw,70px);margin-bottom:20px}.esc .titulo b{color:var(--laranja)}.esc__cena+.esc__cena .titulo b,.serv .titulo b{display:block;text-wrap:balance}.esc .titulo--solto b{display:inline!important}
+.esc .titulo{font-size:clamp(38px,4.9vw,70px);margin-bottom:20px}.esc .titulo b{color:var(--laranja)}.esc__cena+.esc__cena .titulo b,.serv .titulo b{display:block;text-wrap:balance}.esc .titulo--solto b{display:inline!important}.esc .titulo--solto{font-size:clamp(34px,3.9vw,56px)}
 .esc .lead{color:var(--claro-2);max-width:480px}.esc__cena--clara .lead{color:var(--tinta-2)}
 .esc .botoes{margin-top:28px}.esc__par{display:none}
 .esc__pilares{display:grid;gap:14px;margin-top:4px}.esc__pilares div{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:baseline;padding-top:14px;border-top:1px solid var(--fio-claro)}
@@ -65,16 +65,28 @@
 @media(max-width:859px){
  .esc__pontos{right:4px;top:36%}
  .caso__pe{grid-template-columns:1fr auto;gap:2px 16px;padding-top:14px}.caso__pe span{grid-row:2;font-size:17px}.caso__pe i{grid-row:1/3;grid-column:2;align-self:center}.caso__img{border-radius:12px}.depo__item{padding:26px}.depo__item blockquote{font-size:17px}.depo__item--curto blockquote{font-size:21px}
- .no-filme .whats-flutua{opacity:0;pointer-events:none}.vit .titulo b{display:block}
- .esc__cena{left:var(--margem);right:var(--margem);width:auto;top:auto;bottom:4.5vh;transform:none}
- .esc .titulo{font-size:34px;margin-bottom:12px}.esc .lead{font-size:17px;line-height:1.45}.esc .botoes{margin-top:18px}
+
+ /* celular: abertura só com a pergunta, cena final em laranja, menu em gelo com traços pretos */
+ .esc__cena:first-of-type .lead,.esc__cena:first-of-type .botoes{display:none}
+ .topo__abrir{background:var(--papel-3)}.topo__abrir span{background:#000}
+ .esc__pontos button{width:28px;height:24px}.esc__pontos button::before{width:5px;height:5px}.esc__pontos button[aria-current=true]::before{height:13px;border-radius:3px}
+ .no-fim .esc__pontos{color:var(--claro)}.no-fim .esc__pontos button[aria-current=true]::before{background:var(--papel)}
+ .no-fim .quem>.costura{display:block}
+ .esc__cena[data-ate="1"],.esc__cena[data-ate="1"] .lead,.esc__cena[data-ate="1"] .titulo b{color:var(--papel)}.esc__cena[data-ate="1"] .lead{font-size:19px;font-weight:500}
+ .esc--parado .esc__cena[data-ate="1"]{background:var(--laranja)}
+ .quem__txt{padding-bottom:8px}.empresas{padding-top:40px}
+ .rodape__grade{text-align:left;grid-template-columns:1fr;gap:32px}.rodape__marca{align-items:flex-start}.rodape__base{align-items:flex-start;text-align:left}.marca-ka--rodape{--h:28px;margin-bottom:0}
+.vit .titulo b{display:block}
+ .esc__cena{left:var(--margem);right:var(--margem);width:auto;top:auto;bottom:9svh;transform:none}.esc__cena:first-of-type{bottom:6svh}.esc__cena[data-ate="1"]{bottom:14svh}.esc__tres{margin-bottom:10px}
+ .esc .titulo{font-size:34px;margin-bottom:12px}.esc .titulo--solto{font-size:29px}.esc .lead{font-size:17px;line-height:1.45}.esc .botoes{margin-top:18px}
+ .esc .esc__cena[data-de=".63"] .titulo{font-size:clamp(28px,8.2vw,34px)}
  .esc__pilares{gap:8px}.esc__pilares div{grid-template-columns:90px 1fr;gap:12px;padding-top:8px}.esc__pilares dt{font-size:18px}.esc__pilares dd{font-size:16px}
  .sinais__grade{grid-template-columns:1fr;gap:10px;margin-top:28px}.sinais button{min-height:0;font-size:18px;padding:20px 20px 20px 60px}.sinais button::before{left:20px;top:20px}.sinais button[aria-pressed=true]::after{left:26px;top:26px}
  .sinais__fim{flex-direction:column;align-items:flex-start}
  .serv__lista a{grid-template-columns:1fr 32px;gap:6px 16px;padding:24px 0}.serv__lista p{grid-row:2}.serv__lista span{grid-row:1/3;grid-column:2}
  .convite .wrap{grid-template-columns:1fr}.convite img{height:46vh}
 }
-@media(min-width:600px) and (max-width:859px){.esc .titulo{font-size:54px}.esc .lead,.esc__pilares dd{font-size:21px}.esc__pilares dt{font-size:23px}.esc__pilares div{grid-template-columns:130px 1fr}.esc .botao{align-self:flex-start}}
+@media(min-width:600px) and (max-width:859px){.esc .titulo{font-size:54px}.esc .titulo--solto{font-size:46px}.esc .esc__cena[data-de=".63"] .titulo{font-size:54px}.esc .lead,.esc__pilares dd{font-size:21px}.esc__pilares dt{font-size:23px}.esc__pilares div{grid-template-columns:130px 1fr}.esc .botao{align-self:flex-start}}
 .vit{background:#3B1466;color:var(--claro);padding:clamp(64px,9vw,120px) 0;transition:background-color .7s ease;overflow:hidden}
 .vit .titulo{margin:0 auto;text-align:center}.vit .titulo b{color:inherit}
 .vit__trilho{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:clamp(28px,4vw,52px) calc(50% - min(27vw,380px,38vh));list-style:none;position:relative}
@@ -159,11 +171,12 @@ main>.secao{overflow:visible;overflow-x:clip}
       <p class="lead">A agência executa. O branding direciona. Somos um escritório de branding: definimos quem a marca é e por que merece ser escolhida.</p>
     </div>
     <div class="esc__cena" data-de=".42" data-ate=".555">
-      <h2 class="titulo titulo--solto">Sem perceber o valor, <b>o&nbsp;cliente compara preço.</b></h2>
-      <p class="lead">Nosso trabalho é revelar o valor que já existe na sua empresa e torná‑lo claro para você e para os seus clientes.</p><img class="esc__par" src="/images/escultura/2-luz.webp" alt="A pedra se abre e mostra uma luz laranja" loading="lazy">
+      <h2 class="titulo titulo--solto">Sem perceber o valor do que a sua marca entrega, <b>o&nbsp;cliente te compara por&nbsp;preço.</b></h2>
+      <p class="lead">Nosso trabalho é revelar o valor que já existe na sua empresa e torná‑lo claro para você e para seus clientes.</p><img class="esc__par" src="/images/escultura/2-luz.webp" alt="A pedra se abre e mostra uma luz laranja" loading="lazy">
     </div>
     <div class="esc__cena" data-de=".63" data-ate=".775">
-      <h2 class="titulo">A marca se constrói <b>de dentro para fora.</b></h2>
+      <h2 class="titulo">Uma marca se constrói <b>de dentro para fora.</b></h2>
+      <p class="lead esc__tres">Através de 3 pilares:</p>
       <dl class="esc__pilares"><div><dt>Essência</dt><dd>O que a marca é na raiz.</dd></div><div><dt>Clareza</dt><dd>O que ela representa e como se posiciona.</dd></div><div><dt>Direção</dt><dd>Como ela se expressa, em palavras e em imagem.</dd></div></dl><img class="esc__par" src="/images/escultura/3-forma.webp" alt="A escultura surge de dentro da pedra" loading="lazy">
     </div>
     <div class="esc__cena esc__cena--clara" data-de=".87" data-ate="1">
@@ -176,40 +189,12 @@ main>.secao{overflow:visible;overflow-x:clip}
   <div class="quem__foto" data-cortina><img src="/images/2026/kelly-palestra.jpg" alt="Kelly Albert, estrategista de marcas, apresentando em um evento" width="900" height="1184" loading="lazy"></div>
   <div class="quem__txt"><h2 class="titulo">Quem conduz é <b>Kelly Albert.</b></h2>
     <p>Estrategista de marcas há mais de <b>20 anos</b> e fundadora da <b>KA | Inteligência para Marcas.</b></p>
-    <p>Publicitária, com MBA pela <b>FGV/SP</b> e especializações pela <b>ESPM/SP</b>. Já atuou com pequenas, médias e grandes marcas.</p>
-    <div class="mt-1"><a class="link-seta" href="/sobre">Conheça a história <span class="seta">→</span></a></div></div>
+    <p>Publicitária, com MBA pela <b>FGV/SP</b> e especializações pela <b>ESPM/SP</b>. Já atuou com pequenas, médias e grandes marcas.</p></div>
 </section>
-<section class="secao secao--azul-2 sinais" id="sinais"><div class="wrap">
-  <h2 class="titulo titulo--m">É o momento de posicionar <b>a sua marca?</b></h2>
-  <div class="sinais__grade" data-sinais><button type="button" aria-pressed="false">Minha empresa cresceu, mas a marca ficou para trás.</button><button type="button" aria-pressed="false">O cliente me compara só por preço.</button><button type="button" aria-pressed="false">Minha comunicação não mostra a qualidade do que entrego.</button><button type="button" aria-pressed="false">Cada funcionário explica a empresa de um jeito.</button><button type="button" aria-pressed="false">Minha marca se parece com a concorrência.</button><button type="button" aria-pressed="false">Tudo depende de mim para ser explicado.</button></div>
-  <div class="sinais__fim"><p data-conta aria-live="polite">Toque nos sinais que você reconhece.</p><a class="botao botao--laranja" data-whats href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA." target="_blank" rel="noopener">Conversar sobre isso</a></div>
-</div></section>
-<section class="vit casos" data-casos>
-  <h2 class="titulo titulo--m">Marcas que <b>já foram reveladas.</b></h2>
-  <div class="casos__lista">
-    <a class="caso" href="/casebps" data-cor="#3B1466"><span class="caso__img"><img src="/images/bps/cover.jpg" alt="Capa do case BPS School" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>BPS School</b><span>Escola de Inglês</span><i aria-hidden="true">→</i></span></a>
-    <a class="caso" href="/casesabre" data-cor="#4A4237"><span class="caso__img"><img src="/images/sabre/cover.jpg" alt="Capa do case SABRE Odonto" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>SABRE Odonto</b><span>Clínica Odontológica</span><i aria-hidden="true">→</i></span></a>
-    <a class="caso" href="/casesuvinil" data-cor="#A84800"><span class="caso__img"><img src="/images/suvinil/cover.jpg" alt="Capa do case Suvinil Pintou Parceria" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>Suvinil Pintou Parceria</b><span>Indústria de Tintas</span><i aria-hidden="true">→</i></span></a>
-    <a class="caso" href="/caseamordebicho" data-cor="#3E4F63"><span class="caso__img"><img src="/images/amordebicho/cover.jpg" alt="Capa do case Amor de Bicho" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>Amor de Bicho</b><span>Hospital Veterinário</span><i aria-hidden="true">→</i></span></a>
-    <a class="caso" href="/caseshapes" data-cor="#806408"><span class="caso__img"><img src="/images/shapes/cover.jpg" alt="Capa do case Shapes" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>Shapes</b><span>Estúdio de Design Autoral</span><i aria-hidden="true">→</i></span></a>
-  </div>
-  <div class="casos__ver"><a class="botao" href="/cases">Ver todos os cases</a></div>
-</section>
-<section class="secao secao--papel serv" id="servicos"><div class="wrap">
-  <h2 class="titulo">A estratégia dá a direção. <b>A Inteligência Artificial leva para a rotina.</b></h2>
-  <p class="lead">Para profissionais liberais consolidados e empresas que cresceram mais do que a marca.</p>
-  <div class="serv__lista">
-    <a href="/programa"><h3>Projeto de Posicionamento e Reposicionamento</h3><p>Começo, meio e fim, de 2 a 4 meses, com o Método Marca com Essência©.</p><span aria-hidden="true">→</span></a>
-    <a href="/direcao"><h3>Mentoria mensal Direção de Marca</h3><p>Como ter uma diretora de marca na sua empresa, todo mês.</p><span aria-hidden="true">→</span></a>
-    <a href="/ia"><h3>Inteligência Artificial aplicada às marcas</h3><p>Agentes, Estúdio de Marca e soluções treinadas com a sua estratégia.</p><span aria-hidden="true">→</span></a>
-  </div></div></section>
 <!-- MARCAS -->
-<section class="secao secao--papel">
+<section class="secao secao--papel empresas">
   <div class="wrap">
-    <div class="cabeca centro surge">
-      <span class="rotulo">Em mais de 20 anos</span>
-      <h2 class="titulo titulo--m">A Kelly atuou ou atendeu <b>empresas como</b></h2>
-    </div>
+    <div class="cabeca centro surge"><h2 class="titulo titulo--m">Em mais de 20 anos, atuamos ou atendemos <b>empresas como</b></h2></div>
     <div class="logos surge">
       <img src="/images/2026/logos/mcdonalds.png" alt="McDonald's">
       <img src="/images/2026/logos/atacadao.png" alt="Atacadão">
@@ -222,6 +207,25 @@ main>.secao{overflow:visible;overflow-x:clip}
     </div>
   </div>
 </section>
+<section class="vit casos" data-casos>
+  <h2 class="titulo titulo--m">Cada marca, <b>uma essência.</b></h2>
+  <div class="casos__lista">
+    <a class="caso" href="/casebps" data-cor="#3B1466"><span class="caso__img"><img src="/images/bps/cover.jpg" alt="Capa do case BPS School" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>BPS School</b><span>Escola de Inglês</span><i aria-hidden="true">→</i></span></a>
+    <a class="caso" href="/casesabre" data-cor="#4A4237"><span class="caso__img"><img src="/images/sabre/cover.jpg" alt="Capa do case SABRE Odonto" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>SABRE Odonto</b><span>Clínica Odontológica</span><i aria-hidden="true">→</i></span></a>
+    <a class="caso" href="/casesuvinil" data-cor="#A84800"><span class="caso__img"><img src="/images/suvinil/cover.jpg" alt="Capa do case Suvinil Pintou Parceria" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>Suvinil Pintou Parceria</b><span>Indústria de Tintas</span><i aria-hidden="true">→</i></span></a>
+    <a class="caso" href="/caseamordebicho" data-cor="#3E4F63"><span class="caso__img"><img src="/images/amordebicho/cover.jpg" alt="Capa do case Amor de Bicho" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>Amor de Bicho</b><span>Hospital Veterinário</span><i aria-hidden="true">→</i></span></a>
+    <a class="caso" href="/caseshapes" data-cor="#806408"><span class="caso__img"><img src="/images/shapes/cover.jpg" alt="Capa do case Shapes" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>Shapes</b><span>Estúdio de Design Autoral</span><i aria-hidden="true">→</i></span></a>
+  </div>
+  <div class="casos__ver"><a class="botao" href="/cases">Ver todos os cases</a></div>
+</section>
+<section class="secao secao--papel serv" id="servicos"><div class="wrap">
+  <h2 class="titulo">Nossos <b>produtos e serviços</b></h2>
+  <p class="lead">Para profissionais liberais consolidados e empresas que cresceram mais do que a marca.</p>
+  <div class="serv__lista">
+    <a href="/programa"><h3>Projeto de Posicionamento e Reposicionamento</h3><p>Começo, meio e fim, de 2 a 4 meses, com o Método Marca com Essência©.</p><span aria-hidden="true">→</span></a>
+    <a href="/direcao"><h3>Mentoria mensal Direção de Marca</h3><p>Como ter uma diretora de marca na sua empresa, todo mês.</p><span aria-hidden="true">→</span></a>
+    <a href="/ia"><h3>Inteligência Artificial aplicada às marcas</h3><p>Agentes, Estúdio de Marca e soluções treinadas com a sua estratégia.</p><span aria-hidden="true">→</span></a>
+  </div></div></section>
 <!-- DEPOIMENTOS -->
 <section class="secao secao--papel-2" data-depo>
   <div class="wrap">
@@ -251,6 +255,11 @@ main>.secao{overflow:visible;overflow-x:clip}
     <div class="depo__nav"><button type="button" data-dir="-1" aria-label="Depoimento anterior">←</button><button type="button" data-dir="1" aria-label="Próximo depoimento">→</button></div>
   </div>
 </section>
+<section class="secao secao--azul-2 sinais" id="sinais"><div class="wrap">
+  <h2 class="titulo titulo--m">É o momento de posicionar <b>a sua marca?</b></h2>
+  <div class="sinais__grade" data-sinais><button type="button" aria-pressed="false">Minha empresa cresceu, mas a marca ficou para trás.</button><button type="button" aria-pressed="false">O cliente me compara só por preço.</button><button type="button" aria-pressed="false">Minha comunicação não mostra a qualidade do que entrego.</button><button type="button" aria-pressed="false">Cada funcionário explica a empresa de um jeito.</button><button type="button" aria-pressed="false">Minha marca se parece com a concorrência.</button><button type="button" aria-pressed="false">Tudo depende de mim para ser explicado.</button></div>
+  <div class="sinais__fim"><p data-conta aria-live="polite">Toque nos sinais que você reconhece.</p><a class="botao botao--laranja" data-whats href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA." target="_blank" rel="noopener">Conversar sobre isso</a></div>
+</div></section>
 <!-- CTA FINAL -->
 <section class="secao secao--marinho convite"><div class="wrap">
   <div><h2 class="titulo">Vamos posicionar <b>a sua marca?</b></h2><p class="lead">O valor já está aí dentro. Falta o mercado enxergar.</p>

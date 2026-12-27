@@ -49,16 +49,20 @@
       tex[i]=x;razao=im.width/im.height;carrega(i+1);};im.src=fontes[i];}
   carrega(0);
 
-  var W,H,dpr;
-  function mede(){var r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  var W,H,dpr,LARANJA=[216,111,42];
+  function mede(){var r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    /* celular: a pedra ocupa o espaço entre o menu e o texto de cada cena. Acima de 1, ela passa por trás do menu */
+    var OCUPA=[.94,1.2,.96,.98,.96];cenas.forEach(function(c,i){var topo=c.offsetTop-10,area=topo-84,a=Math.min(area*OCUPA[i],W*1.35),
+      y=OCUPA[i]>1?topo-a/2:84+area/2;[0,1].forEach(function(k){var x=ROTEIRO[2*i+k];x.a=a;x.c=y;});});}
   function suave(t){return t*t*(3-2*t);}
   function estado(p){var i=0;while(i<ROTEIRO.length-2&&p>ROTEIRO[i+1].p)i++;var a=ROTEIRO[i],b=ROTEIRO[i+1],l=Math.max(0,Math.min(1,(p-a.p)/(b.p-a.p))),t=suave(l),o={};
-    ['z','y'].forEach(function(k){o[k]=a[k]+(b[k]-a[k])*t;});o.img=a.img+(b.img-a.img)*l;o.cor=a.cor.map(function(v,k){return Math.round(v+(b.cor[k]-v)*t);});return o;}
+    ['z','y','a','c'].forEach(function(k){o[k]=a[k]+(b[k]-a[k])*t;});o.img=a.img+(b.img-a.img)*l;o.cor=a.cor.map(function(v,k){return Math.round(v+(b.cor[k]-v)*t);});return o;}
   function desenha(p,tempo){
     var e=estado(p),i=Math.min(fontes.length-1,Math.floor(e.img)),t=e.img-i,A=tex[i],B=tex[i+1]||A;
-    palco.style.backgroundColor='rgb('+e.cor+')';if(!A){for(var k=i;k>=0&&!A;k--)A=B=tex[k];if(!A)return;}
-    var fino=W<860,menu=fino?76:92,alt=fino?(H-menu)*.5*(1+(e.z-1)*.55):(H-menu)*.86*e.z,larg=alt*razao;
-    var cx=fino?W*.5:W*.73,cy=(fino?menu+(H-menu)*.29:menu+(H-menu)*.5)+e.y*H+Math.sin(tempo*.7)*3;
+    var cor=e.cor;if(W<860&&e.img>2)cor=LARANJA.map(function(v,k){return Math.round(21+[0,16,32][k]+(v-21-[0,16,32][k])*suave(e.img-2));});
+    palco.style.backgroundColor='rgb('+cor+')';if(!A){for(var k=i;k>=0&&!A;k--)A=B=tex[k];if(!A)return;}
+    var fino=W<860,menu=92,alt=fino?e.a:(H-menu)*.86*e.z,larg=alt*razao;
+    var cx=fino?W*.5:W*.73,cy=(fino?e.c:menu+(H-menu)*.5+e.y*H)+Math.sin(tempo*.7)*3;
     var d=dpr;gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,A);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,B);
     gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);gl.uniform2f(U.tela,cv.width,cv.height);gl.uniform2f(U.org,(cx-larg/2)*d,(cy-alt/2)*d);gl.uniform2f(U.tam,larg*d,alt*d);
@@ -69,7 +73,7 @@
   var DUR=1700,FIM=cenas.length-1,cena=0,atual=0,de=0,para=0,t0=0,andando=false,ini=0,visivel=true,antes=0;
   function chega(i){return ROTEIRO[2*i].p;}
   function sai(i){return ROTEIRO[2*i+1].p;}
-  function marca(){palco.classList.toggle('esc--claro',cena===0||cena===FIM);pontos.forEach(function(b,i){b.setAttribute('aria-current',i===cena?'true':'false');});}
+  function marca(){palco.classList.toggle('esc--claro',cena===0||cena===FIM);document.body.classList.toggle('no-fim',cena===FIM);pontos.forEach(function(b,i){b.setAttribute('aria-current',i===cena?'true':'false');});}
   function vai(i){if(andando||i===cena||i<0||i>FIM)return false;var frente=i>cena;de=frente?sai(cena):chega(cena);para=frente?chega(i):sai(i);cena=i;t0=performance.now();andando=true;marca();return true;}
   function textos(dt,pronto){cenas.forEach(function(c,i){var dentro=i===cena&&pronto?1:0,o=c._o===undefined?dentro:c._o;
     o+=Math.max(-dt/.3,Math.min(dt/.5,dentro-o));c._o=o;var e=suave(o);
@@ -110,7 +114,7 @@
   /* quem volta de baixo encontra a escultura pronta */
   addEventListener('scroll',function(){if(cena!==FIM&&scrollY>H*.6){cena=FIM;andando=false;atual=chega(FIM);marca();}},{passive:true});
   new IntersectionObserver(function(e){visivel=e[0].isIntersecting;document.body.classList.toggle('no-filme',visivel);}).observe(F);
-  mede();addEventListener('resize',mede);requestAnimationFrame(quadro);
+  mede();addEventListener('resize',mede);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mede);requestAnimationFrame(quadro);
 })();
 
 /* Sinais: o que a pessoa marca segue junto na mensagem do WhatsApp */
