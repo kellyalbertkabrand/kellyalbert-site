@@ -1,22 +1,7 @@
 /* KA · filme da escultura: a pedra se desfaz em retícula e forma o estado seguinte.
    Um gesto, uma cena: nada avança sozinho. Para mudar o filme, mexa em ROTEIRO
    (cada cena ocupa duas linhas: a chegada e a saída, com o mesmo enquadramento). Sem bibliotecas. */
-(function(){
-  'use strict';
-  var F=document.querySelector('[data-escultura]');if(!F)return;
-  var palco=F.querySelector('.esc__palco'),cv=F.querySelector('canvas'),cenas=[].slice.call(F.querySelectorAll('.esc__cena'));
-  var fontes=F.dataset.imagens.split('|');
-  /* img = estado da pedra (as frações são a passagem). z = aproximação. y = altura na tela. cor = fundo. */
-  var ROTEIRO=[
-    {p:0,  img:0,z:1,   y:0,   cor:[248,247,242]},{p:.13,img:0,z:1,y:0,   cor:[248,247,242]},
-    {p:.21,img:0,z:1.46,y:.05, cor:[43,72,101]}, {p:.34,img:0,z:1.46, y:.05, cor:[43,72,101]},
-    {p:.43,img:1,z:1.2,y:0,   cor:[21,37,53]},  {p:.55,img:1,z:1.2,y:0,   cor:[21,37,53]},
-    {p:.64,img:2,z:1.08,y:0,   cor:[21,37,53]},  {p:.77,img:2,z:1.08, y:0,   cor:[21,37,53]},
-    {p:.88,img:3,z:1,   y:0,   cor:[248,247,242]},{p:1,  img:3,z:1,y:0,   cor:[248,247,242]}];
-  var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var gl=!calmo&&cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
-  if(!gl){F.classList.add('esc--parado');return;}
-
+var KA_PASSAGEM=(function(){
   var VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS='precision highp float;uniform sampler2D A,B;uniform vec2 tela,org,tam;uniform float t,cel,tempo;'+
   'float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}'+
@@ -35,6 +20,26 @@
   'vec2 f=fract(px/cel);float z=smoothstep(0.,.5,k)*(1.-smoothstep(.45,1.,t))*(.25+.45*h(s+4.))*step(f.x,.75)*step(f.y,.75);'+
   'q=h(s+j)<.16?vec4(tom(h(s+2.)),1.):q;o=mix(o,q,z);break;}}}}'+
   'gl_FragColor=o;}';
+  return [VS,FS];
+})();
+
+(function(){
+  'use strict';
+  var F=document.querySelector('[data-escultura]');if(!F)return;
+  var palco=F.querySelector('.esc__palco'),cv=F.querySelector('canvas'),cenas=[].slice.call(F.querySelectorAll('.esc__cena'));
+  var fontes=F.dataset.imagens.split('|');
+  /* img = estado da pedra (as frações são a passagem). z = aproximação. y = altura na tela. cor = fundo. */
+  var ROTEIRO=[
+    {p:0,  img:0,z:1,   y:0,   cor:[248,247,242]},{p:.13,img:0,z:1,y:0,   cor:[248,247,242]},
+    {p:.21,img:0,z:1.46,y:.05, cor:[43,72,101]}, {p:.34,img:0,z:1.46, y:.05, cor:[43,72,101]},
+    {p:.43,img:1,z:1.2,y:0,   cor:[21,37,53]},  {p:.55,img:1,z:1.2,y:0,   cor:[21,37,53]},
+    {p:.64,img:2,z:1.08,y:0,   cor:[21,37,53]},  {p:.77,img:2,z:1.08, y:0,   cor:[21,37,53]},
+    {p:.88,img:3,z:1,   y:0,   cor:[248,247,242]},{p:1,  img:3,z:1,y:0,   cor:[248,247,242]}];
+  var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var gl=!calmo&&cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
+  if(!gl){F.classList.add('esc--parado');return;}
+
+  var VS=KA_PASSAGEM[0],FS=KA_PASSAGEM[1];
   function sh(tp,s){var x=gl.createShader(tp);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x;}
   var P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
@@ -191,4 +196,48 @@
   var v=document.querySelector('[data-video]');if(!v)return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.controls=true;return;}
   new IntersectionObserver(function(e){if(e[0].isIntersecting){var r=v.play();if(r)r.catch(function(){v.controls=true;});}else v.pause();},{threshold:.2}).observe(v);
+})();
+
+/* Revelação: a pedra bruta ganha luz e vira o busto, uma vez, quando aparece na tela.
+   Um toque na pedra repete. Sem suporte ou com movimento reduzido, fica a imagem final. */
+(function(){
+  var F=document.querySelector('[data-revela]');if(!F)return;
+  var cv=F.querySelector('canvas'),capa=F.querySelector('img'),fontes=F.dataset.revela.split('|'),FIM=fontes.length-1;
+  var gl=!matchMedia('(prefers-reduced-motion:reduce)').matches&&cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
+  function parado(){capa.src=fontes[FIM];cv.style.display='none';capa.style.opacity=1;}
+  if(!gl){parado();return;}
+  function sh(tp,s){var x=gl.createShader(tp);gl.shaderSource(x,s);gl.compileShader(x);return x;}
+  var P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,KA_PASSAGEM[0]));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,KA_PASSAGEM[1]));gl.bindAttribLocation(P,0,'p');gl.linkProgram(P);
+  if(!gl.getProgramParameter(P,gl.LINK_STATUS)){parado();return;}gl.useProgram(P);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  var U={};['A','B','tela','org','tam','t','cel','tempo'].forEach(function(n){U[n]=gl.getUniformLocation(P,n);});
+  var tex=[],falta=fontes.length,ini=0,vis=false,vivo=false,ESPERA=1000,DUR=1700,PAUSA=500;
+  fontes.forEach(function(s,i){var im=new Image();im.onload=function(){var x=tex[i]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+    [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(z){gl.texParameteri(gl.TEXTURE_2D,z[0],z[1]);});
+    if(!--falta)acorda();};im.onerror=parado;im.src=s;});
+  /* a tela do desenho é maior que a pedra, para a poeira ter para onde ir */
+  function desenha(i,t){var d=Math.min(devicePixelRatio||1,2),W=Math.round(cv.offsetWidth*d),H=Math.round(cv.offsetHeight*d),w=F.offsetWidth*d,h=F.offsetHeight*d;
+    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex[Math.min(i+1,FIM)]);
+    gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);gl.uniform2f(U.tela,W,H);gl.uniform2f(U.org,(W-w)/2,(H-h)/2);gl.uniform2f(U.tam,w,h);
+    gl.uniform1f(U.t,t);gl.uniform1f(U.cel,Math.round((innerWidth<860?2.5:3.5)*d));gl.uniform1f(U.tempo,0);gl.drawArrays(gl.TRIANGLES,0,3);capa.style.opacity=0;}
+  function quadro(ts){if(!vis){vivo=false;return;}ini=ini||ts;var q=ts-ini-ESPERA,passo=DUR+PAUSA,i=Math.max(0,Math.floor(q/passo)),t=Math.max(0,Math.min(1,(q-i*passo)/DUR));
+    if(i>=FIM){desenha(FIM,0);F.dataset.fase=FIM;vivo=false;return;}
+    F.dataset.fase=i+(t>.5?1:0);desenha(i,t*t*(3-2*t));requestAnimationFrame(quadro);}
+  function acorda(){if(vivo||falta||!vis)return;vivo=true;requestAnimationFrame(quadro);}
+  new IntersectionObserver(function(e){var a=e[0].isIntersecting;if(a&&!vis&&F.dataset.fase==FIM)ini=0;vis=a;acorda();},{threshold:.15}).observe(F);
+  F.addEventListener('click',function(){ini=0;acorda();});
+  addEventListener('resize',function(){if(!vivo&&!falta&&F.dataset.fase==FIM)desenha(FIM,0);});
+})();
+
+/* Lanterna: uma luz passeia pela pedra e mostra, por instantes, o busto que está lá dentro */
+(function(){
+  var L=document.querySelector('[data-lanterna]');if(!L)return;var d=L.querySelector('.lanterna__dentro'),vis=false,vivo=false,ini=0;
+  function luz(x,y,r){d.style.setProperty('--x',x+'%');d.style.setProperty('--y',y+'%');d.style.setProperty('--r',r+'%');}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){luz(50,36,34);return;}
+  var CAMINHO=[[50,-28],[52,20],[54,25],[56,30],[48,58],[50,132]],CICLO=8600;
+  function quadro(ts){if(!vis){vivo=false;return;}ini=ini||ts;var t=((ts-ini)%CICLO)/CICLO,q=Math.min(1,t/.8),n=CAMINHO.length-1,i=Math.min(n-1,Math.floor(q*n)),f=q*n-i,a=CAMINHO[i],b=CAMINHO[i+1];f=f*f*(3-2*f);
+    luz(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,30+6*Math.sin(q*Math.PI));requestAnimationFrame(quadro);}
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!vivo){vivo=true;ini=0;requestAnimationFrame(quadro);}},{threshold:.2}).observe(L);
 })();
