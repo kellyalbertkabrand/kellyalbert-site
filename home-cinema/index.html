@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KA | Inteligência para Marcas · Essência conecta e posicionamento faz vender</title>
+<meta name="description" content="Escritório de branding especializado em posicionamento e reposicionamento de marcas. Projeto de Posicionamento, Mentoria mensal Direção de Marca e Inteligência Artificial aplicada às marcas.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/css/ka.css">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#152535">
+<meta property="og:title" content="KA | Inteligência para Marcas · Escritório de Branding">
+<meta property="og:description" content="Revelamos o valor que já existe na sua marca para que o mercado consiga percebê-lo.">
+<meta property="og:image" content="https://kellyalbert.com.br/images/og/og-home.jpg">
+<meta property="og:locale" content="pt_BR">
+<style>
+.topo{opacity:.999} /* sem isto o navegador recorta a cena por baixo do menu */
+.cin{position:relative;height:700vh;background:var(--marinho)}
+.cin__palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--claro)}
+.cin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cin__q{position:absolute;inset:0;pointer-events:none;will-change:opacity,transform}
+.cin__q a{pointer-events:auto}
+.cin__txt{position:absolute;left:max(var(--margem),calc((100vw - var(--largura))/2 + var(--margem)));width:min(560px,44vw)}
+.cin .titulo{font-size:clamp(38px,5vw,72px);margin-bottom:22px}
+.cin .titulo b{color:var(--laranja)}
+.cin .lead{color:var(--claro-2)}
+.cin__hero{top:92px;height:calc(66% - 92px);display:flex;flex-direction:column;justify-content:center;color:var(--tinta)}
+.cin__hero .lead{color:var(--tinta-2);max-width:500px}
+.cin__meio{top:calc(50% + 13vh);transform:translateY(-50%)}
+.cin__marca{position:absolute;right:var(--margem);font-size:15px;font-weight:600}
+.cin__marca--cima{top:calc(var(--linha) - 74px);color:var(--marinho)}
+.cin__marca--baixo{top:calc(var(--linha) + 26px);color:var(--claro)}
+.cam{position:absolute;left:max(var(--margem),calc((100vw - var(--largura))/2 + var(--margem)));width:min(52vw,640px);transform:translateY(-50%);display:grid;grid-template-columns:minmax(0,340px) 1fr;align-items:center;gap:22px}
+.cam::after{content:"";height:1px;background:rgba(248,247,242,.4)}
+.cam h3{font-size:clamp(26px,2.6vw,38px);font-weight:600;line-height:1.1;margin-bottom:6px}
+.cam p{font-size:17px;line-height:1.45;color:var(--claro-2);text-wrap:balance}
+.cam--0{top:var(--c0)}.cam--1{top:var(--c1)}.cam--2{top:var(--c2)}
+.cam--2 h3{color:var(--laranja)}.cam--2::after{background:var(--laranja)}
+.cin__logo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(560px,64vw);aspect-ratio:274.2/196;overflow:hidden;opacity:0}
+.cin__logo img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none}
+.cin__fim{left:0;right:0;width:auto;bottom:7vh;text-align:center;padding:0 var(--margem)}
+.cin__fim .titulo{font-size:clamp(26px,3.2vw,44px);margin:0}
+.cin__role{position:absolute;left:max(var(--margem),calc((100vw - var(--largura))/2 + var(--margem)));bottom:26px;font-size:15px;color:var(--claro);background:var(--marinho);padding:8px 18px;border-radius:100px;white-space:nowrap}
+.vit{background:#3B1466;color:var(--claro);padding:clamp(64px,9vw,120px) 0;transition:background-color .7s ease;overflow:hidden}
+.vit .titulo{margin:0 auto;text-align:center}.vit .titulo b{color:inherit}
+.vit__trilho{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:clamp(28px,4vw,52px) calc(50% - min(29vw,400px,44vh));list-style:none;position:relative}
+.vit__trilho::-webkit-scrollbar{display:none}
+.vit__trilho li{flex:0 0 min(58vw,800px,88vh);scroll-snap-align:center;min-width:0}
+.vit__trilho a{display:block;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(5,10,16,.35);will-change:transform}
+.vit__trilho a::after{content:"";position:absolute;inset:0;background:rgb(8,12,18);opacity:var(--sombra,0)}
+.vit__trilho img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.vit__pe{display:grid;grid-template-columns:56px minmax(0,360px) 56px;gap:20px;justify-content:center;align-items:center;text-align:center}
+.vit__pe b{display:block;font-size:clamp(24px,2.6vw,36px);line-height:1.15}
+.vit__pe button{width:56px;height:56px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font:inherit;font-size:20px;cursor:pointer}
+.vit__pe button:hover{background:var(--claro);color:var(--marinho)}
+.vit__ver{text-align:center;margin-top:28px}
+.quem{display:grid;grid-template-columns:1fr 1fr;background:var(--papel);min-height:100vh}
+.quem__foto{overflow:hidden;min-height:80vh}.quem__foto img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.quem__txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,6vw,96px)}
+.pilha p,.quem__txt p{text-wrap:balance}
+.quem__txt p{max-width:480px;margin-bottom:16px;color:var(--tinta-2)}
+.pilha article{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;color:var(--claro);padding:120px 0 64px}
+.pilha article:nth-child(1){background:var(--azul-2)}.pilha article:nth-child(2){background:var(--essencia)}.pilha article:nth-child(3){background:var(--marinho)}
+.pilha .wrap{width:100%;display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+.pilha .titulo{font-size:clamp(38px,5.6vw,80px)}.pilha .titulo b{color:inherit}
+.pilha .checks li{font-size:20px;text-wrap:balance}.pilha .checks{margin-bottom:32px}
+.pilha p{color:var(--claro-2);max-width:560px;font-size:20px}
+@media(max-width:859px){
+ .cin{height:620vh}
+ .cin__txt{left:var(--margem);right:var(--margem);width:auto}
+ .cin__hero{top:104px;height:auto;display:block}.cin__hero .lead{font-size:17px}.cin .titulo{font-size:36px;margin-bottom:14px}
+ .cin__meio{top:auto;bottom:5vh;transform:none}
+ .cin__marca{right:auto;left:var(--margem);font-size:14px}
+ .cin__marca--cima{top:calc(var(--linha) - 74px);width:96px;line-height:1.25}.cin__marca--baixo{display:none}
+ .cam{position:static;transform:none;width:auto;display:block;margin-bottom:16px}.cam::after{display:none}
+ .cam h3{font-size:23px;margin-bottom:2px}.cam p{font-size:16px;max-width:270px}
+ .vit{padding-top:112px}
+ .cams{position:absolute;left:var(--margem);right:var(--margem);bottom:5vh}
+ .cin__logo{top:42%}
+ .vit__trilho{padding-inline:9vw}.vit__trilho li{flex-basis:82vw}
+ .vit__pe{grid-template-columns:48px minmax(0,1fr) 48px;padding:0 var(--margem);gap:10px}.vit__pe button{width:48px;height:48px}
+ .quem,.pilha .wrap{grid-template-columns:1fr}.quem__foto{min-height:0;aspect-ratio:4/4.6}
+ .pilha article{padding:104px 0 48px}.pilha .checks li{font-size:18px}.pilha p{font-size:18px}
+}
+/* quem pede menos movimento recebe a mesma história, parada */
+.cin--parado{height:auto}
+.cin--parado .cin__palco{position:relative;height:auto;overflow:visible}
+.cin--parado canvas{height:100svh}.cin--semgl canvas{background:var(--papel)}
+.cin--parado .cin__q{position:relative;inset:auto;min-height:0;padding:48px var(--margem)}
+.cin--parado .cin__q:first-of-type{height:100svh}
+.cin--parado .cin__meio,.cin--parado .cam,.cin--parado .cams,.cin--parado .cin__fim{position:static;transform:none;margin-bottom:24px}
+.cin--parado .cin__logo{position:relative;top:0;opacity:1;transform:translateX(-50%)}
+.cin--parado .cin__marca,.cin--parado .cin__role{display:none}
+</style>
+</head>
+<body>
+
+<!-- KA:TOPO -->
+<!-- TOPO: bloco + barra -->
+<header class="topo">
+  <a class="topo__marca" href="/" aria-label="KA | Inteligência para Marcas, Escritório de Branding, página inicial"><span class="marca-ka"><img src="/images/diagnostico/ka-logo-horizontal-marinho.svg" alt="KA | Inteligência para Marcas" width="196" height="38"><span class="marca-ka__desc">Escritório de branding</span></span></a>
+  <nav class="topo__barra" aria-label="Menu principal">
+    <ul class="topo__menu">
+      <li><a href="/" aria-current="page">Home</a></li>
+      <li><a href="/sobre">Sobre</a></li>
+      <li class="topo__sub"><button type="button" aria-haspopup="true">Serviços</button>
+        <ul class="topo__lista">
+          <li><a href="/programa">Projeto de Posicionamento<small>Começo, meio e fim, de 2 a 4 meses</small></a></li>
+          <li><a href="/direcao">Direção de Marca<small>Mentoria mensal, 12 encontros por ano</small></a></li>
+          <li><a href="/ia">IA para Marcas<small>Inteligência Artificial aplicada à sua marca</small></a></li>
+        </ul>
+      </li>
+      <li><a href="/cases">Cases</a></li>
+    </ul>
+    <a class="botao botao--laranja topo__cta" href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA." target="_blank" rel="noopener">Fale conosco</a>
+  </nav>
+  <button class="topo__abrir" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<div class="menu-cheio" role="dialog" aria-label="Menu">
+  <a href="/">Home</a>
+  <a href="/sobre">Sobre</a>
+  <span class="rotulo">Serviços</span>
+  <a href="/programa">Projeto de <b>Posicionamento</b></a>
+  <a href="/direcao">Direção de <b>Marca</b></a>
+  <a href="/ia"><b>IA</b> para Marcas</a>
+  <a href="/cases">Cases</a>
+  <a class="botao botao--laranja" href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA." target="_blank" rel="noopener">Fale conosco</a>
+</div>
+<!-- /KA:TOPO -->
+
+<main>
+<section class="cin" data-cinema aria-label="Do iceberg à marca">
+  <div class="cin__palco">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cin__q" data-de="0" data-ate=".13">
+      <div class="cin__txt cin__hero">
+        <h1 class="titulo">Essência conecta e <b>posicionamento faz vender.</b></h1>
+        <p class="lead">Revelamos o valor que já existe na sua marca para que o mercado consiga percebê‑lo.</p>
+      </div>
+      <span class="cin__role">Role para mergulhar ↓</span>
+    </div>
+    <div class="cin__q" data-de=".25" data-ate=".45" data-fixo aria-hidden="true">
+      <span class="cin__marca cin__marca--cima">O que o mercado vê</span>
+      <span class="cin__marca cin__marca--baixo">O que a sua marca é</span>
+    </div>
+    <div class="cin__q" data-de=".26" data-ate=".45">
+      <div class="cin__txt cin__meio">
+        <h2 class="titulo">O mercado só enxerga <b>a ponta.</b></h2>
+        <p class="lead">Sua empresa entrega valor real, mas o mercado não percebe. Isso não é problema de divulgação: é falta de clareza no posicionamento.</p>
+      </div>
+    </div>
+    <div class="cin__q" data-de=".53" data-ate=".77" data-fixo>
+      <div class="cams">
+        <div class="cam cam--0"><div><h3>Direção</h3><p>Como a marca se expressa, em palavras e em imagem.</p></div></div>
+        <div class="cam cam--1"><div><h3>Clareza</h3><p>O que a marca representa e como se posiciona.</p></div></div>
+        <div class="cam cam--2"><div><h3>Essência</h3><p>O que a marca é na raiz, a partir de quem a criou.</p></div></div>
+      </div>
+    </div>
+    <div class="cin__logo" data-logo data-fonte="/images/raio-x-marca/ka-logo-horizontal-papel.svg"><img src="/images/raio-x-marca/ka-logo-horizontal-papel.svg" alt="KA"></div>
+    <div class="cin__q" data-de=".9" data-ate="1">
+      <div class="cin__txt cin__fim"><h2 class="titulo">De dentro para fora, <b>a marca ganha forma.</b></h2></div>
+    </div>
+  </div>
+</section>
+<section class="vit" data-vitrine>
+  <h2 class="titulo titulo--m">Cada marca <b>tem o seu mundo.</b></h2>
+  <ul class="vit__trilho" tabindex="0" aria-label="Cases da KA">
+      <li data-nome="SABRE Odonto" data-segmento="Clínica Odontológica" data-cor="#4A4237"><a href="/casesabre" aria-label="Case SABRE Odonto"><img src="/images/sabre/cover.jpg" alt="Capa do case SABRE Odonto" loading="lazy"></a></li>
+      <li data-nome="BPS School" data-segmento="Escola de Inglês" data-cor="#3B1466"><a href="/casebps" aria-label="Case BPS School"><img src="/images/bps/cover.jpg" alt="Capa do case BPS School" loading="lazy"></a></li>
+      <li data-nome="Shapes" data-segmento="Estúdio de Design Autoral" data-cor="#806408"><a href="/caseshapes" aria-label="Case Shapes"><img src="/images/shapes/cover.jpg" alt="Capa do case Shapes" loading="lazy"></a></li>
+      <li data-nome="Amor de Bicho" data-segmento="Hospital Veterinário" data-cor="#3E4F63"><a href="/caseamordebicho" aria-label="Case Amor de Bicho"><img src="/images/amordebicho/cover.jpg" alt="Capa do case Amor de Bicho" loading="lazy"></a></li>
+      <li data-nome="YUFIL" data-segmento="Indústria de Cosméticos" data-cor="#4C6B53"><a href="/caseyufil" aria-label="Case YUFIL"><img src="/images/yufil/cover.jpg" alt="Capa do case YUFIL" loading="lazy"></a></li>
+      <li data-nome="ComfortFlex" data-segmento="Indústria de Calçados" data-cor="#5E4C8C"><a href="/casecomfortflex" aria-label="Case ComfortFlex"><img src="/images/comfortflex/cover.jpg" alt="Capa do case ComfortFlex" loading="lazy"></a></li>
+      <li data-nome="Suvinil Pintou Parceria" data-segmento="Indústria de Tintas" data-cor="#A84800"><a href="/casesuvinil" aria-label="Case Suvinil Pintou Parceria"><img src="/images/suvinil/cover.jpg" alt="Capa do case Suvinil Pintou Parceria" loading="lazy"></a></li>
+  </ul>
+  <div class="vit__pe"><button type="button" data-dir="-1" aria-label="Case anterior">←</button><div aria-live="polite"><b data-mostra="nome">BPS School</b><span data-mostra="seg">Escola de Inglês</span></div><button type="button" data-dir="1" aria-label="Próximo case">→</button></div>
+  <div class="vit__ver"><a class="botao" style="border-color:currentColor" data-link href="/casebps">Conhecer o case</a></div>
+</section>
+<section class="quem">
+  <div class="quem__foto" data-cortina><img src="/images/2026/kelly-palestra.jpg" alt="Kelly Albert, estrategista de marcas, apresentando em um evento" width="900" height="1184" loading="lazy"></div>
+  <div class="quem__txt"><h2 class="titulo">Quem conduz é <b>Kelly Albert.</b></h2>
+    <p>Estrategista de marcas e fundadora da <b>KA | Inteligência para Marcas.</b></p>
+    <p>Publicitária de formação, com mais de <b>20 anos</b> de experiência com pequenas, médias e grandes marcas, MBA pela <b>FGV/SP</b> e especializações pela <b>ESPM/SP</b>.</p>
+    <div class="mt-1"><a class="link-seta" href="/sobre">Conheça a história <span class="seta">→</span></a></div></div>
+</section>
+<section class="pilha" id="servicos" aria-label="Serviços">
+  <article><div class="wrap"><div><h2 class="titulo">Projeto de <b>Posicionamento de Marca</b></h2><p>Conduzido pelo Método Marca com Essência©, que constrói a marca de dentro para fora.</p></div><div><ul class="checks"><li>10 etapas em 3 pilares</li><li>De 2 a 4 meses</li><li>Identidade verbal e visual</li></ul><a class="botao botao--laranja" href="/programa">Saiba mais</a></div></div></article>
+  <article><div class="wrap"><div><h2 class="titulo">Mentoria mensal <b>Direção de Marca</b></h2><p>Como ter uma diretora de marca na sua empresa, todo mês.</p></div><div><ul class="checks"><li>12 encontros por ano</li><li>Mínimo de 2 horas cada</li><li>Análise de indicadores</li></ul><a class="botao botao--laranja" href="/direcao">Saiba mais</a></div></div></article>
+  <article><div class="wrap"><div><h2 class="titulo">Inteligência Artificial <b>aplicada às marcas</b></h2><p>Treinada com a estratégia da sua marca, para a rotina da sua empresa.</p></div><div><ul class="checks"><li>Agente de Inteligência Artificial da marca</li><li>Estúdio de Marca</li><li>Soluções sob medida</li></ul><a class="botao botao--laranja" href="/ia">Saiba mais</a></div></div></article>
+</section>
+<!-- MARCAS -->
+<section class="secao secao--papel">
+  <div class="wrap">
+    <div class="cabeca centro surge">
+      <span class="rotulo">Em mais de 20 anos</span>
+      <h2 class="titulo titulo--m">A Kelly atuou ou atendeu <b>empresas como</b></h2>
+    </div>
+    <div class="logos surge">
+      <img src="/images/2026/logos/mcdonalds.png" alt="McDonald's">
+      <img src="/images/2026/logos/atacadao.png" alt="Atacadão">
+      <img src="/images/2026/logos/sebrae.png" alt="Sebrae">
+      <img src="/images/2026/logos/suvinil.png" alt="Suvinil">
+      <img src="/images/2026/logos/ramarim.png" alt="Ramarim">
+      <img src="/images/2026/logos/comfortflex.png" alt="Comfortflex">
+      <img src="/images/2026/logos/usaflex.png" alt="Usaflex">
+      <img src="/images/2026/logos/bandfm.png" alt="Band FM">
+    </div>
+    <div class="centro mt-3 surge"><a class="link-seta" href="/cases">Ver os cases de marca <span class="seta">→</span></a></div>
+  </div>
+</section>
+<!-- DEPOIMENTOS -->
+<section class="secao secao--papel-2" data-depo>
+  <div class="wrap">
+    <div class="cabeca surge">
+      <span class="rotulo">Depoimentos</span>
+      <h2 class="titulo titulo--m">O que dizem <b>sobre nós</b></h2>
+    </div>
+    <div class="depo">
+      <figure class="depo__item"><blockquote>A Kelly me conduziu neste caminho de descobertas e me ajudou a transformar a marca Fernando Beteti de "O seu Repórter Saúde" para "O seu Jornalista de Confiança". Foram meses de pesquisas, discussões e estudos até chegarmos à definição certa.</blockquote><figcaption class="depo__quem"><b>Fernando Beteti</b><span>Jornalista, 2,3 milhões de seguidores</span></figcaption></figure>
+      <figure class="depo__item"><blockquote>Estou encantada com esse trabalho. É profundo e ao mesmo tempo objetivo, me direcionando exatamente naquilo que posso desenvolver. Essa é a nossa luz, o nosso ikigai.</blockquote><figcaption class="depo__quem"><b>Ângela Portocarrero</b><span>Neurocientista do Comportamento</span></figcaption></figure>
+      <figure class="depo__item"><blockquote>Ajudou muito aqui na agência a entender nosso público e a verdadeira essência da nossa marca. Com isso conseguimos focar em resultados para nosso público real. Vale muito a pena!</blockquote><figcaption class="depo__quem"><b>Spin Criação de Sites</b><span>Agência de criação digital</span></figcaption></figure>
+      <figure class="depo__item"><blockquote>Todas as pessoas deveriam fazer a mentoria com a Kelly. Ela abre visões e insights que sozinhos os gestores não conseguiriam visualizar. Esclarecedora e sem tendenciosidade.</blockquote><figcaption class="depo__quem"><b>Caroline Mallmann</b><span>Coordenadora de Negócios, empresa Gugui</span></figcaption></figure>
+      <figure class="depo__item"><blockquote>O trabalho da Kelly é muito diferenciado, traz um olhar com valorização do nosso eu e do profissional. Estou adorando e recomendo!</blockquote><figcaption class="depo__quem"><b>Angela Matzenbacher</b><span>Dermatologista Capilar</span></figcaption></figure>
+      <figure class="depo__item"><blockquote>Não tenho palavras para agradecer esse trabalho que estamos fazendo juntos. Muito obrigado por estar me guiando nesse processo.</blockquote><figcaption class="depo__quem"><b>José Bráulio Petry</b><span>Advogado, Doutor em Direito, Escritório Petry Fonseca</span></figcaption></figure>
+      <figure class="depo__item"><blockquote>Extremamente cordial, com bastante conhecimento e cheia de proatividade. Personaliza a mentoria de acordo com as necessidades da marca. Ótima em todos os sentidos!</blockquote><figcaption class="depo__quem"><b>Francisco Oliveira</b><span>Designer Floral, Flowers By Francis, New Jersey, EUA</span></figcaption></figure>
+      <figure class="depo__item"><blockquote>Estou amando todo o processo e tudo que tem surgido com ele. Obrigada Kelly, por todo carinho e atenção. Tu é incrível!</blockquote><figcaption class="depo__quem"><b>Robertha Silveira</b><span>Arquiteta, Ser Arquitetura e Alma</span></figcaption></figure>
+    </div>
+    <div class="depo__nav"><button type="button" data-dir="-1" aria-label="Depoimento anterior">←</button><button type="button" data-dir="1" aria-label="Próximo depoimento">→</button></div>
+  </div>
+</section>
+<!-- CTA FINAL -->
+<section class="secao secao--marinho cta-final">
+  <div class="reticula reticula--marinho reticula--id" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="surge">
+      <span class="rotulo">Vamos conversar</span>
+      <h2 class="titulo">Vamos conversar sobre <b>a sua marca?</b></h2>
+      <p class="lead">Porque essência conecta e posicionamento <b>faz vender.</b></p>
+      <div class="botoes mt-2">
+        <a class="botao botao--laranja" href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA." target="_blank" rel="noopener">Fale conosco <span class="seta">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- KA:RODAPE -->
+<!-- RODAPÉ -->
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__grade">
+      <div class="rodape__marca">
+        <span class="marca-ka marca-ka--rodape"><img src="/images/raio-x-marca/ka-logo-horizontal-papel.svg" alt="KA | Inteligência para Marcas" width="206" height="40"><span class="marca-ka__desc">Escritório de branding</span></span>
+      </div>
+      <div><h4>Serviços</h4><ul><li><a href="/programa">Projeto de Posicionamento</a></li><li><a href="/direcao">Direção de Marca</a></li><li><a href="/ia">IA para Marcas</a></li></ul></div>
+      <div><h4>A KA</h4><ul><li><a href="/sobre">Sobre</a></li><li><a href="/cases">Cases</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5551993163333" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://instagram.com/kellyalbert.brand" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@kellyalbertbr" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+    </div>
+    <div class="rodape__base"><span>KA | Inteligência para Marcas · 2026</span><span>CNPJ: 15.096.943/0001-37</span><span><a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a></span></div>
+  </div>
+</footer>
+
+<a class="whats-flutua" href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg></a>
+<!-- /KA:RODAPE -->
+
+<script src="/js/ka.js"></script>
+<script src="/js/cinema.js"></script>
+</body>
+</html>
