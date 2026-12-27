@@ -176,3 +176,19 @@
   function v(){a.hidden=t.scrollLeft<20;z.hidden=t.scrollLeft>t.scrollWidth-t.clientWidth-20;}
   t.addEventListener('scroll',v,{passive:true});addEventListener('resize',v);v();
 })();
+
+/* Listas que acendem: cada frase ganha luz quando chega à altura da leitura */
+(function(){
+  var l=[].slice.call(document.querySelectorAll('[data-acende]>li'));if(!l.length)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){l.forEach(function(e){e.classList.add('acesa');});return;}
+  var pede=false;function p(){pede=false;l.forEach(function(e){var b=e.getBoundingClientRect(),i=[].indexOf.call(e.parentNode.children,e);e.classList.toggle('acesa',b.top+b.height/2<innerHeight*(.8-(i%2)*.05));});}
+  function s(){if(!pede){pede=true;requestAnimationFrame(p);}}
+  addEventListener('scroll',s,{passive:true});addEventListener('resize',s);p();
+})();
+
+/* Vídeo: só carrega e toca quando aparece na tela */
+(function(){
+  var v=document.querySelector('[data-video]');if(!v)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.controls=true;return;}
+  new IntersectionObserver(function(e){if(e[0].isIntersecting){var r=v.play();if(r)r.catch(function(){v.controls=true;});}else v.pause();},{threshold:.2}).observe(v);
+})();
