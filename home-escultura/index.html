@@ -19,12 +19,12 @@
 <style>
 .topo{opacity:.999} /* sem isto o navegador recorta a cena por baixo do menu */
 /* filme da escultura */
-.esc{position:relative;height:720vh}
+.esc{position:relative;height:500vh}
 .esc__palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--papel)}
 .esc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .esc__cena{position:absolute;top:calc(50% + 46px);left:max(var(--margem),calc((100vw - var(--largura))/2 + var(--margem)));width:min(560px,46vw);transform:translateY(-50%);color:var(--claro);pointer-events:none}
 .esc__cena a{pointer-events:auto}.esc__cena--clara{color:var(--tinta)}
-.esc .titulo{font-size:clamp(38px,4.9vw,70px);margin-bottom:20px}.esc .titulo b{color:var(--laranja)}.esc__cena+.esc__cena .titulo b,.serv .titulo b{display:block;text-wrap:balance}
+.esc .titulo{font-size:clamp(38px,4.9vw,70px);margin-bottom:20px}.esc .titulo b{color:var(--laranja)}.esc__cena+.esc__cena .titulo b,.serv .titulo b{display:block;text-wrap:balance}.esc .titulo--solto b{display:inline!important}
 .esc .lead{color:var(--claro-2);max-width:480px}.esc__cena--clara .lead{color:var(--tinta-2)}
 .esc .botoes{margin-top:28px}.esc__par{display:none}
 .esc__pilares{display:grid;gap:14px;margin-top:4px}.esc__pilares div{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:baseline;padding-top:14px;border-top:1px solid var(--fio-claro)}
@@ -50,7 +50,7 @@
 .convite .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}.convite img{height:min(72vh,620px);width:auto;margin:auto}.convite .botoes{margin-top:28px}.convite .lead{color:var(--claro-2)}
 @media(max-width:859px){
  .no-filme .whats-flutua{opacity:0;pointer-events:none}.vit .titulo b{display:block}
- .esc{height:640vh}.esc__cena{left:var(--margem);right:var(--margem);width:auto;top:auto;bottom:4.5vh;transform:none}
+ .esc{height:400vh}.esc__cena{left:var(--margem);right:var(--margem);width:auto;top:auto;bottom:4.5vh;transform:none}
  .esc .titulo{font-size:34px;margin-bottom:12px}.esc .lead{font-size:17px;line-height:1.45}.esc .botoes{margin-top:18px}
  .esc__pilares{gap:8px}.esc__pilares div{grid-template-columns:90px 1fr;gap:12px;padding-top:8px}.esc__pilares dt{font-size:18px}.esc__pilares dd{font-size:16px}
  .sinais__grade{grid-template-columns:1fr;gap:10px;margin-top:28px}.sinais button{min-height:0;font-size:18px;padding:20px 20px 20px 60px}.sinais button::before{left:20px;top:20px}.sinais button[aria-pressed=true]::after{left:26px;top:26px}
@@ -138,15 +138,15 @@ main>.secao{overflow:visible;overflow-x:clip}
       <p class="lead">Posicionamento e reposicionamento de marcas, com Inteligência Artificial aplicada ao seu negócio.</p>
       <div class="botoes"><a class="botao botao--laranja" data-whats href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20marca%20com%20a%20KA." target="_blank" rel="noopener">Vamos posicionar a sua marca?</a></div><img class="esc__par" src="/images/escultura/1-pedra.webp" alt="Bloco de pedra bruta" loading="lazy">
     </div>
-    <div class="esc__cena" data-de=".2" data-ate=".35">
+    <div class="esc__cena" data-de=".205" data-ate=".345">
       <h2 class="titulo">Não somos <b>uma agência.</b></h2>
       <p class="lead">A agência executa. O branding direciona. Somos um escritório de branding: definimos quem a marca é e por que merece ser escolhida.</p>
     </div>
-    <div class="esc__cena" data-de=".42" data-ate=".56">
-      <h2 class="titulo">Sem perceber o valor, <b>o cliente compara preço.</b></h2>
+    <div class="esc__cena" data-de=".42" data-ate=".555">
+      <h2 class="titulo titulo--solto">Sem perceber o valor, <b>o&nbsp;cliente compara preço.</b></h2>
       <p class="lead">Nosso trabalho é revelar o valor que já existe na sua empresa e torná‑lo claro para você e para os seus clientes.</p><img class="esc__par" src="/images/escultura/2-luz.webp" alt="A pedra se abre e mostra uma luz laranja" loading="lazy">
     </div>
-    <div class="esc__cena" data-de=".63" data-ate=".78">
+    <div class="esc__cena" data-de=".63" data-ate=".775">
       <h2 class="titulo">A marca se constrói <b>de dentro para fora.</b></h2>
       <dl class="esc__pilares"><div><dt>Essência</dt><dd>O que a marca é na raiz.</dd></div><div><dt>Clareza</dt><dd>O que ela representa e como se posiciona.</dd></div><div><dt>Direção</dt><dd>Como ela se expressa, em palavras e em imagem.</dd></div></dl><img class="esc__par" src="/images/escultura/3-forma.webp" alt="A escultura surge de dentro da pedra" loading="lazy">
     </div>
