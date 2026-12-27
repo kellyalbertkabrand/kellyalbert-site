@@ -217,15 +217,16 @@ main>.secao{overflow:visible;overflow-x:clip}
 .convite .lead{max-width:460px;text-wrap:balance}
 /* pedra que se transforma e pedra com a lanterna */
 .bloco{position:relative;display:block;aspect-ratio:590/975;height:min(66vh,580px);max-width:100%}.obra__img .bloco img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;filter:none;animation:none;transform:none}
-[data-revela]{cursor:pointer}[data-revela] canvas{position:absolute;left:-30%;top:-14%;width:160%;height:128%;pointer-events:none}
+[data-revela]{cursor:pointer}[data-revela] canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .valor .bloco{height:min(64vh,560px)}
 .estilhacos{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.obra__txt{position:relative;z-index:3}
 /* abertura mais junta */
 .abre .titulo{line-height:1.02}.obra.abre .obra__txt p{margin-top:12px}.abre .botoes{margin-top:20px}
-/* botão com luz fria */
-.luz-fria{position:relative;overflow:hidden;transition:box-shadow .6s ease,background-color .3s}.luz-fria::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:38%;background:linear-gradient(100deg,transparent,rgba(232,246,255,.85),transparent);transform:skewX(-18deg);opacity:0}
-.luz-fria.acesa,.luz-fria:hover,.luz-fria:focus-visible{box-shadow:0 0 0 1.5px rgba(226,243,255,.9),0 0 18px rgba(190,226,255,.75),0 0 46px rgba(140,195,235,.55)}
-.luz-fria.acesa::after,.luz-fria:hover::after{animation:luz-passa 2.8s ease-in-out .15s infinite}@keyframes luz-passa{0%{left:-45%;opacity:0}12%{opacity:1}42%{left:110%;opacity:1}43%,100%{left:110%;opacity:0}}
+/* botão com luz fria: o botão inteiro se ilumina, sem borda de luz */
+.luz-fria.acesa{animation:luz-fria 4.2s ease-in-out .5s infinite}.luz-fria:hover,.luz-fria:focus-visible{animation:none;background:#E6F3FB;color:var(--marinho)}
+@keyframes luz-fria{0%,58%,100%{background-color:var(--laranja);color:var(--claro)}20%,36%{background-color:#E6F3FB;color:var(--marinho)}}
+/* o encontro das seções nunca mostra um fio no iPhone */
+.costura{height:49px!important;-webkit-mask:var(--mascara) 0 0/auto 48px repeat-x,linear-gradient(#000,#000) 0 100%/100% 4px no-repeat!important;mask:var(--mascara) 0 0/auto 48px repeat-x,linear-gradient(#000,#000) 0 100%/100% 4px no-repeat!important}
 /* para quem é: cada público entra em uma tela */
 .secao.publico{padding-block:clamp(56px,7vh,96px)}.publico .wrap{min-height:min(74vh,720px);display:flex;flex-direction:column;justify-content:center}.publico__sobre{font-size:clamp(18px,1.4vw,22px);font-weight:500;margin-bottom:12px;opacity:.75}
 .publico .titulo{font-size:clamp(40px,6vw,92px);line-height:1.02}.publico .titulo b{color:var(--laranja)}
@@ -245,7 +246,7 @@ main>.secao{overflow:visible;overflow-x:clip}
  .momento .luzes,.quempra__grade,.naoe ul,.vm__lista{grid-template-columns:1fr}.luzes li{padding-left:38px}.resultado .obra__img img{height:min(42svh,340px)}.vm__lista li{padding:10px 0}}
 @media(min-width:501px) and (max-width:859px){.vm__lista{grid-template-columns:1fr 1fr}}
 @media(max-height:500px) and (orientation:landscape){.abre .wrap,.valor .wrap,.resultado .wrap{grid-template-columns:1.2fr 1fr}.abre .obra__img{order:0}.abre .titulo{font-size:30px}.abre .bloco,.valor .bloco{height:60svh}.resultado .wrap{grid-template-columns:1fr 1.4fr}}
-@media(prefers-reduced-motion:reduce){.luzes li,.publico *{transition:none!important}.luz-fria::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.luzes li,.publico *{transition:none!important}.luz-fria{animation:none!important}}
 </style>
 </head>
 <body>
@@ -286,9 +287,9 @@ main>.secao{overflow:visible;overflow-x:clip}
 <main>
 <section class="obra obra--1 abre"><div class="wrap"><div class="obra__txt"><h1 class="titulo">Projeto de Posicionamento e <b>Reposicionamento de Marca.</b></h1>
   <p>Conduzido pelo <strong>Método Marca com Essência©,</strong> um método autoral que constrói a marca de dentro para fora.</p>
-  <div class="botoes"><a class="botao botao--laranja luz-fria" href="/projetodeposicionamento">Quero falar com a equipe</a></div></div><span class="obra__img"><span class="bloco" data-revela="/images/escultura/1-pedra.webp|/images/escultura/2-luz.webp|/images/escultura/4-marca.webp"><img src="/images/escultura/1-pedra.webp" alt="Uma pedra bruta ganha luz por dentro, explode em pixels e revela um busto de mármore"><canvas aria-hidden="true"></canvas></span></span></div></section>
-<section class="obra obra--2 valor"><div class="wrap"><div class="obra__txt"><h2 class="titulo titulo--m">Quando o empresário não entende o valor do seu negócio, <b>o cliente também não percebe.</b></h2>
-  <p>O valor já está <strong>dentro da marca,</strong> como o busto está dentro da pedra. Enquanto ninguém o enxerga, a empresa é comparada apenas por preço.</p><p>Nosso trabalho é <strong>revelar o valor que já existe</strong> e torná-lo claro para você, sua equipe e seus clientes.</p></div><span class="obra__img"><span class="bloco" data-revela="/images/escultura/1-pedra.webp|/images/escultura/2-luz.webp|/images/escultura/4-marca.webp"><img src="/images/escultura/1-pedra.webp" alt=""><canvas aria-hidden="true"></canvas></span></span></div></section>
+  <div class="botoes"><a class="botao botao--laranja luz-fria" href="/projetodeposicionamento">Quero falar com a equipe</a></div></div><span class="obra__img"><span class="bloco" data-revela="/images/escultura/1-pedra.webp|/images/escultura/2-luz.webp|/images/escultura/4-marca.webp"><img src="/images/escultura/1-pedra.webp" alt="Uma pedra bruta ganha luz por dentro, e um busto de mármore é esculpido nela, de cima para baixo"><canvas aria-hidden="true"></canvas></span></span></div></section>
+<section class="obra obra--2 valor"><div class="wrap"><div class="obra__txt"><h2 class="titulo titulo--m">Quando a empresa não entende o seu valor e diferenciais, <b>o cliente também não percebe.</b></h2>
+  <p>O valor já está <strong>dentro da marca,</strong> como o busto é esculpido na pedra. Enquanto ninguém enxerga esse valor, a empresa é comparada apenas por preço.</p><p>Nosso trabalho é <strong>revelar o valor que já existe</strong> e torná-lo claro para você, sua equipe e seus clientes.</p></div><span class="obra__img"><span class="bloco" data-revela="/images/escultura/1-pedra.webp|/images/escultura/2-luz.webp|/images/escultura/4-marca.webp"><img src="/images/escultura/1-pedra.webp" alt=""><canvas aria-hidden="true"></canvas></span></span></div></section>
 <section class="secao secao--papel momento"><div class="wrap">
   <h2 class="titulo">Quando é o momento de posicionar ou <b>reposicionar a sua marca?</b></h2>
   <ul class="luzes" data-acende><li>Quando a sua empresa cresceu, mas a <b>marca ficou para trás.</b></li><li>Quando o cliente <b>compara só por preço.</b></li><li>Se a comunicação <b>não mostra a qualidade</b> do que você entrega.</li><li>Quando cada funcionário <b>fala e entende a empresa</b> de um jeito.</li><li>Se a sua marca <b>se parece com a concorrência.</b></li><li>Ou quando tudo <b>depende de você</b> para ser explicado.</li></ul>

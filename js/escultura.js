@@ -198,7 +198,8 @@ var KA_PASSAGEM=(function(){
   new IntersectionObserver(function(e){if(e[0].isIntersecting){var r=v.play();if(r)r.catch(function(){v.controls=true;});}else v.pause();},{threshold:.2}).observe(v);
 })();
 
-/* Revelação: a pedra bruta ganha luz, treme e explode em pixels, e o busto aparece.
+/* Revelação: a pedra bruta ganha luz e o busto é esculpido, de cima para baixo.
+   A pedra cede aos poucos, em lascas, e um pó fino cai de onde ela está sendo trabalhada.
    Acontece quando a cena entra na tela; um toque na pedra repete.
    Sem suporte ou com movimento reduzido, fica a imagem final. */
 document.querySelectorAll('[data-revela]').forEach(function(F){
@@ -206,52 +207,60 @@ document.querySelectorAll('[data-revela]').forEach(function(F){
   var gl=!matchMedia('(prefers-reduced-motion:reduce)').matches&&cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
   function parado(){capa.src=fontes[FIM];cv.style.display='none';capa.style.opacity=1;}
   if(!gl){parado();return;}
+  var VS='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+  var FS='precision highp float;varying vec2 u;uniform sampler2D A,B;uniform float t,talha;'+
+  'float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}'+
+  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}'+
+  'void main(){vec4 a=texture2D(A,u),b=texture2D(B,u);float k=t,s=0.;'+
+  /* frente de trabalho: desce pela pedra com contorno de lascas, e um grão bem fino na borda */
+  'if(talha>.5){float r=u.y+(n(u*vec2(6.,11.))-.5)*.2+(n(u*vec2(26.,44.))-.5)*.06+(h(floor(u*vec2(240.,396.)))-.5)*.035;k=smoothstep(0.,1.,(t*1.42-.15-r)/.085);s=4.*k*(1.-k);}'+
+  'vec4 o=mix(a,b,k);o.rgb+=vec3(.34,.2,.1)*s*o.a*.55;gl_FragColor=o;}';
   function sh(tp,s){var x=gl.createShader(tp);gl.shaderSource(x,s);gl.compileShader(x);return x;}
-  var P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,KA_PASSAGEM[0]));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,KA_PASSAGEM[1]));gl.bindAttribLocation(P,0,'p');gl.linkProgram(P);
+  var P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(P,0,'p');gl.linkProgram(P);
   if(!gl.getProgramParameter(P,gl.LINK_STATUS)){parado();return;}gl.useProgram(P);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-  var U={};['A','B','tela','org','tam','t','cel','tempo'].forEach(function(n){U[n]=gl.getUniformLocation(P,n);});
-  /* camada dos estilhaços: ocupa a cena inteira, na frente da pedra e atrás do texto */
+  var U={};['A','B','t','talha'].forEach(function(n){U[n]=gl.getUniformLocation(P,n);});
+  /* pó da pedra: ocupa a cena, na frente do busto e atrás do texto */
   var es=document.createElement('canvas');es.className='estilhacos';es.setAttribute('aria-hidden','true');cena.appendChild(es);var cx=es.getContext('2d');
-  var tex=[],cores=[],falta=fontes.length,ini=0,ant=0,vis=false,vivo=false,peda=[],clarao=0,soltou=[];
-  /* começo e duração de cada passagem, e a força da explosão */
-  var PASSOS=[{de:900,dur:1100,n:.3,f:.5},{de:2900,dur:650,n:1,f:1}],TOTAL=PASSOS[1].de+PASSOS[1].dur;
+  var tex=[],linhas=[],falta=fontes.length,ini=0,ant=0,vis=false,vivo=false,po=[],resto=0;
+  /* tempos em milissegundos: a luz surge e depois o busto é esculpido */
+  var LUZ=700,LUZ_DUR=1500,TALHA=2500,TALHA_DUR=5200,TOTAL=TALHA+TALHA_DUR,NL=66;
   fontes.forEach(function(s,i){var im=new Image();im.onload=function(){var x=tex[i]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
     [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(z){gl.texParameteri(gl.TEXTURE_2D,z[0],z[1]);});
-    if(i<FIM){var a=document.createElement('canvas');a.width=40;a.height=66;var g=a.getContext('2d');g.drawImage(im,0,0,40,66);var d=g.getImageData(0,0,40,66).data,l=[];
-      for(var q=0;q<40*66;q++)if(d[q*4+3]>200)l.push([(q%40+.5)/40,(Math.floor(q/40)+.5)/66,'rgb('+d[q*4]+','+d[q*4+1]+','+d[q*4+2]+')']);cores[i]=l;}
+    /* de onde sai o pó: os pontos da pedra, linha por linha, com a cor de cada um */
+    if(i===0){var a=document.createElement('canvas');a.width=40;a.height=NL;var g=a.getContext('2d');g.drawImage(im,0,0,40,NL);var d=g.getImageData(0,0,40,NL).data;
+      for(var y=0;y<NL;y++){linhas[y]=[];for(var q=0;q<40;q++){var c=(y*40+q)*4;if(d[c+3]>200)linhas[y].push([(q+.5)/40,'rgb('+d[c]+','+d[c+1]+','+d[c+2]+')']);}}}
     if(!--falta)acorda();};im.onerror=parado;im.src=s;});
-  function explode(i){var p=PASSOS[i],a=F.getBoundingClientRect(),c=cena.getBoundingClientRect(),w=a.width,h=a.height,x0=a.left-c.left,y0=a.top-c.top,l=cores[i],n=Math.round((innerWidth<860?900:1500)*p.n),fino=innerWidth<860?.8:1.25;
-    for(var k=0;k<n;k++){var o=l[Math.floor(Math.random()*l.length)],dx=o[0]-.5,dy=(o[1]-.5)*1.3,ang=Math.atan2(dy,dx)+(Math.random()-.5)*.7,v=(.25+Math.pow(Math.random(),2)*1.9)*h*1.15*p.f,r=Math.random();
-      peda.push({x:x0+o[0]*w,y:y0+o[1]*h,vx:Math.cos(ang)*v,vy:Math.sin(ang)*v-h*.22*p.f,s:(r<.72?2+Math.random()*3:r<.95?5+Math.random()*4:9+Math.random()*6)*fino,c:Math.random()<.2?'#D86F2A':Math.random()<.07?'#8CC3DB':o[2],v:0,m:.9+Math.random()*1.5});}
-    clarao=p.f;}
-  function estilhacos(dt){var d=Math.min(devicePixelRatio||1,2),W=cena.clientWidth,H=cena.clientHeight;
-    if(!peda.length&&clarao<=.01){if(es.width>1){es.width=es.height=1;}return false;}
+  function solta(av,dt){var a=F.getBoundingClientRect(),c=cena.getBoundingClientRect(),w=a.width,h=a.height,x0=a.left-c.left,y0=a.top-c.top;
+    resto+=dt*(innerWidth<860?170:260);
+    for(;resto>=1;resto--){var y=av*1.42-.2+(Math.random()-.5)*.17,l=linhas[Math.floor(y*NL)];if(!l||!l.length)continue;
+      /* mais pó nas laterais, onde sobra pedra */
+      var r=Math.random(),o=l[Math.floor((r<.7?(Math.random()<.5?r*r*.7:1-r*r*.7):Math.random())*(l.length-.01))],lado=o[0]-.5;
+      po.push({x:x0+o[0]*w,y:y0+y*h,vx:(lado*1.1+(Math.random()-.5)*.35)*h*.13,vy:-Math.random()*h*.035,s:.7+Math.random()*Math.random()*1.9,c:Math.random()<.07?'#D86F2A':o[1],v:0,m:1.3+Math.random()*1.7,f:Math.random()*6});}}
+  function poeira(dt){var d=Math.min(devicePixelRatio||1,2),W=cena.clientWidth,H=cena.clientHeight;
+    if(!po.length){if(es.width>1)es.width=es.height=1;return false;}
     if(es.width!==Math.round(W*d)||es.height!==Math.round(H*d)){es.width=Math.round(W*d);es.height=Math.round(H*d);}
     cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,W,H);
-    if(clarao>.01){var a=F.getBoundingClientRect(),c=cena.getBoundingClientRect(),x=a.left-c.left+a.width/2,y=a.top-c.top+a.height/2,R=a.height*(1.25-clarao*.35),g=cx.createRadialGradient(x,y,0,x,y,R);
-      g.addColorStop(0,'rgba(255,246,232,'+(.95*clarao)+')');g.addColorStop(.3,'rgba(240,150,80,'+(.6*clarao)+')');g.addColorStop(1,'rgba(216,111,42,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);clarao*=Math.exp(-dt*4.2);}
-    peda=peda.filter(function(p){p.v+=dt;if(p.v>p.m)return false;var k=Math.exp(-dt*1.9);p.vx*=k;p.vy=p.vy*k+260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.globalAlpha=Math.min(1,(p.m-p.v)/(p.m*.55));cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s);return true;});cx.globalAlpha=1;return true;}
-  /* a tela do desenho é maior que a pedra, para a poeira ter para onde ir */
-  function desenha(i,t){var d=Math.min(devicePixelRatio||1,2),W=Math.round(cv.offsetWidth*d),H=Math.round(cv.offsetHeight*d),w=F.offsetWidth*d,h=F.offsetHeight*d;
+    po=po.filter(function(p){p.v+=dt;if(p.v>p.m)return false;p.vx*=Math.exp(-dt*.7);p.vy+=34*dt;p.x+=(p.vx+Math.sin(p.v*2+p.f)*5)*dt;p.y+=p.vy*dt;
+      cx.globalAlpha=.85*Math.min(1,p.v/.18)*Math.min(1,(p.m-p.v)/(p.m*.6));cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s);return true;});cx.globalAlpha=1;return true;}
+  function desenha(a,b,t,talha){var d=Math.min(devicePixelRatio||1,2),W=Math.round(cv.offsetWidth*d),H=Math.round(cv.offsetHeight*d);
     if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex[Math.min(i+1,FIM)]);
-    gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);gl.uniform2f(U.tela,W,H);gl.uniform2f(U.org,(W-w)/2,(H-h)/2);gl.uniform2f(U.tam,w,h);
-    gl.uniform1f(U.t,t);gl.uniform1f(U.cel,Math.round((innerWidth<860?2.5:3.5)*d));gl.uniform1f(U.tempo,0);gl.drawArrays(gl.TRIANGLES,0,3);capa.style.opacity=0;}
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[a]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex[b]);
+    gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);gl.uniform1f(U.t,t);gl.uniform1f(U.talha,talha);gl.drawArrays(gl.TRIANGLES,0,3);capa.style.opacity=0;}
+  function lim(x){return Math.max(0,Math.min(1,x));}
   function quadro(ts){if(!vis){vivo=false;ant=0;return;}ini=ini||ts;var dt=Math.min(.05,(ts-(ant||ts))/1000),q=ts-ini;ant=ts;
-    var i=q<PASSOS[0].de+PASSOS[0].dur?0:1,p=PASSOS[i],t=Math.max(0,Math.min(1,(q-p.de)/p.dur));
-    PASSOS.forEach(function(x,k){if(!soltou[k]&&q>=x.de+x.dur*.12){soltou[k]=true;explode(k);}});
-    if(q>=TOTAL)desenha(FIM,0);else desenha(i,t*t*(3-2*t));F.dataset.fase=q>=TOTAL?FIM:i+(t>.5?1:0);
-    /* a pedra treme cada vez mais, até estourar; o busto chega com um impulso */
-    var tr=i===1&&t===0?Math.pow((q-2000)/900,2)*5:0,e=q>PASSOS[1].de?1+.13*Math.exp(-(q-PASSOS[1].de)/260):1;
-    cv.style.transform='translate('+((Math.random()-.5)*tr).toFixed(1)+'px,'+((Math.random()-.5)*tr).toFixed(1)+'px) scale('+e.toFixed(3)+')';
-    var ha=estilhacos(dt);if(q>TOTAL+1500&&!ha){cv.style.transform='';vivo=false;ant=0;return;}requestAnimationFrame(quadro);}
-  function acorda(){if(vivo||falta||!vis||(ini&&F.dataset.fase==FIM&&!peda.length))return;vivo=true;requestAnimationFrame(quadro);}
-  function zera(){ini=0;soltou=[];peda=[];clarao=0;F.dataset.fase=0;}
-  new IntersectionObserver(function(e){var a=e[0].isIntersecting;if(!a&&F.dataset.fase==FIM){zera();}vis=a;if(a&&!ini&&!falta)desenha(0,0);acorda();},{threshold:.45}).observe(F);
+    if(q<TALHA){var l=lim((q-LUZ)/LUZ_DUR);desenha(0,1,l*l*(3-2*l),0);F.dataset.fase=l>.5?1:0;}
+    else if(q<TOTAL){
+      /* avança em golpes suaves, no ritmo de quem esculpe */
+      var x=lim((q-TALHA)/TALHA_DUR),g=x*13,i=Math.floor(g),f=g-i;f=f*f*(3-2*f);var av=.45*x+.55*(i+f)/13;desenha(1,FIM,av,1);solta(av,dt);F.dataset.fase=1;F.dataset.talha=av.toFixed(2);}
+    else{desenha(FIM,FIM,0,0);F.dataset.fase=FIM;}
+    var ha=poeira(dt);if(q>=TOTAL&&!ha){vivo=false;ant=0;return;}requestAnimationFrame(quadro);}
+  function acorda(){if(vivo||falta||!vis||(ini&&F.dataset.fase==FIM&&!po.length))return;vivo=true;requestAnimationFrame(quadro);}
+  function zera(){ini=0;po=[];resto=0;F.dataset.fase=0;}
+  new IntersectionObserver(function(e){var a=e[0].isIntersecting;if(!a&&F.dataset.fase==FIM)zera();vis=a;if(a&&!ini&&!falta)desenha(0,0,0,0);acorda();},{threshold:.45}).observe(F);
   F.addEventListener('click',function(){zera();acorda();});
-  addEventListener('resize',function(){if(!vivo&&!falta)desenha(F.dataset.fase==FIM?FIM:0,0);});
+  addEventListener('resize',function(){if(!vivo&&!falta){var i=F.dataset.fase==FIM?FIM:0;desenha(i,i,0,0);}});
 });
 
 /* Botões com luz fria: acendem quando passam pela parte central da tela */
