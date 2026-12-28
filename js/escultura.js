@@ -278,3 +278,30 @@ document.querySelectorAll('[data-revela]').forEach(function(F){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('entrou',e.isIntersecting||e.boundingClientRect.top<0);});},{rootMargin:'0px 0px -32% 0px'});
   l.forEach(function(e){io.observe(e);});
 })();
+
+/* Montagem: a peça se forma em pequenos cubos, que chegam devagar e se encaixam.
+   Acontece quando entra na tela; um toque repete. Com movimento reduzido, fica a imagem pronta. */
+(function(){
+  var F=document.querySelector('[data-monta]');if(!F||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var im=F.querySelector('img'),cv=document.createElement('canvas'),cx=cv.getContext('2d'),N=52,DUR=5200,p=[],vis=false,vivo=false,ini=0,pronto=false;
+  cv.setAttribute('aria-hidden','true');F.appendChild(cv);
+  function prepara(){var a=document.createElement('canvas');a.width=a.height=N;var g=a.getContext('2d');g.drawImage(im,0,0,N,N);var d=g.getImageData(0,0,N,N).data;
+    for(var y=0;y<N;y++)for(var x=0;x<N;x++)if(d[(y*N+x)*4+3]>8){var u=x/N,r=Math.random();
+      /* o rosto se forma primeiro e os cubos soltos chegam por último */
+      p.push({x:x,y:y,a:Math.max(0,.62*(1-u)+.12*r-.06),dx:-(.25+r*.75)*N*.5,dy:(Math.random()-.5)*N*.7,s:.35+Math.random()*.4});}
+    pronto=true;acorda();}
+  function quadro(ts){if(!vis){vivo=false;return;}ini=ini||ts;var d=Math.min(devicePixelRatio||1,2),W=Math.round(F.offsetWidth*d),q=(ts-ini-300)/DUR,L=im.naturalWidth/N,k=W/N;
+    if(cv.width!==Math.round(W*1.7)){cv.width=Math.round(W*1.7);cv.height=Math.round(W*1.3);}
+    cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.translate(Math.round(W*.5),Math.round(W*.15));
+    if(q>=1){cx.drawImage(im,0,0,W,W);F.classList.add('montada');vivo=false;return;}
+    p.forEach(function(c){var t=Math.max(0,Math.min(1,(q-c.a)/.36));if(!t)return;var e=1-Math.pow(1-t,3),f=1-e,z=c.s+(1-c.s)*e,x=(c.x+c.dx*f)*k,y=(c.y+c.dy*f*f)*k;
+      cx.globalAlpha=Math.min(1,t*3);
+      if(t>=1){var x0=Math.round(c.x*k),y0=Math.round(c.y*k);cx.drawImage(im,c.x*L,c.y*L,L,L,x0,y0,Math.round((c.x+1)*k)-x0,Math.round((c.y+1)*k)-y0);}
+      else cx.drawImage(im,c.x*L,c.y*L,L,L,x+k*(1-z)/2,y+k*(1-z)/2,k*z,k*z);});cx.globalAlpha=1;requestAnimationFrame(quadro);}
+  function acorda(){if(vivo||!pronto||!vis||F.classList.contains('montada'))return;vivo=true;requestAnimationFrame(quadro);}
+  function zera(){ini=0;F.classList.remove('montada');}
+  F.classList.add('monta');if(im.complete&&im.naturalWidth)prepara();else im.addEventListener('load',prepara);
+  new IntersectionObserver(function(e){var a=e[0].isIntersecting;if(!a&&F.classList.contains('montada'))zera();vis=a;acorda();},{threshold:.3}).observe(F);
+  F.addEventListener('click',function(){if(!vivo){zera();acorda();}});
+  addEventListener('resize',function(){if(F.classList.contains('montada')){F.classList.remove('montada');ini=-1e9;acorda();}});
+})();
