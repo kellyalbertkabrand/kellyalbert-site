@@ -52,5 +52,34 @@ body.case-ka::before,body.case-ka::after{content:none!important}
 /* convite final centralizado, com o desenho em cima */
 .case-fim .wrap{text-align:center}.case-fim img{display:block;margin:0 auto 28px;height:min(38vh,400px);width:auto;max-width:100%}
 .case-ka .case-fim p{max-width:560px;margin-left:auto;margin-right:auto}
-/* Suvinil: laranja do logo pede texto escuro */
-.case-abre--escuro,.case-ka .case-abre--escuro p,.case-ka .case-abre--escuro h1{color:var(--marinho)!important}
+/* ===== a página inteira na cor da marca: --c fundo, --d tom para números e rótulos sobre papel ===== */
+body.case-ka{background:var(--c)}
+.case-abre{padding-bottom:clamp(20px,3vw,40px)}
+.case-abre .wrap{text-align:center}
+.case-ka .case-abre h1{margin-left:0}
+.case-abre__txt{margin-left:auto;margin-right:auto}
+.case-ka .case-abre__tipo{font-size:clamp(18px,1.6vw,24px)!important}
+body.case-ka .section.section{background:var(--c)!important;color:var(--claro);text-align:center;padding-top:clamp(30px,4vw,56px)}
+body.case-ka .section.section *{color:inherit!important;text-align:center!important}
+body.case-ka .section.section p,body.case-ka .section.section li{font-weight:400;text-wrap:balance;max-width:760px;margin-left:auto;margin-right:auto}
+body.case-ka .section.section [style*="border-top"],body.case-ka .section.section [style*="border-bottom"]{border-color:rgba(255,255,255,.3)!important;padding-left:0!important;padding-right:0!important}
+body.case-ka .section.section ul{list-style:none;padding:0!important}
+body.case-ka .section.section li+li{margin-top:.5rem}
+body.case-ka .section.section .line{background:var(--claro)!important;margin-left:auto;margin-right:auto}
+body.case-ka .section.section .label,body.case-ka .section.section .ram-label{display:inline-block;background:var(--papel)!important;color:var(--d)!important;border-radius:100px;padding:9px 22px!important;font-size:16px!important;letter-spacing:.03em!important;margin-bottom:18px}
+body.case-ka .section.section .csec{margin:clamp(44px,5vw,72px) 0 20px}
+body.case-ka .section.section .csec .label{font-size:clamp(20px,2vw,28px)!important;padding:12px 32px!important;margin:0}
+body.case-ka .section.section .cd,body.case-ka .section.section .ch,body.case-ka .section.section .cetapa{background:var(--papel)!important;border:0!important;border-radius:16px;color:var(--tinta)!important}
+body.case-ka .section.section .cd-i .n,body.case-ka .section.section .cetapa .num{color:var(--d)!important;font-weight:300!important}
+body.case-ka .section.section .ch>p:first-child{color:var(--d)!important;font-weight:500}
+body.case-ka .section.section .cp{background:var(--papel)!important;border:0!important;color:var(--d)!important}
+body.case-ka .section.section .ka-back-cases{color:var(--claro)!important;border-color:var(--claro)!important}
+body.case-ka .section.section .ka-back-cases:hover{background:var(--papel)!important;color:var(--d)!important}
+/* laranjas pedem letra mais firme para ler bem em branco */
+body.case-claro .section.section p,body.case-claro .section.section li,body.case-claro .case-abre__txt{font-weight:500!important}
+body.case-claro .section.section h2,body.case-claro .case-abre h1{font-weight:400!important}
+body.case-claro .section.section .ch>p:first-child{font-weight:600!important}
+.case-ka .case-abre h1{max-width:none!important}
+body.case-ka .section.section p,body.case-ka .section.section h2,body.case-ka .section.section h3{margin-left:auto!important;margin-right:auto!important}
+body.case-ka .section.section .label,body.case-ka .section.section .ram-label{margin-top:22px}
+@media(max-width:640px){body.case-claro.case-ka .case-abre h1{font-size:min(12.6vw,60px)!important}}

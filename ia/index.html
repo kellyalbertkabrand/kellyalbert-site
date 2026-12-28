@@ -107,7 +107,7 @@
 .casos__lista{width:min(1080px,100% - 2*var(--margem));margin:clamp(32px,5vw,64px) auto 0;display:grid;gap:clamp(44px,6vw,88px)}
 .caso{display:block;color:inherit}.caso__img{display:block;overflow:hidden;border-radius:18px;box-shadow:0 30px 70px rgba(5,10,16,.3)}
 .caso__img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .8s ease}.caso:hover img{transform:scale(1.03)}
-.caso__pe{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:baseline;padding-top:20px}.caso__pe b{font-size:clamp(23px,2.6vw,34px);line-height:1.15}.caso__pe span{color:var(--claro);font-size:18px}.caso__pe i{font-style:normal;font-size:26px;transition:transform .25s}.caso:hover i{transform:translateX(8px)}
+.caso__pe{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:baseline;padding-top:18px}.caso__pe b{font-size:clamp(23px,2.6vw,34px);line-height:1.15}.caso__pe span{color:var(--claro);font-size:18px;line-height:1.2}.caso__pe i{font-style:normal;font-size:26px;transition:transform .25s}.caso:hover i{transform:translateX(8px)}
 .casos__ver{text-align:center;margin-top:clamp(44px,6vw,80px)}.casos__ver .botao{background:var(--papel);color:var(--marinho);border-color:var(--papel)}
 /* setas no meio da altura dos depoimentos */
 .depo-secao .cabeca .rotulo{margin-bottom:6px}
@@ -119,7 +119,7 @@
 .depo__item--curto blockquote{font-size:23px;line-height:1.45}
 @media(max-width:859px){
  .esc__pontos{right:4px;top:36%}
- .caso__pe{grid-template-columns:1fr auto;gap:2px 16px;padding-top:14px}.caso__pe span{grid-row:2;font-size:17px}.caso__pe i{grid-row:1/3;grid-column:2;align-self:center}.caso__img{border-radius:12px}.depo-palco .depo__nav button{width:46px;height:46px;margin-top:-23px}.depo-palco .depo__nav [data-dir="-1"]{left:-20px;width:40px;height:40px;margin-top:-20px}.depo-palco [data-dir="1"]{right:auto;left:calc(84vw - 23px)}.depo__item{padding:26px}.depo__item blockquote{font-size:17px}.depo__item--curto blockquote{font-size:21px}
+ .caso__pe{grid-template-columns:1fr auto;gap:0 16px;padding-top:14px}.caso__pe span{grid-row:2;font-size:17px}.caso__pe i{grid-row:1/3;grid-column:2;align-self:center}.caso__img{border-radius:12px}.depo-palco .depo__nav button{width:46px;height:46px;margin-top:-23px}.depo-palco .depo__nav [data-dir="-1"]{left:-20px;width:40px;height:40px;margin-top:-20px}.depo-palco [data-dir="1"]{right:auto;left:calc(84vw - 23px)}.depo__item{padding:26px}.depo__item blockquote{font-size:17px}.depo__item--curto blockquote{font-size:21px}
 
  /* celular: abertura só com a pergunta, cena final em laranja, menu em gelo com traços pretos */
  .esc__cena:first-of-type .lead,.esc__cena:first-of-type .botoes{display:none}
@@ -277,6 +277,7 @@ main>.secao{overflow:visible;overflow-x:clip}
     <ul class="topo__menu">
       <li><a href="/">Home</a></li>
       <li><a href="/sobre">Sobre</a></li>
+      <li><a href="/portfoliodeclientes">Portfólio de clientes</a></li>
       <li class="topo__sub"><button type="button" aria-haspopup="true">Serviços</button>
         <ul class="topo__lista">
           <li><a href="/programa">Projeto de Posicionamento<small>Começo, meio e fim, de 2 a 4 meses</small></a></li>
@@ -284,7 +285,6 @@ main>.secao{overflow:visible;overflow-x:clip}
           <li><a href="/ia">IA para Marcas<small>Inteligência Artificial aplicada à sua marca</small></a></li>
         </ul>
       </li>
-      <li><a href="/cases">Cases</a></li>
     </ul>
     <a class="botao botao--laranja topo__cta" href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20da%20KA%20%7C%20Intelig%C3%AAncia%20para%20Marcas.%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20de%20voc%C3%AAs." target="_blank" rel="noopener">Fale conosco</a>
   </nav>
@@ -293,11 +293,11 @@ main>.secao{overflow:visible;overflow-x:clip}
 <div class="menu-cheio" role="dialog" aria-label="Menu">
   <a href="/">Home</a>
   <a href="/sobre">Sobre</a>
+  <a href="/portfoliodeclientes">Portfólio de <b>clientes</b></a>
   <span class="rotulo">Serviços</span>
   <a href="/programa">Projeto de <b>Posicionamento</b></a>
   <a href="/direcao">Direção de <b>Marca</b></a>
   <a href="/ia"><b>IA</b> para Marcas</a>
-  <a href="/cases">Cases</a>
   <a class="botao botao--laranja" href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20da%20KA%20%7C%20Intelig%C3%AAncia%20para%20Marcas.%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20de%20voc%C3%AAs." target="_blank" rel="noopener">Fale conosco</a>
 </div>
 <!-- /KA:TOPO -->
@@ -376,7 +376,7 @@ main>.secao{overflow:visible;overflow-x:clip}
   <div class="wrap">
     <div class="rodape__grade">
       <div><h4>Serviços</h4><ul><li><a href="/programa">Projeto de Posicionamento</a></li><li><a href="/direcao">Direção de Marca</a></li><li><a href="/ia">IA para Marcas</a></li></ul></div>
-      <div><h4>A KA</h4><ul><li><a href="/sobre">Sobre</a></li><li><a href="/cases">Cases</a></li></ul></div>
+      <div><h4>A KA</h4><ul><li><a href="/sobre">Sobre</a></li><li><a href="/portfoliodeclientes">Portfólio de clientes</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/5551993163333" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://instagram.com/kellyalbert.brand" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@kellyalbertbr" target="_blank" rel="noopener">TikTok</a></li></ul></div>
     </div>
     <div class="rodape__base"><span class="ka-junto">KA | Inteligência para Marcas · 2026</span><span>CNPJ: 15.096.943/0001-37</span><span><a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a></span></div>

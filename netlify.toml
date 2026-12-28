@@ -22,6 +22,22 @@
   to = "/ia/index.html"
   status = 200
 
+# Portfólio de clientes: mesma página de /cases
+[[redirects]]
+  from = "/portfoliodeclientes"
+  to = "/cases/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/portfolio-de-clientes"
+  to = "/cases/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/portfolio"
+  to = "/cases/index.html"
+  status = 200
+
 [[redirects]]
   from = "/cases"
   to = "/cases/index.html"

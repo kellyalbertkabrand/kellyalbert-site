@@ -104,12 +104,11 @@
 /* cases, um embaixo do outro; o fundo assume a cor de cada marca */
 .casos .titulo,.casos .lead{padding:0 var(--margem)}.casos .lead{text-align:center;color:var(--claro);margin:14px auto 0}
 .casos__lista{width:min(1080px,100% - 2*var(--margem));margin:clamp(32px,5vw,64px) auto 0;display:grid;gap:clamp(44px,6vw,88px)}
-.caso{display:block;color:inherit}.caso__nome{display:block;font-size:min(var(--t),190px);font-weight:800;line-height:.95;letter-spacing:-.04em;margin:0 0 clamp(14px,1.8vw,26px) -.04em;white-space:nowrap;color:#fff;opacity:.3}
+.caso{display:block;color:inherit}.caso__nome{display:block;font-size:min(var(--t),190px);font-weight:800;line-height:.95;letter-spacing:-.04em;margin:0 0 clamp(14px,1.8vw,26px) -.04em;white-space:nowrap;color:#fff;opacity:.13}
 @media(max-height:500px) and (orientation:landscape){.caso__nome{font-size:26vh}}
-.casos--escuro .caso__nome{opacity:.5}.casos--escuro .titulo,.casos--escuro .lead,.casos--escuro .caso__pe,.casos--escuro .caso__pe span{color:var(--marinho)!important}
 .caso__img{display:block;overflow:hidden;border-radius:18px;box-shadow:0 30px 70px rgba(5,10,16,.3)}
 .caso__img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .8s ease}.caso:hover img{transform:scale(1.03)}
-.caso__pe{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:baseline;padding-top:20px}.caso__pe b{font-size:clamp(23px,2.6vw,34px);line-height:1.15}.caso__pe span{color:var(--claro);font-size:18px}.caso__pe i{font-style:normal;font-size:26px;transition:transform .25s}.caso:hover i{transform:translateX(8px)}
+.caso__pe{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:baseline;padding-top:18px}.caso__pe b{font-size:clamp(23px,2.6vw,34px);line-height:1.15}.caso__pe span{color:var(--claro);font-size:18px;line-height:1.2}.caso__pe i{font-style:normal;font-size:26px;transition:transform .25s}.caso:hover i{transform:translateX(8px)}
 .casos__ver{text-align:center;margin-top:clamp(44px,6vw,80px)}.casos__ver .botao{background:var(--papel);color:var(--marinho);border-color:var(--papel)}
 /* setas no meio da altura dos depoimentos */
 .depo-secao .cabeca .rotulo{margin-bottom:6px}
@@ -121,7 +120,7 @@
 .depo__item--curto blockquote{font-size:23px;line-height:1.45}
 @media(max-width:859px){
  .esc__pontos{right:4px;top:36%}
- .caso__pe{grid-template-columns:1fr auto;gap:2px 16px;padding-top:14px}.caso__pe span{grid-row:2;font-size:17px}.caso__pe i{grid-row:1/3;grid-column:2;align-self:center}.caso__img{border-radius:12px}.depo-palco .depo__nav button{width:46px;height:46px;margin-top:-23px}.depo-palco .depo__nav [data-dir="-1"]{left:-20px;width:40px;height:40px;margin-top:-20px}.depo-palco [data-dir="1"]{right:auto;left:calc(84vw - 23px)}.depo__item{padding:26px}.depo__item blockquote{font-size:17px}.depo__item--curto blockquote{font-size:21px}
+ .caso__pe{grid-template-columns:1fr auto;gap:0 16px;padding-top:14px}.caso__pe span{grid-row:2;font-size:17px}.caso__pe i{grid-row:1/3;grid-column:2;align-self:center}.caso__img{border-radius:12px}.depo-palco .depo__nav button{width:46px;height:46px;margin-top:-23px}.depo-palco .depo__nav [data-dir="-1"]{left:-20px;width:40px;height:40px;margin-top:-20px}.depo-palco [data-dir="1"]{right:auto;left:calc(84vw - 23px)}.depo__item{padding:26px}.depo__item blockquote{font-size:17px}.depo__item--curto blockquote{font-size:21px}
 
  /* celular: abertura só com a pergunta, cena final em laranja, menu em gelo com traços pretos */
  .esc__cena:first-of-type .lead,.esc__cena:first-of-type .botoes{display:none}
@@ -303,17 +302,19 @@ a.obra .obra__txt>b{font-size:clamp(96px,13vw,210px);font-weight:200;line-height
 @media(prefers-reduced-motion:reduce){.gema i{animation:none;opacity:.3;transform:none}.cebola li{transition:none}}
 
 /* ===== página Cases: um mundo por marca ===== */
-.cases-abre{padding:clamp(170px,26vh,280px) 0 clamp(90px,12vw,160px)}.cases-abre .titulo{font-size:clamp(44px,8.4vw,132px);line-height:1.02}.cases-abre .titulo b{display:block;white-space:nowrap}.cases-abre p{font-size:clamp(23px,2.6vw,38px);line-height:1.5;margin-top:26px;max-width:560px;text-wrap:balance}
+.cases-abre{padding:clamp(170px,26vh,280px) 0 clamp(90px,12vw,160px)}.cases-abre .titulo{font-size:clamp(44px,8.4vw,132px);line-height:.92}.cases-abre .titulo b{display:block;white-space:nowrap}.cases-abre p{font-size:clamp(23px,2.6vw,38px);line-height:1.3;margin-top:clamp(12px,1.4vw,20px);max-width:560px;text-wrap:balance}
 .mundo{overflow:visible;overflow-x:clip;scroll-margin-top:70px}.mundo .wrap{position:relative;z-index:1;grid-template-columns:1.55fr 1fr;max-width:1360px;min-height:min(94vh,860px)}
 .mundo--inv .wrap{grid-template-columns:1fr 1.55fr}.mundo--inv .mundo__capa{order:2}
 .mundo__capa{display:block;border-radius:18px;overflow:hidden;box-shadow:0 34px 80px rgba(5,10,16,.42)}.mundo__capa img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:brightness(.55) saturate(.7);transform:scale(1.07);transition:filter .9s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .mundo.acesa .mundo__capa img{filter:none;transform:none}.mundo.acesa:hover .mundo__capa img{transform:scale(1.03)}
 .mundo h2{font-size:clamp(34px,4vw,64px);font-weight:300;line-height:1.06;text-wrap:balance}
-.mundo__nome{grid-column:1/-1;display:block;font-size:min(var(--t),24vh,210px);font-weight:800;line-height:.95;letter-spacing:-.04em;margin-left:-.04em;white-space:nowrap;color:#fff;opacity:.3}
+.mundo__nome{grid-column:1/-1;display:block;font-size:min(var(--t),24vh,210px);font-weight:800;line-height:.95;letter-spacing:-.04em;margin-left:-.04em;white-space:nowrap;color:#fff;opacity:.13}
 .mundo .wrap{align-content:center;row-gap:clamp(18px,2.4vw,34px);padding-top:clamp(70px,6vw,90px);padding-bottom:clamp(80px,7vw,110px)}.mundo--inv .obra__txt{grid-row:2}
-.mundo--escuro,.mundo--escuro .obra__txt p{color:var(--marinho)}.mundo--escuro .mundo__nome{opacity:.5}.mundo__capa{max-width:calc(54vh*16/9)}.mundo--inv .mundo__capa{justify-self:end}
-@media(max-width:859px){.mundo .wrap,.mundo--inv .wrap{grid-template-columns:1fr;min-height:0;padding-top:64px;padding-bottom:92px;gap:20px}.mundo--inv .mundo__capa{order:0;justify-self:stretch}.mundo--inv .obra__txt{grid-row:auto}.mundo__capa{max-width:none}.mundo__capa{border-radius:12px}.mundo p{margin-top:8px}.mundo .obra__ir{margin-top:20px}.cases-abre .titulo{font-size:min(14vw,92px)}}
+.mundo__capa{max-width:calc(54vh*16/9)}.mundo--inv .mundo__capa{justify-self:end}
+@media(max-width:859px){.mundo .wrap,.mundo--inv .wrap{grid-template-columns:1fr;min-height:0;padding-top:64px;padding-bottom:92px;gap:20px}.mundo--inv .mundo__capa{order:0;justify-self:stretch}.mundo--inv .obra__txt{grid-row:auto}.mundo__capa{max-width:none}.mundo__capa{border-radius:12px}.mundo .obra__ir{margin-top:20px}.cases-abre .titulo{font-size:min(14vw,92px)}}
 @media(max-height:500px) and (orientation:landscape){.cases-abre{padding:120px 0 80px}.cases-abre .titulo{font-size:58px}.mundo .wrap{grid-template-columns:1.2fr 1fr}.mundo--inv .wrap{grid-template-columns:1fr 1.2fr}.mundo--inv .mundo__capa{order:2}}
+@media(max-width:859px){.cases-abre p{margin-top:4px}}
+.mundo .obra__txt p{margin-top:5px;line-height:1.25}
 @media(prefers-reduced-motion:reduce){.mundo__capa img{filter:none;transform:none;transition:none}}
 </style>
 </head>
@@ -327,6 +328,7 @@ a.obra .obra__txt>b{font-size:clamp(96px,13vw,210px);font-weight:200;line-height
     <ul class="topo__menu">
       <li><a href="/">Home</a></li>
       <li><a href="/sobre">Sobre</a></li>
+      <li><a href="/portfoliodeclientes">Portfólio de clientes</a></li>
       <li class="topo__sub"><button type="button" aria-haspopup="true">Serviços</button>
         <ul class="topo__lista">
           <li><a href="/programa">Projeto de Posicionamento<small>Começo, meio e fim, de 2 a 4 meses</small></a></li>
@@ -334,7 +336,6 @@ a.obra .obra__txt>b{font-size:clamp(96px,13vw,210px);font-weight:200;line-height
           <li><a href="/ia">IA para Marcas<small>Inteligência Artificial aplicada à sua marca</small></a></li>
         </ul>
       </li>
-      <li><a href="/cases">Cases</a></li>
     </ul>
     <a class="botao botao--laranja topo__cta" href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20da%20KA%20%7C%20Intelig%C3%AAncia%20para%20Marcas.%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20de%20voc%C3%AAs." target="_blank" rel="noopener">Fale conosco</a>
   </nav>
@@ -343,11 +344,11 @@ a.obra .obra__txt>b{font-size:clamp(96px,13vw,210px);font-weight:200;line-height
 <div class="menu-cheio" role="dialog" aria-label="Menu">
   <a href="/">Home</a>
   <a href="/sobre">Sobre</a>
+  <a href="/portfoliodeclientes">Portfólio de <b>clientes</b></a>
   <span class="rotulo">Serviços</span>
   <a href="/programa">Projeto de <b>Posicionamento</b></a>
   <a href="/direcao">Direção de <b>Marca</b></a>
   <a href="/ia"><b>IA</b> para Marcas</a>
-  <a href="/cases">Cases</a>
   <a class="botao botao--laranja" href="https://wa.me/5551993163333?text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20da%20KA%20%7C%20Intelig%C3%AAncia%20para%20Marcas.%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20de%20voc%C3%AAs." target="_blank" rel="noopener">Fale conosco</a>
 </div>
 <!-- /KA:TOPO -->
@@ -356,12 +357,12 @@ a.obra .obra__txt>b{font-size:clamp(96px,13vw,210px);font-weight:200;line-height
 <section class="secao secao--marinho cases-abre"><div class="wrap"><h1 class="titulo">Portfólio <b>de clientes</b></h1><p>Cada marca, uma essência.</p></div></section>
 <a class="obra mundo" id="de-casebps" href="/casebps" style="background:#3B1466"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:18.2vw">BPS School</span><span class="mundo__capa"><img src="/images/bps/cover.jpg" alt="Capa do case BPS School" loading="eager" width="1600" height="900"></span><div class="obra__txt"><h2>BPS School</h2><p>Escola de Inglês</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
 <a class="obra mundo mundo--inv" id="de-casesabre" href="/casesabre" style="background:#4F5B2A"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:28vw">SABRE</span><span class="mundo__capa"><img src="/images/sabre/cover.jpg" alt="Capa do case SABRE Odonto" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>SABRE Odonto</h2><p>Clínica Odontológica</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
-<a class="obra mundo mundo--escuro" id="de-casesuvinil" href="/casesuvinil" style="background:#FF6600"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:29vw">Suvinil</span><span class="mundo__capa"><img src="/images/suvinil/cover.jpg" alt="Capa do case Suvinil Pintou Parceria" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>Suvinil Pintou Parceria</h2><p>Indústria de Tintas</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
-<a class="obra mundo mundo--inv" id="de-caseamordebicho" href="/caseamordebicho" style="background:#46566B"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:14vw">Amor de Bicho</span><span class="mundo__capa"><img src="/images/amordebicho/cover.jpg" alt="Capa do case Amor de Bicho" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>Amor de Bicho</h2><p>Hospital Veterinário</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
-<a class="obra mundo" id="de-caseshapes" href="/caseshapes" style="background:#946200"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:27vw">Shapes</span><span class="mundo__capa"><img src="/images/shapes/cover.jpg" alt="Capa do case Shapes" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>Shapes</h2><p>Estúdio de Design Autoral</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
-<a class="obra mundo mundo--inv" id="de-caseyufil" href="/caseyufil" style="background:#4F6654"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:31vw">YUFIL</span><span class="mundo__capa"><img src="/images/cases/yufil-capa.png" alt="Capa do case YUFIL" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>YUFIL</h2><p>Indústria de Cosméticos</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
-<a class="obra mundo" id="de-caseramarim" href="/caseramarim" style="background:#7A3328"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:21.6vw">Ramarim</span><span class="mundo__capa"><img src="/images/ramarim/capa-cases.jpg" alt="Capa do case Ramarim Calçados" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>Ramarim Calçados</h2><p>Indústria de Calçados</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
-<a class="obra mundo mundo--inv" id="de-casecomfortflex" href="/casecomfortflex" style="background:#574A80"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:15.8vw">ComfortFlex</span><span class="mundo__capa"><img src="/images/comfortflex/cover.jpg" alt="Capa do case ComfortFlex" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>ComfortFlex</h2><p>Indústria de Calçados</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
+<a class="obra mundo" id="de-casesuvinil" href="/casesuvinil" style="background:#FF6600"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:29vw">Suvinil</span><span class="mundo__capa"><img src="/images/suvinil/cover.jpg" alt="Capa do case Suvinil Pintou Parceria" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>Suvinil Pintou Parceria</h2><p>Indústria de Tintas</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
+<a class="obra mundo mundo--inv" id="de-caseamordebicho" href="/caseamordebicho" style="background:#4D5C75"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:14vw">Amor de Bicho</span><span class="mundo__capa"><img src="/images/amordebicho/cover.jpg" alt="Capa do case Amor de Bicho" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>Amor de Bicho</h2><p>Hospital Veterinário</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
+<a class="obra mundo" id="de-caseshapes" href="/caseshapes" style="background:#F56A17"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:27vw">Shapes</span><span class="mundo__capa"><img src="/images/shapes/cover.jpg" alt="Capa do case Shapes" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>Shapes</h2><p>Estúdio de Design Autoral</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
+<a class="obra mundo mundo--inv" id="de-caseyufil" href="/caseyufil" style="background:#5F8066"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:31vw">YUFIL</span><span class="mundo__capa"><img src="/images/cases/yufil-capa.png" alt="Capa do case YUFIL" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>YUFIL</h2><p>Indústria de Cosméticos</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
+<a class="obra mundo" id="de-caseramarim" href="/caseramarim" style="background:#C8281E"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:21.6vw">Ramarim</span><span class="mundo__capa"><img src="/images/ramarim/capa-cases.jpg" alt="Capa do case Ramarim Calçados" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>Ramarim Calçados</h2><p>Indústria de Calçados</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
+<a class="obra mundo mundo--inv" id="de-casecomfortflex" href="/casecomfortflex" style="background:#7E5AA2"><div class="wrap"><span class="mundo__nome" aria-hidden="true" style="--t:15.8vw">ComfortFlex</span><span class="mundo__capa"><img src="/images/comfortflex/cover.jpg" alt="Capa do case ComfortFlex" loading="lazy" width="1600" height="900"></span><div class="obra__txt"><h2>ComfortFlex</h2><p>Indústria de Calçados</p><span class="obra__ir">Conhecer o case <i aria-hidden="true">→</i></span></div></div></a>
 <section class="secao secao--papel empresas">
   <div class="wrap">
     <div class="cabeca centro surge"><h2 class="titulo titulo--m">Em mais de 20 anos, atuamos e atendemos <b>empresas como:</b></h2></div>
@@ -416,7 +417,7 @@ a.obra .obra__txt>b{font-size:clamp(96px,13vw,210px);font-weight:200;line-height
   <div class="wrap">
     <div class="rodape__grade">
       <div><h4>Serviços</h4><ul><li><a href="/programa">Projeto de Posicionamento</a></li><li><a href="/direcao">Direção de Marca</a></li><li><a href="/ia">IA para Marcas</a></li></ul></div>
-      <div><h4>A KA</h4><ul><li><a href="/sobre">Sobre</a></li><li><a href="/cases">Cases</a></li></ul></div>
+      <div><h4>A KA</h4><ul><li><a href="/sobre">Sobre</a></li><li><a href="/portfoliodeclientes">Portfólio de clientes</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/5551993163333" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://instagram.com/kellyalbert.brand" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@kellyalbertbr" target="_blank" rel="noopener">TikTok</a></li></ul></div>
     </div>
     <div class="rodape__base"><span class="ka-junto">KA | Inteligência para Marcas · 2026</span><span>CNPJ: 15.096.943/0001-37</span><span><a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a></span></div>
