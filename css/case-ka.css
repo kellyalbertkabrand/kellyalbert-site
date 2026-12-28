@@ -49,7 +49,6 @@ body.case-ka::before,body.case-ka::after{content:none!important}
 .rodape{background:var(--azul-3)}.rodape__grade{grid-template-columns:repeat(3,1fr)}.rodape ul{gap:5px}.rodape h4{margin-bottom:10px}
 .rodape__base{flex-direction:column;align-items:center;text-align:center;gap:2px;line-height:1.35;color:var(--claro-2)}
 @media(max-width:640px){.rodape__grade{text-align:left;grid-template-columns:1fr;gap:32px}}
-.case-ka .menu-cheio .botao{font-weight:600}
 /* convite final centralizado, com o desenho em cima */
 .case-fim .wrap{text-align:center}.case-fim img{display:block;margin:0 auto 28px;height:min(38vh,400px);width:auto;max-width:100%}
 .case-ka .case-fim p{max-width:560px;margin-left:auto;margin-right:auto}

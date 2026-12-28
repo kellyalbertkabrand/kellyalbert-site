@@ -131,9 +131,9 @@ p{text-wrap:pretty}
 /* menu tela cheia (mobile) */
 .menu-cheio{position:fixed;inset:0;z-index:99;background:var(--marinho);color:var(--claro);padding:116px var(--margem) 40px;display:flex;flex-direction:column;gap:6px;opacity:0;visibility:hidden;transition:var(--ease);overflow-y:auto}
 .menu-cheio a{font-size:26px;font-weight:200;padding:10px 0;border-bottom:1px solid var(--fio-claro)}
-.menu-cheio a b{font-weight:600;color:var(--laranja-marinho)}
+.menu-cheio a b{font-weight:700;color:var(--claro)}
 .menu-cheio .rotulo{margin:22px 0 4px}
-.menu-cheio .botao{margin-top:28px;font-size:13px}
+.menu-cheio .botao{margin-top:28px;font-size:14px;font-weight:600}
 body.menu-aberto{overflow:hidden}
 body.menu-aberto .menu-cheio{opacity:1;visibility:visible}
 body.menu-aberto .topo__abrir span:nth-child(1){transform:translateY(8px) rotate(45deg)}
@@ -361,3 +361,9 @@ body.menu-aberto .topo__abrir span:nth-child(3){transform:translateY(-8px) rotat
 .secao--marinho.convite p{max-width:560px!important;margin:16px auto 0!important;text-wrap:balance}
 .secao--marinho.convite .botoes{justify-content:center;margin-top:28px!important}
 @media(max-height:500px) and (orientation:landscape){.secao--marinho.convite .wrap>img,.secao--marinho.convite .obra__img>img{height:62vh!important}.secao--marinho.convite .bussola{width:62vh!important}}
+
+/* ===== botões laranja: uma piscada, sempre no mesmo laranja e com o texto na mesma cor ===== */
+a.botao--laranja{animation:pisca 3.6s ease-in-out infinite}
+a.botao--laranja:hover,a.botao--laranja:focus-visible{animation:none}
+@keyframes pisca{0%,72%,100%{filter:none;box-shadow:0 0 0 0 rgba(216,111,42,0)}80%{filter:brightness(1.24);box-shadow:0 0 26px 3px rgba(216,111,42,.6)}88%{filter:none;box-shadow:0 0 0 0 rgba(216,111,42,0)}94%{filter:brightness(1.16);box-shadow:0 0 18px 1px rgba(216,111,42,.4)}}
+@media(prefers-reduced-motion:reduce){a.botao--laranja{animation:none}}

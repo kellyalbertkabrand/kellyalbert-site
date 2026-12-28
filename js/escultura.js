@@ -263,14 +263,6 @@ document.querySelectorAll('[data-revela]').forEach(function(F){
   addEventListener('resize',function(){if(!vivo&&!falta){var i=F.dataset.fase==FIM?FIM:0;desenha(i,i,0,0);}});
 });
 
-/* Botões com luz fria: acendem quando passam pela parte central da tela */
-(function(){
-  var l=[].slice.call(document.querySelectorAll('.luz-fria'));if(!l.length)return;var pede=false;
-  function p(){pede=false;l.forEach(function(e){var b=e.getBoundingClientRect(),y=(b.top+b.height/2)/innerHeight;e.classList.toggle('acesa',y>.12&&y<.94);});}
-  function s(){if(!pede){pede=true;requestAnimationFrame(p);}}
-  addEventListener('scroll',s,{passive:true});addEventListener('resize',s);p();
-})();
-
 /* Cenas de texto: o título entra e as palavras acendem uma a uma */
 (function(){
   var l=document.querySelectorAll('[data-entra]');if(!l.length)return;
