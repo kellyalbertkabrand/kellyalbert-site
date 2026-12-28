@@ -331,3 +331,8 @@ Criadas 4 novas classes de botão pra serem usadas em cards coloridos (antes era
 - Heros escuros precisam da classe `amb-*`
 - Previews gerados com Playwright antes da entrega
 - ZIP excluindo `.DS_Store`, `docs/`, `programa/hero-video.mp4`
+
+## Sobre e Cases no estilo da escultura · 27/12/2026
+
+- `/sobre` e `/cases` refeitas no visual da home; as 9 páginas de case ganharam menu, abertura, letra e rodapé novos (`css/case-ka.css` por cima do `style.css` antigo), com o miolo mantido.
+- Saiu o convite para o Diagnóstico Gratuito dessas páginas: os botões levam a `/projetodeposicionamento`.

@@ -1,0 +1,52 @@
+/* Páginas de case no visual da home (Outfit, azuis, laranja em gotas).
+   Entra por cima do style.css antigo, que ainda monta o miolo dos cases. */
+:root{--heading:'Outfit','Helvetica Neue',Arial,sans-serif;--body:'Outfit','Helvetica Neue',Arial,sans-serif;--bg-1:#F8F7F2;--bg-2:#EEECE4}
+body.case-ka{font-family:var(--font);font-size:18px;font-weight:300;background:var(--papel);color:var(--tinta)}
+body.case-ka::before,body.case-ka::after{content:none!important}
+.case-ka .topo{z-index:1000}.case-ka .menu-cheio{z-index:990}
+/* abertura com a cor da marca */
+.case-abre{position:relative;background:var(--c);color:var(--claro);overflow:hidden;padding:clamp(150px,20vh,220px) 0 clamp(70px,9vw,120px)}
+.case-abre .wrap{position:relative;z-index:1}
+.case-abre__tipo{font-size:clamp(16px,1.3vw,20px);font-weight:500;line-height:1.35;text-wrap:balance}
+.case-abre h1{font-size:clamp(48px,9vw,140px);font-weight:200;line-height:1;letter-spacing:-.02em;margin:14px 0 0 -.04em;color:inherit;text-wrap:balance}
+.case-abre__txt{font-size:clamp(18px,1.6vw,23px);line-height:1.5;max-width:680px;margin-top:24px;text-wrap:balance}
+/* miolo */
+.case-ka .section{background:var(--papel)!important;padding:clamp(48px,7vw,96px) 0}
+.case-ka .section .container{max-width:1000px!important;width:100%;padding-left:var(--margem);padding-right:var(--margem)}
+.case-ka .section .container .container{padding-left:0;padding-right:0}
+.case-ka .section h2,.case-ka .section h3{font-family:var(--font)!important;color:var(--tinta);text-wrap:balance;letter-spacing:-.01em}
+.case-ka .section h2{font-size:clamp(30px,4vw,52px)!important;font-weight:300!important;line-height:1.12!important}
+.case-ka .section h3{font-size:clamp(23px,2.4vw,32px)!important;font-weight:500!important;line-height:1.2!important}
+.case-ka .section p,.case-ka .section li{font-size:18px!important;line-height:1.6!important}
+.case-ka .section strong,.case-ka .section b{font-weight:600}
+.case-ka .section .label,.case-ka .section .ram-label{background:none!important;border:0!important;padding:0!important;border-radius:0;font-size:15px!important;letter-spacing:.08em!important;font-weight:600!important;color:#B4551A!important;line-height:1.4}
+.case-ka .section .line{background:var(--laranja)!important}
+.case-ka .cd-i .n,.case-ka .cetapa .num{font-weight:200!important;color:var(--laranja)!important}
+.case-ka .cd-i .n{font-size:clamp(38px,5vw,64px)!important}
+.case-ka .cd-i .d{font-size:15px!important;letter-spacing:.02em!important;text-transform:none!important;font-weight:400!important;line-height:1.35;color:var(--tinta-2)!important;text-wrap:balance}
+.case-ka .cetapa .tit{font-size:18px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important}
+.case-ka .cp{font-size:15px!important;letter-spacing:0!important;text-transform:none!important}
+.case-ka .ch .src{font-size:15px!important;letter-spacing:.02em!important;text-transform:none!important}
+.case-ka .ch{border-left-color:var(--laranja)!important}
+.case-ka .ch>p:first-child{font-size:clamp(20px,2vw,25px)!important}
+.case-ka .section .ka-back-cases{font-family:var(--font)!important;font-size:15px!important;letter-spacing:.04em!important;font-weight:600!important;color:var(--marinho)!important;border-color:var(--marinho)!important}
+.case-ka .section .ka-back-cases:hover{background:var(--marinho)!important;color:var(--papel)!important}
+/* convite final */
+.case-fim{background:var(--marinho);color:var(--claro);padding:clamp(72px,10vw,130px) 0}
+.case-fim .titulo{font-size:clamp(34px,5vw,68px);font-weight:200;line-height:1.08;color:inherit}
+.case-fim .titulo b{display:block;font-weight:600;color:var(--laranja)}
+.case-fim p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;margin:20px 0 32px;color:var(--claro);text-wrap:balance}
+@media(max-width:640px){.case-abre{padding-top:132px}.case-abre h1{font-size:min(14vw,64px)}.case-fim .botao{display:flex;justify-content:center;align-items:center}}
+@media(max-height:500px) and (orientation:landscape){.case-abre{padding:110px 0 50px}.case-abre h1{font-size:52px}}
+/* ajustes que vencem os estilos do layout antigo */
+.case-ka .case-abre p,.case-ka .case-abre h1,.case-ka .case-fim p,.case-ka .case-fim .titulo{color:var(--claro)!important}
+.case-ka .case-abre h1{font-family:var(--font)!important;font-size:clamp(52px,9vw,140px)!important;font-weight:200!important}
+.case-ka .case-abre__txt{font-size:clamp(18px,1.6vw,23px)!important}
+.case-ka .section [style*="letter-spacing:.2"],.case-ka .section [style*="letter-spacing:.3"]{letter-spacing:.04em!important}
+@media(max-width:640px){.case-ka .case-abre h1{font-size:min(14.5vw,64px)!important}.case-ka .cetapas{grid-template-columns:1fr!important}.case-ka .cetapa{min-width:0}}
+/* menu e rodapé iguais aos da home */
+.topo__abrir{background:var(--papel-3)}.topo__abrir span{background:#000}
+.rodape{background:var(--azul-3)}.rodape__grade{grid-template-columns:repeat(3,1fr)}.rodape ul{gap:5px}.rodape h4{margin-bottom:10px}
+.rodape__base{flex-direction:column;align-items:center;text-align:center;gap:2px;line-height:1.35;color:var(--claro-2)}
+@media(max-width:640px){.rodape__grade{text-align:left;grid-template-columns:1fr;gap:32px}}
+.case-ka .menu-cheio .botao{font-weight:600}

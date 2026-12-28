@@ -154,7 +154,7 @@ var KA_PASSAGEM=(function(){
 
 /* Produtos e serviços: cada peça flutua e acende quando chega ao meio da tela */
 (function(){
-  var o=[].slice.call(document.querySelectorAll('.obra'));if(!o.length)return;
+  var o=[].slice.call(document.querySelectorAll('.obra:not(.mundo)'));if(!o.length)return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){o.forEach(function(e){e.classList.add('acesa');});return;}
   var pede=false;
   function p(){pede=false;o.forEach(function(e,i){var r=e.getBoundingClientRect(),h=innerHeight;if(r.bottom<-80||r.top>h+80)return;
@@ -310,4 +310,12 @@ document.querySelectorAll('[data-revela]').forEach(function(F){
       else cx.drawImage(fonte,c.x*L,c.y*L,L,L,x+k*(1-z)/2,y+k*(1-z)/2,k*z,k*z);});cx.globalAlpha=1;requestAnimationFrame(quadro);}
   function comeca(){try{prepara();}catch(e){F.classList.remove('monta');}}
   (im.decode?im.decode():new Promise(function(r){if(im.complete)r();else im.onload=r;})).then(comeca,function(){});
+})();
+
+/* página Cases: a capa acende quando a marca chega à tela */
+(function(){
+  var m=document.querySelectorAll('.mundo');if(!m.length)return;
+  if(!('IntersectionObserver' in window)){m.forEach(function(e){e.classList.add('acesa');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.closest('.mundo').classList.toggle('acesa',e.isIntersecting||e.boundingClientRect.top<0);});},{rootMargin:'0px 0px -30% 0px',threshold:.15});
+  m.forEach(function(e){io.observe(e.querySelector('.mundo__capa'));});
 })();
