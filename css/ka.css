@@ -342,3 +342,22 @@ body.menu-aberto .topo__abrir span:nth-child(3){transform:translateY(-8px) rotat
 .case-ia figcaption{padding:22px 24px 26px;font-size:16px;line-height:1.6;color:var(--claro-2)}
 .case-ia figcaption b{color:var(--laranja);font-weight:600}
 .foto-painel__painel .checks li{font-size:16px;color:var(--claro-2)}
+
+/* ===== depoimentos: setas num gelo mais forte, seta preta, longe das bordas ===== */
+.depo-secao .cabeca{margin-bottom:clamp(14px,1.8vw,24px)!important}
+.depo-palco .depo__nav button{background:#D9D4C5!important;border-color:#D9D4C5!important;color:#000!important;box-shadow:none!important}
+.depo-palco .depo__nav button:hover{background:#C9C3B1!important;border-color:#C9C3B1!important}
+.depo-palco .depo__nav [data-dir="-1"]{left:-22px!important}.depo-palco .depo__nav [data-dir="1"]{right:-22px!important}
+@media(max-width:859px){.depo-palco .depo__nav button{width:32px!important;height:32px!important;margin-top:-16px!important;font-size:16px!important}
+  .depo-palco .depo__nav [data-dir="-1"]{left:-10px!important}.depo-palco .depo__nav [data-dir="1"]{right:-10px!important;left:auto!important}}
+
+/* ===== convite final: desenho em cima, título, texto e botão embaixo ===== */
+.secao--marinho.convite .wrap{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,2.6vw,36px)!important;text-align:center;min-height:0!important;padding-top:clamp(56px,6vw,90px)!important;padding-bottom:clamp(56px,6vw,90px)!important}
+.secao--marinho.convite{padding-block:0!important}
+.secao--marinho.convite .wrap>img,.secao--marinho.convite .obra__img{order:-1!important;margin:0 auto!important}
+.secao--marinho.convite .wrap>img,.secao--marinho.convite .obra__img>img{height:min(38vh,400px)!important;width:auto!important;max-width:100%}
+.secao--marinho.convite .bussola{width:min(74vw,42vh,420px)!important}
+.secao--marinho.convite .titulo b{display:block!important}
+.secao--marinho.convite p{max-width:560px!important;margin:16px auto 0!important;text-wrap:balance}
+.secao--marinho.convite .botoes{justify-content:center;margin-top:28px!important}
+@media(max-height:500px) and (orientation:landscape){.secao--marinho.convite .wrap>img,.secao--marinho.convite .obra__img>img{height:62vh!important}.secao--marinho.convite .bussola{width:62vh!important}}

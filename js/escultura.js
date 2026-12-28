@@ -126,7 +126,7 @@ var KA_PASSAGEM=(function(){
 /* cases: o fundo assume a cor da marca que está no meio da tela */
 (function(){
   var s=document.querySelector('[data-casos]');if(!s||!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)s.style.backgroundColor=e.target.dataset.cor;});},{rootMargin:'-49% 0px -49% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){s.style.backgroundColor=e.target.dataset.cor;s.classList.toggle('casos--escuro','escuro' in e.target.dataset);}});},{rootMargin:'-49% 0px -49% 0px'});
   s.querySelectorAll('.caso').forEach(function(c){io.observe(c);});
 })();
 

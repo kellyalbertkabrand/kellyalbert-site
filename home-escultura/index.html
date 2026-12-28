@@ -89,7 +89,10 @@
 /* cases, um embaixo do outro; o fundo assume a cor de cada marca */
 .casos .titulo,.casos .lead{padding:0 var(--margem)}.casos .lead{text-align:center;color:var(--claro);margin:14px auto 0}
 .casos__lista{width:min(1080px,100% - 2*var(--margem));margin:clamp(32px,5vw,64px) auto 0;display:grid;gap:clamp(44px,6vw,88px)}
-.caso{display:block;color:inherit}.caso__img{display:block;overflow:hidden;border-radius:18px;box-shadow:0 30px 70px rgba(5,10,16,.3)}
+.caso{display:block;color:inherit}.caso__nome{display:block;font-size:min(var(--t),190px);font-weight:800;line-height:.95;letter-spacing:-.04em;margin:0 0 clamp(14px,1.8vw,26px) -.04em;white-space:nowrap;color:#fff;opacity:.3}
+@media(max-height:500px) and (orientation:landscape){.caso__nome{font-size:26vh}}
+.casos--escuro .caso__nome{opacity:.5}.casos--escuro .titulo,.casos--escuro .lead,.casos--escuro .caso__pe,.casos--escuro .caso__pe span{color:var(--marinho)!important}
+.caso__img{display:block;overflow:hidden;border-radius:18px;box-shadow:0 30px 70px rgba(5,10,16,.3)}
 .caso__img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .8s ease}.caso:hover img{transform:scale(1.03)}
 .caso__pe{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:baseline;padding-top:20px}.caso__pe b{font-size:clamp(23px,2.6vw,34px);line-height:1.15}.caso__pe span{color:var(--claro);font-size:18px}.caso__pe i{font-style:normal;font-size:26px;transition:transform .25s}.caso:hover i{transform:translateX(8px)}
 .casos__ver{text-align:center;margin-top:clamp(44px,6vw,80px)}.casos__ver .botao{background:var(--papel);color:var(--marinho);border-color:var(--papel)}
@@ -289,11 +292,11 @@ main>.secao{overflow:visible;overflow-x:clip}
   <h2 class="titulo titulo--m">Portfólio de alguns <b>de nossos clientes</b></h2>
   <p class="lead">Cada marca, uma essência.</p>
   <div class="casos__lista">
-    <a class="caso" href="/casebps" data-cor="#3B1466"><span class="caso__img"><img src="/images/bps/cover.jpg" alt="Capa do case BPS School" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>BPS School</b><span>Escola de Inglês</span><i aria-hidden="true">→</i></span></a>
-    <a class="caso" href="/casesabre" data-cor="#4A4237"><span class="caso__img"><img src="/images/sabre/cover.jpg" alt="Capa do case SABRE Odonto" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>SABRE Odonto</b><span>Clínica Odontológica</span><i aria-hidden="true">→</i></span></a>
-    <a class="caso" href="/casesuvinil" data-cor="#A84800"><span class="caso__img"><img src="/images/suvinil/cover.jpg" alt="Capa do case Suvinil Pintou Parceria" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>Suvinil Pintou Parceria</b><span>Indústria de Tintas</span><i aria-hidden="true">→</i></span></a>
-    <a class="caso" href="/caseramarim" data-cor="#7A3328"><span class="caso__img"><img src="/images/ramarim/capa.jpg" alt="Capa do case Ramarim" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>Ramarim</b><span>Indústria de Calçados</span><i aria-hidden="true">→</i></span></a>
-    <a class="caso" href="/casecomfortflex" data-cor="#574A80"><span class="caso__img"><img src="/images/comfortflex/cover.jpg" alt="Capa do case Comfortflex" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>Comfortflex</b><span>Indústria de Calçados</span><i aria-hidden="true">→</i></span></a>
+    <a class="caso" href="/casebps" data-cor="#3B1466"><span class="caso__nome" aria-hidden="true" style="--t:18.2vw">BPS School</span><span class="caso__img"><img src="/images/bps/cover.jpg" alt="Capa do case BPS School" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>BPS School</b><span>Escola de Inglês</span><i aria-hidden="true">→</i></span></a>
+    <a class="caso" href="/casesabre" data-cor="#4F5B2A"><span class="caso__nome" aria-hidden="true" style="--t:28vw">SABRE</span><span class="caso__img"><img src="/images/sabre/cover.jpg" alt="Capa do case SABRE Odonto" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>SABRE Odonto</b><span>Clínica Odontológica</span><i aria-hidden="true">→</i></span></a>
+    <a class="caso" href="/casesuvinil" data-cor="#FF6600" data-escuro><span class="caso__nome" aria-hidden="true" style="--t:29vw">Suvinil</span><span class="caso__img"><img src="/images/suvinil/cover.jpg" alt="Capa do case Suvinil Pintou Parceria" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>Suvinil Pintou Parceria</b><span>Indústria de Tintas</span><i aria-hidden="true">→</i></span></a>
+    <a class="caso" href="/caseramarim" data-cor="#7A3328"><span class="caso__nome" aria-hidden="true" style="--t:21.6vw">Ramarim</span><span class="caso__img"><img src="/images/ramarim/capa.jpg" alt="Capa do case Ramarim" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>Ramarim</b><span>Indústria de Calçados</span><i aria-hidden="true">→</i></span></a>
+    <a class="caso" href="/casecomfortflex" data-cor="#574A80"><span class="caso__nome" aria-hidden="true" style="--t:15.8vw">ComfortFlex</span><span class="caso__img"><img src="/images/comfortflex/cover.jpg" alt="Capa do case Comfortflex" loading="lazy" width="1600" height="900"></span><span class="caso__pe"><b>Comfortflex</b><span>Indústria de Calçados</span><i aria-hidden="true">→</i></span></a>
   </div>
   <div class="casos__ver"><a class="botao" href="/cases">Ver todos os cases</a></div>
 </section>
