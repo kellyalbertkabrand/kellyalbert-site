@@ -4,6 +4,12 @@
 
 ---
 
+## Páginas de serviço no estilo da escultura · 27/12/2026
+
+- `/programa/`, `/direcao/` e `/ia/` refeitas no estilo da home (rolagem livre, `css/ka.css`, `js/escultura.js`). Protagonistas: busto esculpido na pedra (Projeto), bússola (Mentoria), cabeça que se monta em cubos (Inteligência Artificial).
+- Botões: Projeto leva a `/projetodeposicionamento`; Mentoria e Inteligência Artificial levam ao WhatsApp.
+- Versões anteriores: commit `43d527c`.
+
 ## Novo portfólio de serviços · Dezembro 2026
 
 - Fonte: apresentação institucional da KA (dez/2026). O site passa a oferecer só 3 serviços:
