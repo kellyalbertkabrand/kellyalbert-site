@@ -92,6 +92,7 @@ button,input,textarea{font-family:inherit}
 .link{background:none;border:0;padding:6px;color:var(--papel-70);font-size:.92rem;cursor:pointer;text-decoration:none}
 .link:hover{color:var(--papel)}
 .nota{margin:14px 0 0;text-align:center;font-size:.88rem;color:var(--papel-70)}
+.link-esqueci{padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--laranja);text-decoration:underline;cursor:pointer}
 .nota a{color:var(--laranja);text-decoration:none;font-weight:600}
 
 /* Painel */
@@ -322,6 +323,8 @@ function sair(msg) { sessao = null; guardar('ka_diag_sessao', null); if (locatio
 // Links limpos: /obrigado (página de obrigado da Hotmart) e /primeiroacesso.
 const VEIO_OBRIGADO = location.pathname.startsWith('/obrigado');
 const veioDaCompra = VEIO_OBRIGADO || new URLSearchParams(location.search).has('comprou');
+// Primeiro acesso aberto pelo botão do e-mail: e-mail e código já preenchidos.
+const PREENCHE = (() => { const q = new URLSearchParams(location.search); return { email: q.get('email') || '', codigo: q.get('codigo') || '' }; })();
 function telaEntrar(msg, aba) {
   aba = aba || 'entrar';
   app.innerHTML = `
@@ -334,7 +337,8 @@ function telaEntrar(msg, aba) {
       <p style="margin:0;font-weight:600;color:#fff">Como acessar agora</p>
       <ul class="pv-lista">
         <li><b>Fez o Diagnóstico de Marca gratuito e criou uma senha?</b> Entre com o seu e-mail e a sua senha.</li>
-        <li><b>Não tem senha ou esqueceu?</b> Use a aba <b>Primeiro acesso</b> com o e-mail da compra e o código da compra (começa com HP e está no e-mail da Hotmart).</li>
+        <li><b>Ainda não tem senha?</b> Em alguns minutos chega no seu e-mail o link do sistema com um <b>código de acesso</b>. O botão do e-mail já abre o Primeiro acesso preenchido.</li>
+        <li><b>Esqueceu a senha?</b> Em <b>Entrar</b>, toque em <b>Esqueci minha senha</b> e receba um código novo.</li>
       </ul>
     </div>` : `<header class="topo">
       <span class="selo">Área do cliente</span>
@@ -349,7 +353,7 @@ function telaEntrar(msg, aba) {
         <div class="campo"><label for="e-senha">Senha</label><input id="e-senha" type="password" autocomplete="current-password"></div>
         <p class="erro" id="e-erro" role="alert"></p>
         <button class="btn" type="submit">Entrar</button>
-        <p class="nota">Esqueceu a senha? Use a aba <b>Primeiro acesso</b> com o código da compra.</p>
+        <p class="nota"><button type="button" class="link-esqueci" id="bt-esqueci">Esqueci minha senha</button>: enviamos um código de acesso para o seu e-mail.</p>
       </form>` : aba === 'criar' ? `
       <form id="f-criar" novalidate>
         <p style="margin:0 0 4px;font-size:.95rem;color:var(--papel-70)">Já fez o Diagnóstico de Marca gratuito? Use o mesmo e-mail. Se ainda não fez, <a href="/diagnosticodemarca" style="color:var(--laranja);font-weight:600;text-decoration:none">comece pelo teste</a>: suas respostas ficam salvas na conta.</p>
@@ -362,9 +366,9 @@ function telaEntrar(msg, aba) {
         <p class="nota">Ao criar a conta, você concorda com os <a href="/termos" target="_blank" rel="noopener">Termos</a> e a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
       </form>` : `
       <form id="f-primeiro" novalidate>
-        <p style="margin:0 0 4px;font-size:.95rem;color:var(--papel-70)">Use o e-mail da compra e o <b style="color:#fff">código da compra</b>, que está no e-mail da Hotmart (começa com HP). Serve também para criar uma senha nova.</p>
-        <div class="campo"><label for="p-email">E-mail da compra</label><input id="p-email" type="email" autocomplete="email" inputmode="email"></div>
-        <div class="campo"><label for="p-cod">Código da compra</label><input id="p-cod" type="text" autocapitalize="characters" spellcheck="false" placeholder="Ex.: HP1234567890"></div>
+        <p style="margin:0 0 4px;font-size:.95rem;color:var(--papel-70)">Use o seu e-mail e o <b style="color:#fff">código de acesso</b> que enviamos por e-mail. Também vale o código da compra da Hotmart, que começa com HP. Serve para criar uma senha nova.</p>
+        <div class="campo"><label for="p-email">E-mail</label><input id="p-email" type="email" autocomplete="email" inputmode="email" value="${esc(PREENCHE.email)}"></div>
+        <div class="campo"><label for="p-cod">Código de acesso</label><input id="p-cod" type="text" autocapitalize="characters" spellcheck="false" placeholder="Ex.: KA-7F3K9P" value="${esc(PREENCHE.codigo)}"></div>
         <div class="campo"><label for="p-senha">Crie uma senha</label><input id="p-senha" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></div>
         <p class="erro" id="e-erro" role="alert"></p>
         <button class="btn" type="submit">Criar senha e entrar</button>
@@ -372,6 +376,15 @@ function telaEntrar(msg, aba) {
       <p class="nota">Precisa de ajuda? <a href="${linkWhats('Oi! Preciso de ajuda com o acesso ao meu Diagnóstico Completo de Marca.')}" target="_blank" rel="noopener">Fale com o time da Kelly</a></p>
     </div>`;
   app.querySelectorAll('.aba').forEach(b => b.onclick = () => telaEntrar(null, b.dataset.aba));
+  const btEsq = document.getElementById('bt-esqueci');
+  if (btEsq) btEsq.onclick = async () => {
+    const email = (document.getElementById('e-email').value || '').trim();
+    const er = document.getElementById('e-erro');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { er.textContent = 'Escreva o seu e-mail no campo acima e toque de novo em Esqueci minha senha.'; er.classList.add('ver'); return; }
+    btEsq.disabled = true;
+    try { const d = await api('/api/conta/codigo', { method: 'POST', body: JSON.stringify({ email }) }); PREENCHE.email = email; telaEntrar(d.mensagem, 'primeiro'); }
+    catch (e) { er.textContent = e.message; er.classList.add('ver'); btEsq.disabled = false; }
+  };
   const err = document.getElementById('e-erro');
   if (msg) { err.textContent = msg; err.classList.add('ver'); }
   const form = document.getElementById({ entrar: 'f-entrar', criar: 'f-criar', primeiro: 'f-primeiro' }[aba]);
