@@ -83,3 +83,5 @@ body.case-claro .section.section .ch>p:first-child{font-weight:600!important}
 body.case-ka .section.section p,body.case-ka .section.section h2,body.case-ka .section.section h3{margin-left:auto!important;margin-right:auto!important}
 body.case-ka .section.section .label,body.case-ka .section.section .ram-label{margin-top:22px}
 @media(max-width:640px){body.case-claro.case-ka .case-abre h1{font-size:min(12.6vw,60px)!important}}
+/* a primeira imagem do case já aparece ao abrir, para receber a passagem */
+.case-abre+.section .animate-on-scroll{opacity:1;transform:none;pointer-events:auto}
