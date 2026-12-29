@@ -3,6 +3,7 @@
 // Variáveis no Netlify: HOTMART_HOTTOK (o "hottok" que a Hotmart mostra) e, opcional, HOTMART_PRODUTO_ID.
 import { chaveConta, contas, emailValido, json, liberar, limpa, normalizarEmail } from "../conta/base.mjs";
 import { getStore } from "@netlify/blobs";
+import { mandarAcesso } from "../conta/email.mjs";
 import { timingSafeEqual, createHash } from "node:crypto";
 
 const APROVADO = ["PURCHASE_APPROVED", "PURCHASE_COMPLETE"];
@@ -34,12 +35,14 @@ export default async (req) => {
   if (!conta) conta = { email, nome: limpa(d.buyer?.name, 80), whatsapp: limpa(d.buyer?.checkout_phone || d.buyer?.phone, 30), criadoEm: new Date().toISOString(), teste: null, acesso: { status: "sem_compra" }, relatorios: [] };
   conta.transacoes = [...new Set([...(conta.transacoes || []), transacao].filter(Boolean))];
 
-  if (APROVADO.includes(evento)) liberar(conta, "hotmart", transacao);
+  let mandar = false;
+  if (APROVADO.includes(evento)) { liberar(conta, "hotmart", transacao); mandar = !(conta.emailAcesso || []).includes(transacao || "x"); }
   else if (CANCELADO.includes(evento)) { if (!conta.acesso?.transacao || conta.acesso.transacao === transacao) conta.acesso = { ...(conta.acesso || {}), status: "bloqueado", motivo: evento }; }
   else if (PENDENTE.includes(evento)) { if (conta.acesso?.status !== "liberado") conta.acesso = { status: "pendente", transacao }; }
   else return json({ ok: true, ignorado: evento });
 
   conta.atualizadoEm = new Date().toISOString();
+  if (mandar) await mandarAcesso(conta, transacao);
   await store.setJSON(chave, conta);
   return json({ ok: true });
 };

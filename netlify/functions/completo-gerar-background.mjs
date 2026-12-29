@@ -2,6 +2,8 @@
 import { avaliacoes } from "../autoavaliacao/armazenamento.mjs";
 import { escreverCompleto } from "../completo/ia.mjs";
 import { carregarPrints, lerGoogle, lerSite } from "../conta/vitrine.mjs";
+import { contas } from "../conta/base.mjs";
+import { emailRelatorioPronto, enviarEmail, registrar } from "../conta/email.mjs";
 
 export default async (req) => {
   const { id, token } = await req.json().catch(() => ({}));
@@ -22,4 +24,16 @@ export default async (req) => {
     console.error("Falha no diagnóstico completo", id, erro);
     await store.setJSON(String(id), { ...reg, status: "pronto", token: null, erro: String(erro) });
   }
+  await avisarPronto(reg).catch((e) => console.error("[e-mail] relatório pronto", String(e)));
 };
+
+async function avisarPronto(reg) {
+  if (!reg.dono) return;
+  const conta = await contas().get(reg.dono, { type: "json" });
+  if (!conta?.email) return;
+  const m = emailRelatorioPronto({ nome: conta.nome, empresa: reg.dados?.completo?.empresa || reg.dados?.empresa || "" });
+  const r = await enviarEmail({ para: conta.email, assunto: m.assunto, html: m.html, texto: m.texto, tipo: "relatorio" });
+  const atual = (await contas().get(reg.dono, { type: "json" })) || conta;
+  registrar(atual, "relatorio", r);
+  await contas().setJSON(reg.dono, atual);
+}

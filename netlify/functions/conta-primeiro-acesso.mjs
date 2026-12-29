@@ -1,4 +1,5 @@
-// Diagnóstico Completo de Marca: primeiro acesso (ou nova senha) usando o e-mail e o código da compra na Hotmart.
+// Diagnóstico Completo de Marca: primeiro acesso (ou nova senha) usando o e-mail e o código de acesso (enviado por e-mail) ou o código da compra na Hotmart.
+import { codigoConfere } from "../conta/email.mjs";
 import { chaveConta, contas, criarToken, emailValido, json, limpa, normalizarEmail, protegerSenha, publica, senhaValida } from "../conta/base.mjs";
 
 const norm = (t) => String(t ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -14,13 +15,15 @@ export default async (req) => {
   if (tent.ate > Date.now()) return json({ erro: "Muitas tentativas. Aguarde 15 minutos e tente de novo." }, 429);
   const conta = await store.get(chave, { type: "json" });
   const codigo = norm(b.transacao);
-  const valido = conta && codigo.length >= 6 && (conta.transacoes || [conta.acesso?.transacao]).filter(Boolean).map(norm).includes(codigo);
+  const porEmail = conta && codigoConfere(conta, b.transacao);
+  const valido = porEmail || (conta && codigo.length >= 6 && (conta.transacoes || [conta.acesso?.transacao]).filter(Boolean).map(norm).includes(codigo));
   if (!valido) {
     tent.n += 1; if (tent.n >= 6) { tent.n = 0; tent.ate = Date.now() + 15 * 60000; }
     await store.setJSON(chaveT, tent);
-    return json({ erro: "Não encontramos uma compra com este e-mail e este código. Confira o e-mail da Hotmart." }, 404);
+    return json({ erro: "Este código não confere com este e-mail ou já venceu. Peça um código novo em Entrar › Esqueci minha senha." }, 404);
   }
   Object.assign(conta, protegerSenha(b.senha));
+  if (porEmail) delete conta.codigoAcesso; // o código vale uma vez
   if (!conta.nome && b.nome) conta.nome = limpa(b.nome, 80);
   conta.ultimoAcesso = new Date().toISOString();
   await store.setJSON(chave, conta);

@@ -1200,11 +1200,12 @@ function enviar(ev){
   var reserva = textosDeReserva(classe, dados.dificuldades);
   enviarLead(lead, dados, classe);
   leadAtual = lead;
+  tokenNovo = null; idAnalise = null;
   if(senha){
-    fetch('/api/conta/criar', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({nome:nome, email:email, whatsapp:whatsapp, senha:senha, teste:dados, modoTeste:MODO_SISTEMA_TESTE})})
+    contaPronta = fetch('/api/conta/criar', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({nome:nome, email:email, whatsapp:whatsapp, senha:senha, teste:dados, modoTeste:MODO_SISTEMA_TESTE})})
       .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
       .then(function(x){
-        if(x.ok && x.d.token){ try{ localStorage.setItem('ka_diag_sessao', JSON.stringify({token:x.d.token})); }catch(e){} }
+        if(x.ok && x.d.token){ tokenNovo = x.d.token; try{ localStorage.setItem('ka_diag_sessao', JSON.stringify({token:x.d.token})); }catch(e){} }
         else if(x.d && (x.d.existe || x.d.primeiroAcesso)){ avisoConta = x.d.erro || ''; var a = document.getElementById('rx-aviso-conta'); if(a){ a.textContent = avisoConta; a.hidden = false; } }
       }).catch(function(){});
   }
@@ -1221,8 +1222,21 @@ function enviar(ev){
       var t = (res && res.resultado) || reserva;
       evento('resultado',{perfil:c.perfil, fonte:t.fonte||'regras'});
       mostrarResultado(lead, dados, c, t);
+      mandarEmailResultado(lead);
     });
   });
+}
+
+// E-mail com o resultado: só para quem acabou de criar a conta (com senha) neste teste.
+var contaPronta = null, tokenNovo = null, idAnalise = null;
+function mandarEmailResultado(lead){
+  if(!contaPronta) return;
+  contaPronta.then(function(){
+    if(!tokenNovo) return;
+    return fetch('/api/conta/email-resultado', {method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+tokenNovo}, body:JSON.stringify({id:idAnalise})})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ var a = document.getElementById('rx-email-aviso'); if(a && d && d.ok){ a.textContent = 'Enviamos uma cópia do resultado para '+lead.email+'.'; a.hidden = false; } evento('email_resultado',{ok:!!(d&&d.ok)}); });
+  }).catch(function(){});
 }
 
 // Envia para a função, que classifica e chama a Inteligência Artificial em segundo plano; consulta até ficar pronto.
@@ -1234,7 +1248,7 @@ function obterAnalise(dados, cb){
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(r){
       if(!r){ termina(null); return; }
-      melhor = r;
+      melhor = r; if(r.id) idAnalise = r.id;
       if(r.status==='pronto'){ termina(r); return; }
       (function consulta(){
         if(feito) return;
@@ -1485,7 +1499,7 @@ function mostrarResultado(lead, dados, classe, t){
       '</div>'+
       '<section class="rz-fim"><div class="rz__in"><p>'+AVISO+' É uma primeira avaliação da sua marca.</p>'+
         '<button type="button" class="btn btn--caramelo-contorno" id="rx-copiar">Copiar o meu resultado</button>'+
-        '<p class="copiado" id="rx-copiado" aria-live="polite"></p></div></section>'+
+        '<p class="copiado" id="rx-copiado" aria-live="polite"></p><p class="copiado" id="rx-email-aviso" aria-live="polite" hidden></p></div></section>'+
     '</article>'+
     (CONFIG.mostrarPrevia ? previaHtml(classe, t) : '<div class="rz__in" style="padding-top:10px">'+contatoHtml()+'</div>');
   var chatBox = document.querySelector('.chat');

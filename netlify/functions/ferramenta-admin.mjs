@@ -2,6 +2,7 @@
 // Protegido pela variável FERRAMENTA_ADMIN_SENHA (enviada no cabeçalho x-admin-senha).
 import { criarCodigos, formatar, listarCodigos } from "../completo/codigos.mjs";
 import { chaveConta, contas, liberar, publica, situacao } from "../conta/base.mjs";
+import { emailAcesso, emailRelatorioPronto, emailResultado, enviarEmail, mandarAcesso } from "../conta/email.mjs";
 import { randomBytes } from "node:crypto";
 import { adminAutorizado, chaveUsuario, emailValido, gerarSenha, json, loja, normalizarEmail, protegerSenha, publico, validadePadrao } from "../ferramenta/base.mjs";
 
@@ -12,6 +13,28 @@ export default async (req) => {
   if (!adminAutorizado(req)) return json({ erro: "Senha de administração incorreta." }, 401);
   const corpo = await req.json().catch(() => ({}));
   const store = loja();
+
+  // Amostras dos e-mails automáticos, com dados de exemplo, para conferir o visual.
+  if (corpo.acao === "email-amostra") {
+    const para = normalizarEmail(corpo.para);
+    if (!emailValido(para)) return json({ erro: "E-mail inválido." }, 400);
+    const ex = { nome: "Marina Costa", email: para };
+    const it = (t, x) => ({ titulo: t, texto: x });
+    const modelos = {
+      resultado: emailResultado({ ...ex, perfil: "Marca com pontos de atenção", resumo: "Suas respostas sugerem entrega cuidada e clientes que voltam e indicam, mas esse valor fica no balcão: canais e equipe mostram preço e catálogo, não o seu diferencial.",
+        fortes: [it("Padrão de produção conferido", "Você relata padrão e conferência constantes. Em padaria, onde o cliente volta toda semana, constância de sabor sustenta a recompra."), it("Retorno e indicações relatados", "Você percebe muitos clientes voltando e indicando. É um possível sinal positivo, ainda sem registro que confirme o tamanho.")],
+        melhorar: [it("Diferencial que nem a equipe nomeia", "Você diz ter diferencial, mas cada um explica de um jeito e, frente ao mais barato, sobra qualidade e atendimento, genérico."), it("Valor que não sai do balcão", "Padrão de produção e bons elogios existem, mas os canais mostram preço e catálogo.")],
+        dicas: [it("Pergunte por que voltam", "Nesta semana, pergunte no caixa a dez clientes frequentes por que compram aqui e anote as palavras exatas."), it("Guarde as provas que já existem", "Salve prints de elogios no WhatsApp e no Instagram e peça avaliação no Google a quem elogia no caixa."), it("Anote como o cliente novo chegou", "Por duas semanas, pergunte a cada cliente novo como conheceu vocês e marque num caderno ao lado do caixa.")],
+        aviso: "Este resultado é baseado nas suas respostas, e não em uma pesquisa com os seus clientes. É uma primeira avaliação da sua marca.", checkout: Netlify.env.get("DIAGNOSTICO_CHECKOUT") || "", temSenha: true }),
+      acesso: emailAcesso({ ...ex, codigo: "KA-7F3K9P", temSenha: false, motivo: "compra", ate: new Date(Date.now() + 365 * 86400000).toISOString() }),
+      codigo: emailAcesso({ ...ex, codigo: "KA-7F3K9P", temSenha: true, motivo: "codigo" }),
+      relatorio: emailRelatorioPronto({ nome: ex.nome, empresa: "Padaria Trigo de Casa" }),
+    };
+    const tipos = corpo.tipo && modelos[corpo.tipo] ? [corpo.tipo] : Object.keys(modelos);
+    const enviados = [];
+    for (const t of tipos) { const m = modelos[t]; enviados.push({ tipo: t, ...(await enviarEmail({ para, assunto: "[Amostra] " + m.assunto, html: m.html, texto: m.texto, tipo: "amostra-" + t })) }); }
+    return json({ enviados, chave: !!Netlify.env.get("RESEND_API_KEY") });
+  }
 
   // Diagnóstico Completo de Marca: clientes (contas liberadas pela Hotmart ou à mão).
   if (corpo.acao === "contas-listar") {
@@ -35,8 +58,9 @@ export default async (req) => {
     liberar(c, "manual", codigo);
     if (corpo.nome && !c.nome) c.nome = limpa(corpo.nome, 80);
     if (corpo.whatsapp && !c.whatsapp) c.whatsapp = limpa(corpo.whatsapp, 30);
+    const envio = await mandarAcesso(c, codigo);
     await st.setJSON(ch, c);
-    return json({ conta: publica(c), codigo, temSenha: !!c.senhaHash });
+    return json({ conta: publica(c), codigo, temSenha: !!c.senhaHash, email: envio });
   }
   // Área de teste: simula a Hotmart sem pagamento real.
   if (corpo.acao === "teste-comprar" || corpo.acao === "teste-reembolso" || corpo.acao === "teste-apagar") {
@@ -57,8 +81,9 @@ export default async (req) => {
       const codigo = "TESTE" + randomBytes(3).toString("hex").toUpperCase();
       c.transacoes = [...(c.transacoes || []), codigo];
       liberar(c, "teste", codigo);
+      const envio = await mandarAcesso(c, codigo);
       await st.setJSON(ch, c);
-      return json({ conta: publica(c), codigo, temSenha: !!c.senhaHash });
+      return json({ conta: publica(c), codigo, temSenha: !!c.senhaHash, email: envio });
     }
     c.acesso = { ...(c.acesso || {}), status: "bloqueado", motivo: "teste-reembolso" };
     await st.setJSON(ch, c);
