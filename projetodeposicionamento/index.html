@@ -235,6 +235,25 @@
     .foot a{color:rgba(248,247,242,.7);text-decoration:none;}
     .foot a:hover{color:var(--laranja);}
   </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1159280306206203');
+window.KA_PIXEL_ID='1159280306206203';
+</script>
+<script src="/js/ka-meta.js" defer></script>
+<script>window.addEventListener('DOMContentLoaded',function(){if(window.kaMetaTrack)kaMetaTrack('PageView');else if(typeof fbq==='function')fbq('track','PageView');});</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1159280306206203&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -525,12 +544,20 @@
       console.error('[Estudio] excecao:', err);
     }
 
+    // 3) Meta: avisa que houve um contato (evento Lead dos anúncios).
+    // Não envia nome, e-mail, WhatsApp nem respostas da pessoa.
+    try{
+      var lead = { content_name: 'Formulário Projeto de Posicionamento' };
+      if(typeof window.kaMetaTrack === 'function') window.kaMetaTrack('Lead', lead);
+      else if(typeof fbq === 'function') fbq('track', 'Lead', lead);
+    }catch(err){ console.error('[Meta] excecao:', err); }
+
     // Pequeno delay pra garantir que os fetchs saiam antes do redirect.
     // keepalive:true permite que o browser envie o request mesmo apos a mudanca
     // de pagina, mas um tick extra garante que o POST seja enfileirado.
     setTimeout(function(){
       window.location.href = waUrl;
-    }, 150);
+    }, 400);
   });
 })();
 </script>
