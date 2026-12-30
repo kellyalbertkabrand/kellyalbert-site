@@ -1,29 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Home -->
-  <url><loc>https://kellyalbert.com.br/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-
-  <!-- Produtos -->
-  <url><loc>https://kellyalbert.com.br/programa/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kellyalbert.com.br/direcao/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kellyalbert.com.br/ia/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kellyalbert.com.br/produtos/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-
-  <!-- Páginas institucionais -->
-  <url><loc>https://kellyalbert.com.br/sobre/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kellyalbert.com.br/bio/</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-
-  <!-- Diagnóstico -->
-  <url><loc>https://kellyalbert.com.br/quiz/</loc><lastmod>2026-05-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-
-  <!-- Cases -->
-  <url><loc>https://kellyalbert.com.br/cases/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://kellyalbert.com.br/casesuvinil/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kellyalbert.com.br/casesabre/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kellyalbert.com.br/caseyufil/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kellyalbert.com.br/casebeteti/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kellyalbert.com.br/caseramarim/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kellyalbert.com.br/casecomfortflex/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kellyalbert.com.br/caseamordebicho/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kellyalbert.com.br/caseshapes/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://kellyalbert.com.br/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/og/compartilhar-home.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/programa/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/og/compartilhar-projeto.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/direcao/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/og/compartilhar-direcao.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/ia/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/og/compartilhar-ia.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/cases/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/og/compartilhar-portfolio.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/sobre/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/og/compartilhar-sobre.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/casebps/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/bps/cover.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/casesabre/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/sabre/cover.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/casesuvinil/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/suvinil/cover.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/caseamordebicho/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/amordebicho/cover.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/caseshapes/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/shapes/cover.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/caseyufil/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/yufil/cover.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/caseramarim/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/ramarim/capa.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/casecomfortflex/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/comfortflex/cover.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/casebeteti/</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/beteti/page-04.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/diagnosticodemarca/</loc><image:image><image:loc>https://kellyalbert.com.br/images/og/og-valorpercebido.jpg?v=10</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/quiz/</loc><lastmod>2026-05-21</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/og/og-quiz.jpg</image:loc></image:image></url>
+  <url><loc>https://kellyalbert.com.br/bio/</loc><lastmod>2026-12-19</lastmod><image:image><image:loc>https://kellyalbert.com.br/images/og/og-bio.jpg</image:loc></image:image></url>
 </urlset>

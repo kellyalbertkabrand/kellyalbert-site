@@ -1,35 +1,26 @@
 User-agent: *
 Allow: /
-Disallow: /blog/
-Disallow: /teste/
-Disallow: /home2/
-Disallow: /sistema/
-Disallow: /gr-mentoria/
 Disallow: /p/
 
-# AI Crawlers - Welcome
-User-agent: GPTBot
-Allow: /
-
+# Buscas e assistentes de Inteligência Artificial: bem-vindos
+User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
+User-agent: GPTBot
 User-agent: PerplexityBot
-Allow: /
-
+User-agent: Perplexity-User
 User-agent: ClaudeBot
-Allow: /
-
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
 User-agent: Amazonbot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
+User-agent: meta-externalagent
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
 User-agent: cohere-ai
 Allow: /
+Disallow: /p/
 
 Sitemap: https://kellyalbert.com.br/sitemap.xml

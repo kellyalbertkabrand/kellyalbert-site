@@ -1,0 +1,20 @@
+name: Avisar buscadores
+# Quando o mapa do site muda, avisa o Bing e os buscadores que usam o IndexNow. Só envia endereços públicos.
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Esperar o site atualizar e enviar os endereços
+        run: |
+          sleep 90
+          grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s '{host:"kellyalbert.com.br",key:"b3450d2a81d90e85845058335ca3cecd",keyLocation:"https://kellyalbert.com.br/b3450d2a81d90e85845058335ca3cecd.txt",urlList:.}' > corpo.json
+          curl -sS --fail-with-body -w '\nresposta %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data @corpo.json https://api.indexnow.org/indexnow

@@ -213,8 +213,9 @@
 
 [[redirects]]
   from = "/metodo"
-  to = "/metodo/index.html"
-  status = 200
+  to = "/sobre/"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/produtos"
@@ -314,3 +315,9 @@
   for = "/teste-sistema/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# imagens e fontes: o navegador guarda por um dia e atualiza sozinho depois
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

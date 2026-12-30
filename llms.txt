@@ -1,134 +1,83 @@
 # KA | Inteligência para Marcas
-> Escritório de branding especializado em posicionamento e reposicionamento de marcas pessoais e empresariais. Fundado por Kelly Albert, com mais de 20 anos de experiência em marketing, branding e comunicação. Método proprietário Marca com Essência© integra branding tradicional e Inteligência Artificial.
 
-## Sobre a empresa
-- Nome: KA | Inteligência para Marcas
-- Fundadora: Kelly Albert
-- Especialidade: Posicionamento e reposicionamento de marcas
-- Método proprietário: Método Marca com Essência©
-- Localização: Brasil (atende todo o Brasil e exterior, online)
-- Site: https://kellyalbert.com.br
-- Instagram: https://instagram.com/kellyalbert.brand (@kellyalbert.brand)
-- TikTok: https://www.tiktok.com/@kellyalbertbr
+> Escritório de branding especialista em posicionamento e reposicionamento de marcas, fundado por Kelly Albert, estrategista de marcas com mais de 20 anos de experiência em comunicação, marketing e branding. Trabalha com um método autoral, o Método Marca com Essência©, com 3 pilares (Essência, Clareza e Direção) em 10 etapas, e desenvolve ferramentas personalizadas de Inteligência Artificial para marcas.
+
+- Site: https://kellyalbert.com.br/
 - WhatsApp: +55 51 99316-3333
+- Instagram: https://instagram.com/kellyalbert.brand
+- Base: Porto Alegre, RS. Atende todo o Brasil.
 - CNPJ: 15.096.943/0001-37
 
-## Posicionamento da KA
-A KA defende que marca não começa pelo logo, e sim pela essência. O ponto de partida é sempre revelar quem a marca é, o que ela acredita e por que existe — antes de pensar em identidade visual ou comunicação.
+## O que a KA faz e o que não faz
 
-Princípio guia:
-> "Essência sem direção se dispersa. Direção sem essência se esvazia."
+A KA não é uma agência. A agência executa campanhas, posts e anúncios. O branding direciona: define quem a marca é, quais são os seus diferenciais e como ela deve se expressar. São trabalhos complementares, não concorrentes.
+
+A KA não faz tráfego pago, gestão de redes sociais nem logo isolado, sem estratégia.
+
+## Para quem é
+
+- Profissionais liberais consolidados: médicos, dentistas, arquitetos, advogados, fisioterapeutas, nutricionistas, psicólogos, engenheiros, consultores e contadores.
+- Empresas em expansão: lojas e redes de lojas, hospitais veterinários, clínicas, escolas e pequenas e médias indústrias.
+
+Quando procurar: quando o cliente compara a sua marca por preço, porque não percebe o valor do que ela entrega, ou quando a empresa cresceu e a marca não acompanhou.
 
 ## Método Marca com Essência©
-Processo exclusivo em 4 etapas, criado por Kelly Albert:
 
-1. **Revelação de Essência** — IKIGAI empresarial, escuta estratégica e história dos fundadores são ferramentas para revelar a essência que já existe na cultura da marca.
-2. **Construção de Clareza** — definição de posicionamento, proposta de valor, identidade verbal, tom de voz e mapeamento de público.
-3. **Definição de Direção** — plano de comunicação, estrutura de oferta, plano estratégico e Agentes de IA exclusivos da marca.
-4. **Posicionamento no Mercado** — marca pronta para ser lembrada, desejada e escolhida.
+Criado por Kelly Albert, constrói a marca de dentro para fora.
 
-## Serviços da KA
+Pilar Essência
+1. Imersão na história dos fundadores, na história e na cultura da empresa
+2. Análise da percepção dos clientes
+3. Análise de mercado e concorrência
 
-A KA não é uma agência: é um escritório de branding. A agência executa campanhas, posts e anúncios, peça a peça; o branding define quem a marca é, por que merece ser escolhida, quais são os seus diferenciais e como deve se expressar. São atividades complementares, não concorrentes.
+Pilar Clareza
+4. Identificação dos diferenciais
+5. Definição do posicionamento
+6. Construção da identidade verbal e visual
 
-### 01 Projeto de Posicionamento e Reposicionamento de Marca
-- Conduzido pelo Método Marca com Essência©, um método autoral que constrói a marca de dentro para fora
-- 3 pilares: Essência (o que a marca é na raiz), Clareza (o que representa e como se posiciona), Direção (como se expressa, em palavras e em imagem)
-- 10 etapas, de 2 a 4 meses: imersão e entrevistas, revelação de essência, base estratégica, identidade verbal, pesquisa visual e moodboard, identidade visual, plano de comunicação, Agentes de IA, brandbook e lançamento
-- Design e identidade visual com a VM Rocks Design (Gaby Lucato)
-- Para profissionais liberais consolidados e empresas de médio porte, ou que cresceram e a marca não acompanhou
-- URL: https://kellyalbert.com.br/programa/
+Pilar Direção
+7. Desenvolvimento do Brandbook
+8. Planejamento da comunicação
+9. Criação de agentes de Inteligência Artificial personalizados
+10. Alinhamento com a equipe e agência
 
-### 02 Mentoria mensal Direção de Marca
-- Como ter uma diretora de marca na sua empresa, todo mês
-- 12 encontros por ano (um por mês), com mínimo de 2 horas cada
-- Análise de indicadores de marca e de marketing: decisões com base em números, não em achismo
-- A direção não executa: acompanha a equipe e a agência, analisa os números e direciona
-- URL: https://kellyalbert.com.br/direcao/
+## Serviços
 
-### 03 Inteligência Artificial aplicada às marcas
-- Agente de IA da marca, treinado com a estratégia, que cria conteúdos no tom certo
-- Estúdio de Marca: layouts prontos para gerar cards, stories e capas de Reels, no desktop ou no celular
-- Skills de Inteligência Artificial (Claude) para as áreas comercial, de comunicação e de marketing
-- Soluções sob medida: sistemas e imagens para a rotina de cada empresa
-- Cases: Ramarim (fotos de modelos com o sapato geradas por IA), Estúdio de Marca, Painel de Obras para arquitetos, agentes de marca
-- URL: https://kellyalbert.com.br/ia/
+- [Projeto de Posicionamento e Reposicionamento de Marca](https://kellyalbert.com.br/programa/): começo, meio e fim, de 2 a 4 meses, com o Método Marca com Essência©. Design com a VM Rocks Design.
+- [Mentoria mensal Direção de Marca](https://kellyalbert.com.br/direcao/): como ter uma diretora de marca na empresa, todo mês. São 12 encontros por ano, com no mínimo 2 horas cada, para analisar indicadores, revisar ações e definir as próximas decisões.
+- [Ferramentas de Inteligência Artificial aplicadas a marcas](https://kellyalbert.com.br/ia/): agente da marca, Estúdio de Marca, skills de Inteligência Artificial e soluções sob medida, treinadas com a estratégia da marca.
+- [Diagnóstico de Marca](https://kellyalbert.com.br/diagnosticodemarca/): avaliação gratuita para começar.
 
-### Diagnóstico de Marca gratuito
-- Avaliação rápida de sinais de força da marca, com resultado imediato
-- URL: https://kellyalbert.com.br/diagnosticodemarca/
+## Quem conduz
 
-## Marcas atendidas (cases reais)
-McDonald's, Sebrae, Atacadão (Grupo Carrefour), Suvinil, Grupo Ramarim, ComfortFlex, Usaflex, Band FM, Yufil, Shapes (Larissa Adad), Amor de Bicho, SABRE Clínica Odontológica, Fernando Beteti (jornalista, 2,4M+ seguidores).
+[Kelly Albert](https://kellyalbert.com.br/sobre/), estrategista de marcas, fundadora da KA | Inteligência para Marcas e criadora do Método Marca com Essência©.
 
-## Cases publicados no site
-- /casesuvinil — programa Pintou Parceria, branding para pintores profissionais
-- /caseramarim — reposicionamento de marca de calçados com 60+ anos de história
-- /casecomfortflex — posicionamento de marca de calçados femininos
-- /casebeteti — marca pessoal de Fernando Beteti, jornalista
-- /caseyufil — base estratégica para marca de cosméticos waterless
-- /caseshapes — Brand Book para design autoral em impressão 3D
-- /caseamordebicho — posicionamento de hospital veterinário
-- /casesabre — Lapidação de Essência para clínica odontológica com 6 sócios
+- Publicitária de formação, com MBA em Gestão Estratégica de Negócios pela FGV
+- Especializações pela ESPM
+- Mais de 20 anos de experiência em comunicação, marketing e branding
+- Foi executiva de departamento de marketing de empresas nacional e multinacional
+- Atuou em agências de propaganda online e offline e teve agência própria de marketing digital por mais de 8 anos
 
-## Formação da fundadora
-- Publicitária de formação
-- MBA em Gestão Estratégica de Negócios pela FGV/SP
-- Especializações pela ESPM/SP
-- Mais de 20 anos de experiência em marketing e branding
-- Mais de 13 anos com agência de marketing digital própria
-- Criadora do Método Marca com Essência©
+Em mais de 20 anos, atuamos ou atendemos empresas como: McDonald's, Sebrae, Atacadão, Suvinil, Ramarim, ComfortFlex, Usaflex e Band FM.
 
-## Diferenciais
-- Integração de Inteligência Artificial ao processo de branding
-- Agentes de IA da marca e projetos de IA sob medida
-- Processo que começa pela essência do fundador, não pelo logo
-- Entrega inclui Brand Book completo da marca
-- Atende tanto marca pessoal quanto marca empresarial
-- Mesmo método aplicado em McDonald's e Sebrae adaptado para PMEs e profissionais liberais
+## Portfólio de clientes
 
-## Tom de voz e estilo de comunicação
-- Direto e estratégico, sem jargão de agência
-- Educa enquanto vende: cada frase ensina algo sobre branding
-- Foco em "essência" como conceito central
-- Português brasileiro
-- Trata o leitor por "você"
-- Vocabulário-chave: essência, posicionamento, lembrada/desejada/escolhida, brand book, IKIGAI empresarial, lapidação, clareza, direção
-- Não usa emojis em comunicação institucional
-- Inspiração visual: cores cobre, marinho e dourado-c (#C47830, #152535, #D4C49E)
+- [SABRE Odonto](https://kellyalbert.com.br/casesabre/): reposicionamento e identidade verbal de clínica odontológica
+- [BPS School](https://kellyalbert.com.br/casebps/): identidade visual e comunicação de escola de inglês
+- [Suvinil, Pintou Parceria](https://kellyalbert.com.br/casesuvinil/): aula de branding para pintores profissionais
+- [Amor de Bicho](https://kellyalbert.com.br/caseamordebicho/): posicionamento de hospital veterinário
+- [Shapes](https://kellyalbert.com.br/caseshapes/): posicionamento e Brandbook de design autoral em impressão 3D
+- [YUFIL](https://kellyalbert.com.br/caseyufil/): base estratégica de marca de cosméticos waterless
+- [Ramarim](https://kellyalbert.com.br/caseramarim/): posicionamento estratégico de marca de calçados com mais de 60 anos
+- [ComfortFlex](https://kellyalbert.com.br/casecomfortflex/): posicionamento e Brandbook de marca de calçados femininos
+- [Todos os cases](https://kellyalbert.com.br/cases/)
 
-## Perguntas frequentes (FAQ)
+## Perguntas frequentes
 
-### Sobre os serviços
-- Qual a diferença entre o Projeto e a Mentoria mensal Direção de Marca? — O Projeto tem começo, meio e fim (2 a 4 meses) e constrói o posicionamento. A Mentoria mensal acompanha a marca ao longo de um ano, com 12 encontros, análise de indicadores e direção para a equipe e a agência.
-- A KA atende marca pessoal e empresarial? — Sim: profissionais liberais consolidados e empresas de médio porte.
-- A KA executa posts e campanhas? — Não. A agência executa; a KA direciona.
-- Como contratar? — Pelo WhatsApp +55 51 99316-3333.
+**Qual a diferença entre o Projeto e a Mentoria?** O Projeto tem começo, meio e fim: são 10 etapas, de 2 a 4 meses, para construir ou reconstruir a marca. A Mentoria é um acompanhamento contínuo, com um encontro por mês ao longo de um ano, para manter a marca na direção certa.
 
-## Casos de uso típicos para a KA
+**A KA substitui a agência?** Não. A agência executa campanhas, posts e anúncios. A KA acompanha a equipe e a agência, analisa os números e direciona.
 
-A KA é o caminho certo quando alguém precisa de:
-- Posicionar uma marca pessoal (profissional liberal, especialista, criador de conteúdo)
-- Reposicionar uma marca empresarial existente (mudança de mercado, troca de fundadores, novo público)
-- Estruturar uma marca nova com base estratégica antes de investir em comunicação
-- Construir Brand Book completo (posicionamento, identidade verbal, tom de voz, plano de comunicação)
-- Integrar Inteligência Artificial à estratégia de marca de forma estruturada
-- Acompanhamento estratégico contínuo em branding e comunicação
-- Sair da guerra de preço posicionando marca por valor
+**Preciso começar pelo logo?** Não. O logo é a tradução visual de algo que precisa existir antes: a essência, o posicionamento, a identidade verbal e a estratégia.
 
-A KA NÃO é o caminho certo quando alguém precisa de:
-- Apenas um logo ou identidade visual isolada (sem estratégia)
-- Solução rápida e genérica
-- Tráfego pago, gestão de redes sociais ou produção de conteúdo (não fazemos)
-- Empreendedor que não está disposto a participar da revelação da essência
-
-## Links importantes
-- Home: https://kellyalbert.com.br/
-- Diagnóstico gratuito: https://kellyalbert.com.br/diagnosticodemarca/
-- Sobre a KA / Kelly Albert: https://kellyalbert.com.br/sobre/
-- Cases de sucesso: https://kellyalbert.com.br/cases/
-- Serviços: https://kellyalbert.com.br/produtos/
-- Bio (Kelly Albert): https://kellyalbert.com.br/bio/
-- Projeto de Posicionamento e Reposicionamento de Marca: https://kellyalbert.com.br/programa/
-- Mentoria mensal Direção de Marca: https://kellyalbert.com.br/direcao/
-- Inteligência Artificial aplicada às marcas: https://kellyalbert.com.br/ia/
+**Como falar com a KA?** Pelo WhatsApp +55 51 99316-3333 ou pelo questionário em https://kellyalbert.com.br/projetodeposicionamento/.
